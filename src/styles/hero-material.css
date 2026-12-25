@@ -87,9 +87,10 @@
 }
 
 .theme-root #intro-profile-pic.material-orb {
-  border: 0.35rem solid var(--orb-edge);
+  border: 0.7rem solid transparent;
   border-radius: var(--radius-orb);
-  box-shadow: var(--orb-shadow);
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 0.1rem var(--edge-strong), var(--orb-shadow);
   mix-blend-mode: normal;
   animation: none;
 }

@@ -308,3 +308,36 @@
     transition: none !important;
   }
 }
+
+.material-fx {
+  border: var(--fx-edge) solid transparent;
+  background: none;
+  box-shadow: inset 0 0 0 0.1rem var(--edge-strong), var(--surface-shadow);
+}
+
+.material-fx::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--fx-surface-fill);
+  opacity: var(--fx-cover, 1);
+  transition: opacity var(--motion-medium) ease;
+  pointer-events: none;
+}
+
+.material-fx[data-fx="surface"] {
+  --fx-cover: 0.96;
+}
+
+.material-fx[data-fx="surface"]:hover,
+.material-fx[data-fx="surface"]:focus-within {
+  --fx-cover: 0.92;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .material-fx::after {
+    transition: none;
+  }
+}

@@ -1,172 +1,26 @@
-.card {
-  padding: 2rem;
-  width: 33rem;
-  min-height: 39.5rem;
-  border-radius: 2rem;
-  background: #e8e8e8;
-  box-shadow: 0.5rem 0.5rem 0.6rem #dadada, -0.5rem -0.5rem 0.6rem #f6f6f6;
-  transition: 0.4s;
-  font-family: fontIntro;
-  padding-bottom: 4rem;
-  border: 0.2rem solid transparent; 
-  translate: 0 -1rem;
-  animation: fireBorder 1.5s infinite alternate;
-  border-radius: 2rem;
-}
-
-@keyframes fireBorder {
-  0% {
-      box-shadow: 0 0 0.5rem rgba(255, 69, 0, 0.7), 0 0 0.5rem rgba(255, 140, 0, 0.7), 0 0 0.5rem rgba(255, 69, 0, 0.7), 0 0 0.5rem rgba(255, 69, 0, 0.7);
-  }
-  50% {
-      box-shadow: 0 0 0.5rem rgba(255, 69, 0, 0.9), 0 0 0.5rem rgba(255, 140, 0, 0.9), 0 0 0.5rem rgba(255, 69, 0, 0.9), 0 0 5rem rgba(255, 69, 0, 0.9);
-  }
-  100% {
-      box-shadow: 0 0 0.5rem rgba(255, 69, 0, 0.7), 0 0 0.5rem rgba(255, 140, 0, 0.7), 0 0 0.5rem rgba(255, 69, 0, 0.7), 0 0 4rem rgba(255, 69, 0, 0.7);
-  }
-}
-
-.card.water {
-  background: white;
-  animation: waterBorder 1.5s infinite alternate;
-}
-
-@keyframes waterBorder {
-  0% {
-      box-shadow: 0 0 0.5rem rgba(0, 191, 255, 0.7), 0 0 0.5rem rgba(0, 191, 255, 0.7), 0 0 0.5rem rgba(0, 191, 255, 0.7), 0 0 0.5rem rgba(0, 191, 255, 0.7);
-  }
-  50% {
-      box-shadow: 0 0 0.5rem rgba(0, 191, 255, 0.9), 0 0 0.5rem rgba(0, 191, 255, 0.9), 0 0 0.5rem rgba(0, 191, 255, 0.9), 0 0 2rem rgba(0, 191, 255, 0.9);
-  }
-  100% {
-      box-shadow: 0 0 0.5rem rgba(0, 191, 255, 0.7), 0 0 0.5rem rgba(0, 191, 255, 0.7), 0 0 0.5rem rgba(0, 191, 255, 0.7), 0 0 1.5rem rgba(0, 191, 255, 0.7);
-  }
-}
-
-  .card-title {
-    font-size: 1.8rem;
-    font-weight: 600;
-    color: #2e54a7;
-    margin: 1.5rem 0 0 1rem;
-  }
-  
-  .card-image {
-    cursor: pointer;
-    background-size: cover;
-    border-radius: 0.6rem;
-    width: 100%;
-    height: 75%; 
-    border: 0.2rem solid #ffffff;
-    box-shadow: 0.2rem 0.2rem 0.8rem 0.2rem rgba(8, 39, 68, 0.45);
-    transition: background-position 2s ease-in-out; 
-}
-
-.card-image:hover {
-    background-position: center bottom; 
-}
-
-
-  .card-body {
-    margin: 1.1rem 0 0 1rem;
-    color: rgb(31, 31, 31);
-    font-size: 1.5rem;
-    overflow: scroll;
-    scrollbar-width: none;
-    max-height: 3rem;
-    cursor: pointer;
-  
-  }
-  
- 
-
-  .svg {
-    margin-top: 1rem;
-    width: 2.5rem;
-    height: 2.5rem;
-    transform: translateY(25%);
-    fill: var(--font-color);
-  }
-  
-  .card__links {
-   
-    display: flex;
-    justify-content: space-between;
-    align-self: flex-end;
-    
-    
-  }
-  
-  .card__links .link {
-    color: var(--font-color);
-    font-weight: 600;
-    font-size: 1.5rem;
-    text-decoration: none;
-    
-    
-  }
-  
-  .card__links .link:hover {
-    text-decoration: underline;
-  }
-
-  @media (max-width: 375px) {
-
-    .card {
-      width: 27rem;
-      min-height: 35.5rem;
-    }
-
-   
-  }
-
-  @media (max-width: 320px) {
-
-   
-    .card {
-      width: 24rem;
-      min-height: 35rem;
-      padding-bottom: 7rem;
-    }
-
-   
-  }
-.project-card-material.card {
+.project-card.card {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  box-sizing: border-box;
+  width: 33rem;
+  min-height: 39.5rem;
   padding: 2rem;
   color: var(--text-primary);
-  border: 0.1rem solid transparent;
-  background: var(--surface-fill) padding-box, var(--surface-edge-gradient) border-box;
-  box-shadow: var(--surface-shadow);
   font-family: var(--font-body);
-  translate: none;
-  animation: none;
-  transition: transform var(--motion-medium) ease, opacity var(--motion-medium) ease;
 }
 
-.project-card-material.card:hover {
-  transform: translateY(-0.5rem);
-}
-
-.project-card-material .card-image.material-media {
+.project-card .card-image.material-media {
   flex: 0 0 auto;
   width: 100%;
-  height: auto;
   aspect-ratio: 16 / 10;
+  background-size: cover;
+  background-position: center;
   border-color: var(--edge-soft);
   border-radius: calc(var(--radius-control) + 0.4rem);
   box-shadow: var(--input-shadow);
-  transition: transform var(--motion-medium) ease, opacity var(--motion-medium) ease;
 }
 
-.project-card-material .card-image.material-media:hover {
-  background-position: center;
-  opacity: 0.9;
-  transform: scale(1.015);
-}
-
-.project-card-material .card-title {
+.project-card .card-title {
   margin: 1.8rem 0 0;
   color: var(--text-primary);
   font-family: var(--font-body);
@@ -175,10 +29,8 @@
   letter-spacing: -0.02em;
 }
 
-.project-card-material .card-body {
-  max-height: none;
+.project-card .card-body {
   margin: 0.8rem 0 1.6rem;
-  overflow: visible;
   color: var(--text-secondary);
   font-family: var(--font-body);
   font-size: 1.55rem;
@@ -186,41 +38,41 @@
   line-height: 1.45;
 }
 
-.project-card-material .card__links {
-  align-self: stretch;
+.project-card .card__links {
+  display: flex;
+  justify-content: space-between;
   gap: 1.5rem;
   margin-top: auto;
 }
 
-.project-card-material .card__links > div {
+.project-card .card__links > div {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
 }
 
-.project-card-material .card__links .link.material-link {
+.project-card .card__links .link.material-link {
   color: var(--accent);
-  font-family: var(--font-body);
   font-size: 1.45rem;
   text-decoration: underline;
 }
 
-.project-card-material .card__links .svg {
+.project-card .card__links .svg {
   width: 2rem;
   height: 2rem;
-  margin: 0;
   fill: var(--accent);
-  transform: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .project-card-material.card,
-  .project-card-material .card-image.material-media {
-    transition: none !important;
+@media (max-width: 375px) {
+  .project-card.card {
+    width: 27rem;
+    min-height: 35.5rem;
   }
+}
 
-  .project-card-material.card:hover,
-  .project-card-material .card-image.material-media:hover {
-    transform: none;
+@media (max-width: 320px) {
+  .project-card.card {
+    width: 24rem;
+    min-height: 35rem;
   }
 }

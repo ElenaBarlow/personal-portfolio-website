@@ -1,127 +1,100 @@
-
-
 .all-skills-container {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
 }
 
-.skills-row-flex, .certificates-row-flex {
+.skills-row-flex,
+.certificates-row-flex {
   display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
   justify-content: center;
-  width: 60%;
-  gap: 12rem;
-  flex-wrap: wrap; 
+  width: min(118rem, 92%);
+  gap: 3rem;
 }
 
 .certificates-row-flex {
-  margin-top: 12rem;
+  margin-top: 10rem;
+  gap: 5rem;
 }
 
-.skills-row-flex img {
-  width: 10rem;  
-  transition: opacity 0.3s ease-in-out;
-  
-}
-
-.certificates-row-flex img {
-  width: 50rem;
-  border: 0.3rem solid  #ff8800;
-  border-radius: 1.5rem;
-  transition: opacity 0.3s ease-in-out;
-}
-
-.certificates-row-flex.water img {
-  border: 0.3rem solid  black;
-}
-
-.skills-row-flex img:hover , .certificates-row-flex img:hover {
-  transform: scale(1.3); 
-  cursor: pointer; 
-}
-
-.skill-logo-name-flex, .certificate-logo-name-flex {
+.skill-logo-name-flex,
+.certificate-logo-name-flex {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  align-self: flex-end;
-}
-
-.skill-logo-name-flex.hubspot-flex {
   align-items: center;
+  justify-content: space-between;
+  color: var(--text-primary);
+  font-family: var(--font-body);
 }
 
-.skill-name, .certificate-name {
-    padding-top: 2rem;
-    font-family: fontIntro;
-    color: #fff;
-    font-size: 2rem;
-    font-weight: 700;
-}
-
-.skill-name.water, .certificate-name.water {
-    color: #000;
+.skill-logo-name-flex {
+  width: 18rem;
+  padding: 2.2rem 1.4rem 1.6rem;
 }
 
 .skill-logo-name-flex.responsive {
-    display: block;
+  display: flex;
 }
 
+.certificate-logo-name-flex {
+  width: min(52rem, 100%);
+  padding: 1.8rem;
+}
+
+.skills-row-flex img {
+  width: 9rem;
+  height: 9rem;
+  object-fit: contain;
+}
+
+.certificates-row-flex img {
+  width: 100%;
+  border-radius: calc(var(--radius-control) + 0.2rem);
+  box-shadow: 0 0 0 0.1rem var(--edge-strong);
+}
+
+.skill-name,
+.certificate-name {
+  padding-top: 1.6rem;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.certificate-name {
+  font-size: 2rem;
+}
 
 @media (max-width: 700px) {
-
-  .certificates-row-flex img {
-    width: 37rem;
-   
+  .skill-logo-name-flex {
+    width: 15rem;
   }
 
-  .skill-name, .certificate-name {
-
-    font-size: 1.7rem;
-}
-  
+  .skill-name,
+  .certificate-name {
+    font-size: 1.6rem;
+  }
 }
 
 @media (max-width: 430px) {
-
-  .skills-row-flex img:hover , .certificates-row-flex img:hover {
-    transform: scale(1); 
-    cursor: pointer; 
-  }
-  
-}
-
-@media (max-width: 390px) {
-
-  .certificates-row-flex img {
-    width: 32rem;
-   
+  .skills-row-flex,
+  .certificates-row-flex {
+    gap: 2rem;
   }
 
-  .skill-name, .certificate-name {
-
-    font-size: 1.5rem;
-}
-  
-}
-
-@media (max-width: 320px) {
-
-  .certificates-row-flex img {
-    width: 27rem;
-   
+  .skill-logo-name-flex {
+    width: 13.5rem;
   }
 
   .skills-row-flex img {
-    width: 8rem;  
-    transition: opacity 0.3s ease-in-out;
-    
+    width: 7.5rem;
+    height: 7.5rem;
   }
-
-  .skill-name, .certificate-name {
-
-    font-size: 1.3rem;
-}
-  
 }

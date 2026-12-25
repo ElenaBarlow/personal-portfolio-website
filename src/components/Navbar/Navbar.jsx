@@ -6,8 +6,10 @@ import { faFire } from '@fortawesome/free-solid-svg-icons';
 import fireLogo from '../../img/personal-logo-fire.png';
 import waterLogo from '../../img/personal-logo-water.png';
 
-function Navbar({ onToggleTheme, isFireTheme }) {
-  const [isOpen, setIsOpen] = useState(true);
+const NAV_ITEMS = ['about', 'skills', 'projects', 'services', 'contact'];
+
+function Navbar({ onSetTheme, isFireTheme }) {
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const handleNavLinkClick = (e, targetId) => {
     e.preventDefault();
@@ -15,113 +17,73 @@ function Navbar({ onToggleTheme, isFireTheme }) {
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: 'smooth' });
     }
+    setMenuOpen(false);
   };
 
-  
   return (
-    <>
-    <header >
+    <header className="site-header">
       <div className='navbar-container'>
-        <nav className='navbar-nav'>
+        <nav className='navbar-nav' aria-label="Primary">
           <div className='nav-logo'>
-            <img title='Brand Logo'  src={isFireTheme ? fireLogo : waterLogo} alt="Brand Logo" />
+            <img title='Brand Logo' src={isFireTheme ? fireLogo : waterLogo} alt="Brand Logo" />
           </div>
 
-          <span className='hamburger-container'>
-  <input 
-    id="hamburger-checkbox" 
-    type="checkbox" 
-    style={{ display: 'none' }} 
-    onChange={() => setIsOpen(!isOpen)}
-  />
-  <label className="hamburger-toggle" htmlFor="hamburger-checkbox">
-    <div id="bar4" className="bars"></div>
-    <div id="bar5" className="bars"></div>
-    <div id="bar6" className="bars"></div>
-  </label>
-</span>
+          <button
+            type="button"
+            className="hamburger-toggle material-button material-button--quiet"
+            aria-label="Menu"
+            aria-expanded={menuOpen}
+            aria-controls="primary-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className="bars" aria-hidden="true"></span>
+            <span className="bars" aria-hidden="true"></span>
+            <span className="bars" aria-hidden="true"></span>
+          </button>
 
-{/* Single UL Element */}
-<ul className="nav-link">
-              {['about', 'skills', 'projects', 'services', 'contact'].map((item) => (
-                <li key={item}>
-                  {isFireTheme ? (
-                    <span 
-                      onClick={(e) => handleNavLinkClick(e, item)} 
-                      className='nav-fire'
-                    >
-                      {item.charAt(0).toUpperCase() + item.slice(1)}
-                    </span>
-                  ) : (
-                    <span 
-                      onClick={(e) => handleNavLinkClick(e, item)} 
-                      className='nav-water'
-                    >
-                      <span className="nav-layer">{item.charAt(0).toUpperCase() + item.slice(1)}</span>
-                      <span className="nav-layer">{item.charAt(0).toUpperCase() + item.slice(1)}</span>
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
+          <ul className={`nav-link ${menuOpen ? 'nav-link-show' : ''}`} id="primary-nav">
+            {NAV_ITEMS.map((item) => (
+              <li key={item}>
+                <a className="nav-item" href={`#${item}`} data-hot-target onClick={(e) => handleNavLinkClick(e, item)}>
+                  {item.charAt(0).toUpperCase() + item.slice(1)}
+                  <span className="nav-item__seam" data-fx="surface" data-fx-when="hot" data-fx-bloom="5" aria-hidden="true"></span>
+                </a>
+              </li>
+            ))}
+          </ul>
 
-          <div className='toggle-switch-container'>
-            <input type="checkbox" id="theme-toggle" onChange={onToggleTheme} />
-            <label className={`label-theme-toggle ${!isFireTheme ? 'water' : ''}`} htmlFor="theme-toggle">
-              <FontAwesomeIcon className='fire-icon' title='Let them burn!' icon={faFire} />
-              <IoWaterSharp className='water-icon' title='Let them drown!' />
-            </label>
-            <div className="background"></div>
+          <div className="theme-toggle material-surface material-fx" role="group" aria-label="Theme" data-fx="edge" data-fx-bloom="4">
+            <button
+              type="button"
+              className="theme-toggle__half theme-toggle__half--fire"
+              aria-pressed={isFireTheme}
+              aria-label="Fire theme"
+              title="Let them burn!"
+              data-hot-target
+              onClick={() => onSetTheme(true)}
+            >
+              <span className="theme-toggle__fx" data-fx="surface" data-fx-when="hot" data-fx-theme="fire" data-fx-bloom="6" aria-hidden="true"></span>
+              <FontAwesomeIcon className="theme-toggle__icon" icon={faFire} />
+            </button>
+            <button
+              type="button"
+              className="theme-toggle__half theme-toggle__half--water"
+              aria-pressed={!isFireTheme}
+              aria-label="Water theme"
+              title="Let them drown!"
+              data-hot-target
+              onClick={() => onSetTheme(false)}
+            >
+              <span className="theme-toggle__fx" data-fx="surface" data-fx-when="hot" data-fx-theme="water" data-fx-bloom="6" aria-hidden="true"></span>
+              <span className="theme-toggle__ripple" aria-hidden="true"></span>
+              <span className="theme-toggle__ripple" aria-hidden="true"></span>
+              <IoWaterSharp className="theme-toggle__icon" />
+            </button>
           </div>
         </nav>
-
-        {/* SVG Filter for Flame Animation */}
-        <svg>
-          <filter id='flame'>
-            <feTurbulence 
-              id="turbulence" 
-              type="fractalNoise" 
-              baseFrequency="0.02 0.02" 
-              numOctaves="3" 
-              seed="4">
-                <animate 
-                  attributeName="baseFrequency" 
-                  dur="3s" 
-                  values='0.02 0.02; 0.08 0.08; 0.02 0.02' 
-                  repeatCount="indefinite" />
-            </feTurbulence>
-            <feDisplacementMap in="SourceGraphic" scale="6" />
-          </filter>
-        </svg>
-      </div> 
+        <div className="header-seam" data-fx="surface" data-fx-bloom="6" aria-hidden="true"></div>
+      </div>
     </header>
-    
-        {!isOpen && (
-           <ul className={`nav-link ${!isOpen ? 'nav-link-show' : ''}`}>
-           {['about', 'skills', 'projects', 'services', 'contact'].map((item) => (
-             <li key={item}>
-               {isFireTheme ? (
-                 <span 
-                   onClick={(e) => handleNavLinkClick(e, item)} 
-                   className='nav-fire'
-                 >
-                   {item.charAt(0).toUpperCase() + item.slice(1)}
-                 </span>
-               ) : (
-                 <span 
-                   onClick={(e) => handleNavLinkClick(e, item)} 
-                   className='nav-water'
-                 >
-                   <span className="nav-layer">{item.charAt(0).toUpperCase() + item.slice(1)}</span>
-                   <span className="nav-layer">{item.charAt(0).toUpperCase() + item.slice(1)}</span>
-                 </span>
-               )}
-             </li>
-           ))}
-         </ul>
-        )}
-      
-    </>
   );
 }
 

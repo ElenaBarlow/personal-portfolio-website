@@ -1,265 +1,57 @@
 .service-card {
-    align-content: center;
-    width: 36rem;
-    min-height: 36rem;
-    border-radius: 2rem;
-    position: relative;
-    color: #fff;
-    font-family: fontIntro;
-    padding-bottom: 3rem;
-    transition: 0.5s;
-    cursor: pointer;
-  }
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 1 33rem;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 1.4rem;
+  width: 33rem;
+  min-height: 28rem;
+  padding: 3rem 2.6rem;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  cursor: default;
+}
 
-  .service-card:hover {
-    transform: translateY(-20px);
-  }
-  
-  .service-card::before {
-    content: '';
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    background: linear-gradient(45deg, #ffbc00, #ff0058);
-    border-radius: 1.2em;
-  }
-  
-  .service-card::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(45deg, #ffbc00, #ff0058);
-    filter: blur(3rem);
-  }
-  
-  .service-card .service-card-span {
-    position: absolute;
-    top: 0.6rem;
-    left: 0.6rem;
-    right: 0.6rem;
-    bottom: 0.6rem;
-    background-color: rgba(0, 0, 0, 0.6);
-    z-index: 2;
-    border-radius: 0.3rem;
-  }
-  
-  .service-card .service-card-span::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 50%;
-    height: 100%;
-    background-color: rgba(255, 255, 255, 0.1);
-  }
-  
-   .service-card-content {
-    position: relative;
-    z-index: 10;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    padding: 0 1rem;
+.service-card-title {
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+.service-card-body {
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+}
+
+@media (max-width: 430px) {
+  .service-card {
+    flex-basis: 28.5rem;
+    width: 28.5rem;
+    padding: 2.4rem 2rem;
   }
 
   .service-card-title {
-    font-size: 2.8rem;
-    margin-bottom: 3.5rem;
-    color: black;
-    font-weight: bold;
-    text-shadow: 0.1rem 0.1rem 0.4rem white;
-    position: relative;
-    z-index: 2;
-  }
-
-  .service-card-body{
     font-size: 2.1rem;
-    overflow: scroll;
-    scrollbar-width: none;
-
   }
 
-  .service-card-title.water {
-  
-    max-height: 7rem; 
-    
-    text-overflow: ellipsis; 
+  .service-card-body {
+    font-size: 1.6rem;
   }
-  
-  .service-card-body.water {
-    max-height: 8.5rem; 
-    overflow-y: auto; 
-  }
-  
-  
-  
-  .drop {
-    width: 35rem;
-    height: 35rem;
-    position: relative;
-    box-shadow: inset 2rem 2rem 2rem rgba(0, 0, 0, 0.1),
-                2.5rem 3.5rem 2rem rgba(0, 0, 0, 0.1), 
-                2.5rem 3rem 3rem rgba(0, 0, 0, 0.1),
-                inset -2rem -2rem 2.5rem rgba(255, 255, 255, 0.8);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 1rem 0;
-    padding: 4rem;
-    transition: border-radius 0.5s;
-    overflow: auto;
-    text-align: center;
-    animation: drop 2s infinite alternate ease-in-out;
-  }
-  
-  
-  .drop:nth-child(1) {
-    border-radius: 38% 62% 46% 54% / 46% 51% 49% 54%;
-  }
-  
-  .drop:nth-child(2) {
-    border-radius: 38% 62% 46% 54% / 46% 51% 49% 54%;
-  }
-  
-  .drop:nth-child(3) {
-    border-radius: 38% 62% 46% 54% / 46% 51% 49% 54%;
-  }
-  
-  @keyframes drop {
-    from {
-      border-radius: 38% 62% 46% 54% / 46% 51% 49% 54%;
-    }
-  
-    to {
-      border-radius: 50%;
-    }
-  }
-  
-  .drop::before {
-    content: "";
-    position: absolute;
-    top: 5rem;
-    left: 7.5rem;
-    width: 3.5rem;
-    height: 3.5rem;
-    background: white;
-    border-radius: 50%;
-    opacity: 0.7;
-  }
-  
-  .drop::after {
-    content: "";
-    position: absolute;
-    top: 9rem;
-    left: 10rem;
-    width: 1.5rem;
-    height: 15px;
-    background: white;
-    border-radius: 50%;
-    opacity: 0.7;
-  }
-  
-  @media (max-width: 768px) {
-  .service-card:hover {
-    transform: translateY(0);
-  }
-
 }
 
-  
-
-  @media (max-width: 430px) {
-
-  
-
-    .service-card, .drop {
-      width: 28.5rem;
-     
-    
-    }
-  
-    
-    .service-card-title {
-      font-size: 2.3rem;
-
-    margin-top: 2.5rem;
-    }
-  
-    .service-card-body{
-      font-size: 1.8rem;
-    }
-    
+@media (max-width: 320px) {
+  .service-card {
+    flex-basis: 24rem;
+    width: 24rem;
+    min-height: 24rem;
   }
-  
-
-  
-  @media (max-width: 390px) {
-
-    .drop {
-      width: 25rem;
-   
-    
-    }
-  
-    .service-card {
-      width: 26rem;
-      min-height: 26rem;
-    
-    }
-  
-    .service-card-title {
-      font-size: 2.2rem;
-
-    margin-top: 2.5rem;
-    }
-  
-    .service-card-body{
-      font-size: 1.7rem;
-    }
-    
-  }
-
-  @media (max-width: 375px) {
-
-    .service-card {
-      width: 23rem;
-      min-height: 23rem;
-    
-    }
-  
-    .service-card-title {
-      font-size: 2.2rem;
-
-   
-    }
-  
-    .service-card-body{
-      font-size: 1.7rem;
-    }
-    
-  }
-
-  @media (max-width: 320px) {
-
-    .drop {
-      width: 21rem;
-
-    
-    }
-
-    .service-card {
-      width: 20rem;
-      min-height: 18rem;
-    
-    }
-  
-   
-    
-  }
+}

@@ -102,9 +102,9 @@ function ContactForm({isFireTheme}) {
   return (
     <>
       <div className='contact-component-container' id='contact'>
-        <h1 className="contact-h1 contact-heading-material">Contact</h1>
+        <h1 className="contact-h1 contact-heading-material section-heading">Contact</h1>
 
-        <div className="form-container contact-form-material material-surface material-edge material-glow material-motion">
+        <div className="form-container contact-form-material material-surface material-fx" data-fx="edge">
           <div className="form" onSubmit={(e) => e.preventDefault()}>
             <span className="form-heading">Get in touch with me.</span>
             <div className="form-errors-container">
@@ -172,18 +172,18 @@ function ContactForm({isFireTheme}) {
 
         <div className="social-container">
   <div className="up">
-    <button type="button" aria-label="GitHub" className="card1 social-material material-surface material-edge">
+    <button type="button" aria-label="GitHub" className="card1 social-material material-surface material-fx" data-fx="surface" data-fx-bloom="8">
       <FontAwesomeIcon icon={faGithub} className='github'/>
     </button>
-    <button type="button" aria-label="LinkedIn" className="card2 social-material material-surface material-edge">
+    <button type="button" aria-label="LinkedIn" className="card2 social-material material-surface material-fx" data-fx="surface" data-fx-bloom="8">
       <FontAwesomeIcon icon={faLinkedin} className='linkedin' />
     </button>
   </div>
   <div className="down">
-    <button type="button" aria-label="Email" className="card3 social-material material-surface material-edge">
+    <button type="button" aria-label="Email" className="card3 social-material material-surface material-fx" data-fx="surface" data-fx-bloom="8">
       <FontAwesomeIcon icon={faEnvelope} className='social-envelope'/>
     </button>
-    <button type="button" aria-label="WhatsApp" className="card4 social-material material-surface material-edge">
+    <button type="button" aria-label="WhatsApp" className="card4 social-material material-surface material-fx" data-fx="surface" data-fx-bloom="8">
       <FontAwesomeIcon icon={faWhatsapp} className='whatsapp' />
     </button>
   </div>

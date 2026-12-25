@@ -631,9 +631,8 @@ align-self: center;
   width: min(90rem, calc(100% - 4rem));
   padding: clamp(2.4rem, 5vw, 4.5rem);
   clip-path: none;
-  border: 0.1rem solid transparent;
-  background: var(--surface-fill) padding-box, var(--surface-edge-gradient) border-box;
-  box-shadow: var(--glow-shadow);
+  border-left-width: var(--fx-edge);
+  border-left-color: transparent;
 }
 
 .contact-form-material .form-heading {
@@ -784,10 +783,7 @@ align-self: center;
   place-items: center;
   padding: 0;
   color: var(--accent);
-  border: 0.1rem solid transparent;
-  background: var(--surface-fill) padding-box, var(--surface-edge-gradient) border-box;
-  box-shadow: var(--surface-shadow);
-  transition: transform var(--motion-fast) ease, opacity var(--motion-fast) ease;
+  cursor: pointer;
 }
 
 .social-material.card1 { border-radius: var(--radius-social-1); }
@@ -813,10 +809,6 @@ align-self: center;
 .social-material.card3:hover,
 .social-material.card4:hover {
   color: var(--accent-strong);
-  scale: 1;
-  background-color: transparent;
-  opacity: 0.94;
-  transform: translateY(-0.3rem) scale(1.035);
 }
 
 .social-material.card1:focus-visible,

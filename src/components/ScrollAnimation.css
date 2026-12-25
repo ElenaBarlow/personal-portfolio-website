@@ -1,22 +1,10 @@
-/* ScrollAnimation.css */
 .scroll-animation {
-    opacity: 0;
-    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
-    transform: translateY(2rem);
-  }
-  
-  .scroll-animation.fade-in {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  
-  .scroll-animation.zoom-in {
-    opacity: 1;
-    transform: scale(1);
-  }
-  
-  .scroll-animation.slide-in {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.scroll-animation.fade-in,
+.scroll-animation.zoom-in,
+.scroll-animation.slide-in {
+  opacity: 1;
+}

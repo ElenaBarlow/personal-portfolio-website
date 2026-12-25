@@ -116,7 +116,7 @@ function Introduction({ isFireTheme}) {
     <> 
       
       <div className='All-intro-Container' id='about'>
-      <div className='pic-container'> <div id='intro-profile-pic' className='material-orb material-motion'></div></div>
+      <div className='pic-container'> <div id='intro-profile-pic' className='material-orb' data-fx="edge" data-fx-bloom="20"></div></div>
         <div className='h-intro-wrapper'>
           <div className='name-h1-name-li-flex'>
             <h1 className='name-h1'>Hello, I'm</h1>
@@ -131,7 +131,7 @@ function Introduction({ isFireTheme}) {
           
             <h2 className='name-h2' data-text="Frontend/Email Web Developer">Frontend/Email Web Developer</h2>
           
-          <section className='introduction-description-container material-surface material-edge material-motion'>
+          <section className='introduction-description-container material-surface material-fx' data-fx="edge">
             <h3 className='introduction-description-h3'>
               I am a passionate British email and frontend web developer (with firebase experience as backend) with over 2 years of experience crafting responsive, user-friendly interfaces. 
               My strong attention to detail, creativity, and problem-solving skills ensure that every project I tackle is both functional and visually appealing. 

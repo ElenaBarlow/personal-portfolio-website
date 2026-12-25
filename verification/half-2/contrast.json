@@ -1,0 +1,43 @@
+{
+  "method": "WCAG relative luminance; worst-case backgrounds (ambient page gradient extremes; service-card video bleed at hover cover .92 with brightest/darkest video pixel)",
+  "fire": {
+    "nav link / body text on page (worst ambient)": 14.74,
+    "section heading accent on page": 8.99,
+    "secondary text on service card (worst: hover + brightest flame)": 10.07,
+    "primary text on service card (worst)": 15.13,
+    "card/link accent on edge-mode surface": 10.17,
+    "secondary text on edge-mode surface (projects, skills, form)": 11.1,
+    "input text on input": 16.92,
+    "placeholder on input": 7.22,
+    "primary button text, worst gradient stop (#d84f12)": 4.85,
+    "quiet button text on surface": 12.54,
+    "theme toggle: fire icon on its half": 11.0,
+    "theme toggle: water icon on its half": 5.38,
+    "UI boundary hairline (#b8561c) on surface": 3.78,
+    "focus ring (#ffd166) on page": 11.1,
+    "focus ring on surface": 12.56,
+    "scrollbar thumb (#ff9f2e) on track (#120605)": 9.73,
+    "error text on error bg": 10.39,
+    "success text on success bg": 10.38
+  },
+  "water": {
+    "nav link / body text on page (worst ambient)": 11.29,
+    "section heading accent on page": 4.36,
+    "secondary text on service card (worst: hover + darkest water)": 5.27,
+    "primary text on service card (worst)": 11.13,
+    "card/link accent on edge-mode surface": 4.99,
+    "secondary text on edge-mode surface": 6.12,
+    "input text on input": 11.81,
+    "placeholder on input": 5.88,
+    "primary button text, lightest gradient stop (#007a9c)": 4.67,
+    "quiet button text on surface": 6.45,
+    "theme toggle: fire icon on its half": 11.0,
+    "theme toggle: water icon on its half": 5.38,
+    "UI boundary hairline (#007a9c) on surface": 4.31,
+    "focus ring (#005d7a) on page": 5.64,
+    "focus ring on surface": 6.45,
+    "scrollbar thumb (#007a9c) on track (#d7f0f8)": 4.15,
+    "error text on error bg": 11.01,
+    "success text on success bg": 9.63
+  }
+}

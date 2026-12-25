@@ -4,7 +4,7 @@ import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import './Services.css';
 import { ServiceCard } from '../Projects/Cards';
 
-function Services({isFireTheme}) {
+function Services() {
   const [screenSize, setScreenSize] = useState('large');
 
   const [frontendVisibleIndices, setFrontendVisibleIndices] = useState([0, 1, 2, 3]);
@@ -111,44 +111,36 @@ useEffect(() => {
 
   return (
     <div className='services-component-container' id='services'>
-      <h1 className={`services-h1 ${!isFireTheme ? 'water' : ''}`}>Services</h1>
+      <h1 className="services-h1 section-heading">Services</h1>
 
-      <h1 className={`services-h2 ${!isFireTheme ? 'water' : ''}`}>Frontend/Backend Development</h1>
+      <h2 className="services-h2">Frontend/Backend Development</h2>
       <div className="slider">
-        <FontAwesomeIcon
-          icon={faArrowLeft}
-          className={`prev-btn ${!isFireTheme ? 'water' : ''}`}
-          onClick={() => handlePrevClick(setFrontendVisibleIndices, frontendServices, setFrontendAnimating)}
-        />
+        <button type="button" className="slider-arrow prev-btn material-button" aria-label="Previous frontend services" onClick={() => handlePrevClick(setFrontendVisibleIndices, frontendServices, setFrontendAnimating)}>
+          <FontAwesomeIcon icon={faArrowLeft} />
+        </button>
         <div className={`slides ${frontendAnimating ? 'animate' : ''}`}>
           {frontendVisibleIndices.map(index => (
-            <ServiceCard key={index} title={frontendServices[index].title} body={frontendServices[index].body} isFireTheme={isFireTheme}/>
+            <ServiceCard key={index} title={frontendServices[index].title} body={frontendServices[index].body} />
           ))}
         </div>
-        <FontAwesomeIcon
-          icon={faArrowRight}
-          className={`next-btn ${!isFireTheme ? 'water' : ''}`}
-          onClick={() => handleNextClick(setFrontendVisibleIndices, frontendServices, setFrontendAnimating)}
-        />
+        <button type="button" className="slider-arrow next-btn material-button" aria-label="Next frontend services" onClick={() => handleNextClick(setFrontendVisibleIndices, frontendServices, setFrontendAnimating)}>
+          <FontAwesomeIcon icon={faArrowRight} />
+        </button>
       </div>
 
-      <h1 className={`services-h2 ${!isFireTheme ? 'water' : ''}`}>Email Development</h1>
+      <h2 className="services-h2">Email Development</h2>
       <div className="slider">
-        <FontAwesomeIcon
-          icon={faArrowLeft}
-          className={`prev-btn ${!isFireTheme ? 'water' : ''}`}
-          onClick={() => handlePrevClick(setEmailVisibleIndices, emailServices, setEmailAnimating)}
-        />
+        <button type="button" className="slider-arrow prev-btn material-button" aria-label="Previous email services" onClick={() => handlePrevClick(setEmailVisibleIndices, emailServices, setEmailAnimating)}>
+          <FontAwesomeIcon icon={faArrowLeft} />
+        </button>
         <div className={`slides ${emailAnimating ? 'animate' : ''}`}>
           {emailVisibleIndices.map(index => (
-            <ServiceCard key={index} title={emailServices[index].title} body={emailServices[index].body} isFireTheme={isFireTheme} />
+            <ServiceCard key={index} title={emailServices[index].title} body={emailServices[index].body} />
           ))}
         </div>
-        <FontAwesomeIcon
-          icon={faArrowRight}
-          className={`next-btn ${!isFireTheme ? 'water' : ''}`}
-          onClick={() => handleNextClick(setEmailVisibleIndices, emailServices, setEmailAnimating)}
-        />
+        <button type="button" className="slider-arrow next-btn material-button" aria-label="Next email services" onClick={() => handleNextClick(setEmailVisibleIndices, emailServices, setEmailAnimating)}>
+          <FontAwesomeIcon icon={faArrowRight} />
+        </button>
       </div>
     </div>
   );

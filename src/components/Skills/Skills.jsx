@@ -20,92 +20,92 @@ import responsiveCertificate from '../../img/responsive-design-certificate.png';
 import frontendCertificate from '../../img/frontend-certificate.png';
 import emailCertificate from '../../img/email-certificate.png';
 
-function Skills({isFireTheme}) {
+function Skills() {
    
    return (
       <>
         <div className='skills-component-container' id='skills'>
-        <h1 className={`skills-h1 ${!isFireTheme ? 'water' : ''}`}>Skills</h1>
+        <h1 className="skills-h1 section-heading">Skills</h1>
         
         <div className='all-skills-container'>
            <div className='skills-row-flex'>
-             <span className='skill-logo-name-flex'>
+             <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
                 <img src={html} alt='HTML Logo'></img>
-                <p className={`skill-name ${!isFireTheme ? 'water' : ''}`}>HTML</p>
+                <p className='skill-name'>HTML</p>
              </span>
-             <span className='skill-logo-name-flex'>
+             <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
                 <img src={css} alt='CSS Logo'></img>
-                <p className={`skill-name ${!isFireTheme ? 'water' : ''}`}>CSS</p>
+                <p className='skill-name'>CSS</p>
              </span>
-             <span className='skill-logo-name-flex'>
+             <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
                 <img src={javascript} alt='Javascript Logo'></img>
-                <p className={`skill-name ${!isFireTheme ? 'water' : ''}`}>Javascript</p>
+                <p className='skill-name'>Javascript</p>
              </span>
-             <span className='skill-logo-name-flex'>
+             <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
                 <img src={react} alt='React Logo'></img>
-                <p className={`skill-name ${!isFireTheme ? 'water' : ''}`}>React</p>
+                <p className='skill-name'>React</p>
              </span>
 
-             <span className='skill-logo-name-flex'>
+             <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
                 <img src={sass} alt='React Logo'></img>
-                <p className={`skill-name ${!isFireTheme ? 'water' : ''}`}>Sass</p>
+                <p className='skill-name'>Sass</p>
              </span>
 
-             <span className='skill-logo-name-flex'>
+             <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
                 <img src={materialui} alt='Material UI Logo'></img>
-                <p className={`skill-name ${!isFireTheme ? 'water' : ''}`}>Material UI</p>
+                <p className='skill-name'>Material UI</p>
              </span>
-             <span className='skill-logo-name-flex responsive'>
+             <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex responsive material-surface material-fx'>
                 <img  src={responsive} alt='Responsive UI/UX Design Logo'></img>
-                <p className={`skill-name ${!isFireTheme ? 'water' : ''}`}>Responsive UI/UX Design</p>
+                <p className='skill-name'>Responsive UI/UX Design</p>
              </span>
-             <span className='skill-logo-name-flex'>
+             <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
                 <img src={firebase} alt='Firebase Logo'></img>
-                <p className={`skill-name ${!isFireTheme ? 'water' : ''}`}>Firebase</p>
+                <p className='skill-name'>Firebase</p>
              </span>
-             <span className='skill-logo-name-flex'>
+             <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
                 <img src={github} alt='Github Logo'></img>
-                <p className={`skill-name ${!isFireTheme ? 'water' : ''}`}>Github</p>
+                <p className='skill-name'>Github</p>
              </span>
-             <span className='skill-logo-name-flex'>
+             <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
                 <img src={git} alt='GIT Logo'></img>
-                <p className={`skill-name ${!isFireTheme ? 'water' : ''}`}>Git</p>
+                <p className='skill-name'>Git</p>
              </span>
 
-             <span className='skill-logo-name-flex hubspot-flex'>
+             <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex hubspot-flex material-surface material-fx'>
                 <img src={hubspotacademy} alt='GIT Logo'></img>
-                <p className={`skill-name ${!isFireTheme ? 'water' : ''}`}>Hubspot Academy</p>
+                <p className='skill-name'>Hubspot Academy</p>
              </span>
-             <span className='skill-logo-name-flex'>
+             <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
                 <img src={mailchimp} alt='Mailchimp Logo'></img>
-                <p className={`skill-name ${!isFireTheme ? 'water' : ''}`}>Mailchimp</p>
+                <p className='skill-name'>Mailchimp</p>
              </span>
-             <span className='skill-logo-name-flex'>
+             <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
                 <img src={litmus} alt='Litmus Logo'></img>
-                <p className={`skill-name ${!isFireTheme ? 'water' : ''}`}>Litmus</p>
+                <p className='skill-name'>Litmus</p>
              </span>
-             <span className='skill-logo-name-flex'>
+             <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
                 <img src={emailacid} alt='Email On Acid Logo'></img>
-                <p className={`skill-name ${!isFireTheme ? 'water' : ''}`}>Email on Acid</p>
+                <p className='skill-name'>Email on Acid</p>
              </span>
-             <span className='skill-logo-name-flex'>
+             <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
                 <img src={canva} alt='Canva Logo' ></img>
-                <p className={`skill-name ${!isFireTheme ? 'water' : ''}`}>Canva</p>
+                <p className='skill-name'>Canva</p>
              </span>
            </div>
 
-           <div className={`certificates-row-flex ${!isFireTheme ? 'water' : ''}`}>
-               <span className='certificate-logo-name-flex'>
+           <div className='certificates-row-flex'>
+               <span data-fx="edge" className='certificate-logo-name-flex material-surface material-fx'>
                   <img src={responsiveCertificate}></img>
-                  <p className={`certificate-name ${!isFireTheme ? 'water' : ''}`}>Responsive Web Design Certificate</p>
+                  <p className='certificate-name'>Responsive Web Design Certificate</p>
                </span>
-               <span className='certificate-logo-name-flex'>
+               <span data-fx="edge" className='certificate-logo-name-flex material-surface material-fx'>
                   <img src={frontendCertificate}></img>
-                  <p className={`certificate-name ${!isFireTheme ? 'water' : ''}`}>Front End Development Certificate</p>
+                  <p className='certificate-name'>Front End Development Certificate</p>
                </span>
-               <span className='certificate-logo-name-flex'>
+               <span data-fx="edge" className='certificate-logo-name-flex material-surface material-fx'>
                   <img src={emailCertificate}></img>
-                  <p className={`certificate-name ${!isFireTheme ? 'water' : ''}`}>Email Marketing/Design Certificate</p>
+                  <p className='certificate-name'>Email Marketing/Design Certificate</p>
                </span>
            </div>
         </div>
