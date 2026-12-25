@@ -1,0 +1,142 @@
+
+
+.services-h2 {
+    font-family: fontIntro;
+    font-weight: bold;
+    font-size: 6rem;
+    color: rgb(225, 225, 132);
+    margin-top: 1rem;
+    text-decoration: underline;
+    max-width: 100%;
+}
+
+.services-h2.water {
+  color: rgb(27, 140, 211);
+}
+
+.slider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  
+.slides {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8rem;
+  }
+  
+.slides.animate {
+    animation: swipe 0.5s ease;
+}
+
+@keyframes swipe {
+    from {
+        transform: translateX(50%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .prev-btn, .next-btn {
+        margin-left: 2rem;
+        margin-right: 2rem;
+        z-index: 5;
+        cursor: pointer;
+        padding: 0.7rem;
+        width: 3rem;
+        height: 3rem;
+        background: linear-gradient(45deg, #ffbc00, #ff0058);
+        border: none;
+        border-radius: 50%;
+        color: white;
+        box-shadow: 0 0 2.5rem rgba(255, 0, 88, 0.5);
+        transition: all 0.3s ease;
+      }
+      
+   
+      .prev-btn:hover, .next-btn:hover {
+        transform: translateY(-50%) scale(1.1);
+        box-shadow: 0 0 2rem rgba(255, 0, 88, 0.7);
+      } 
+
+      .prev-btn.water, .next-btn.water {
+        background: none;
+        border: none;
+        border-radius: 50%;
+        color: #000;
+        box-shadow: inset 2rem 2rem 2rem rgba(0, 0, 0, 0.1),
+        2.5rem 3.5rem 2rem rgba(0, 0, 0, 0.1), 
+        2.5rem 3rem 3rem rgba(0, 0, 0, 0.1),
+        inset -2rem -2rem 2.5rem rgba(255, 255, 255, 0.8);
+      }
+      
+      
+
+      /* Media queries for responsiveness */
+      @media (max-width: 768px) {
+
+        .prev-btn:hover, .next-btn:hover {
+          transform:  scale(1);
+        
+        } 
+
+        .services-h2 {
+         
+          font-size: 4.8rem;
+         
+      }
+      
+        
+      }
+      
+      @media (max-width: 430px) {
+
+        .services-h2 {
+         
+          font-size: 3.8rem;
+         
+      }
+
+      .prev-btn, .next-btn {
+     
+        width: 2.5rem;
+        height: 2.5rem;
+      }
+      
+        
+      }
+
+      @media (max-width: 390px) {
+
+        .services-h2 {
+         
+          font-size: 3.3rem;
+         
+      }
+      
+        
+      }
+      
+
+      @media (max-width: 320px) {
+
+        .services-h2 {
+         
+          font-size: 2.7rem;
+         
+      }
+
+      .prev-btn, .next-btn {
+     
+        width: 2rem;
+        height: 2rem;
+      }
+
+    }

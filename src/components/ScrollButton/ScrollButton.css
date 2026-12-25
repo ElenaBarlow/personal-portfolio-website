@@ -1,0 +1,33 @@
+.back-to-top-button {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    height: 3.7rem;
+    width: 4.2rem;
+    font-size: 3rem;
+    color: orange;
+    background-color: transparent;
+    border: lightgrey 0.1rem solid;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 999;
+    animation: fire-border 1.5s infinite;
+  }
+
+  .back-to-top-button.water {
+    color: #00B8D4;;
+    animation: water-border 1.5s infinite;
+  }
+  
+  
+  .back-to-top-button:hover {
+    color: white;
+  }
+  
+  .back-to-top-button.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  

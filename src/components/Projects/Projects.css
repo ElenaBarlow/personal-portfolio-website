@@ -1,0 +1,9 @@
+
+
+.cards-flex-container {
+    display: flex;
+    justify-content: center;
+    gap: 12rem;
+    flex-wrap: wrap;
+}
+
