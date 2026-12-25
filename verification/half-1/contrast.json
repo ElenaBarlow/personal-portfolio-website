@@ -1,0 +1,29 @@
+{
+  "method": "WCAG relative luminance, worst composited surface endpoint for gradients; ratios rounded to 2 decimals",
+  "fire": {
+    "primaryText": 15.49,
+    "secondaryText": 10.31,
+    "accentOrLink": 9.44,
+    "inputText": 16.92,
+    "placeholder": 7.22,
+    "buttonTextWorstGradientStop": 4.85,
+    "quietButtonText": 11.65,
+    "uiEdgeWeakestGradientStop": 3.51,
+    "focusRing": 11.67,
+    "errorText": 9.66,
+    "successText": 10.38
+  },
+  "water": {
+    "primaryText": 12.47,
+    "secondaryText": 5.90,
+    "accentOrLink": 4.81,
+    "inputText": 11.81,
+    "placeholder": 5.88,
+    "buttonTextWorstGradientStop": 4.67,
+    "quietButtonText": 6.22,
+    "uiEdgeWeakestGradientStop": 4.15,
+    "focusRing": 6.22,
+    "errorText": 11.01,
+    "successText": 9.63
+  }
+}

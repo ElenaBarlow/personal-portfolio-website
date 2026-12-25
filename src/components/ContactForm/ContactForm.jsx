@@ -102,11 +102,11 @@ function ContactForm({isFireTheme}) {
   return (
     <>
       <div className='contact-component-container' id='contact'>
-        <h1 className={`contact-h1 ${!isFireTheme ? 'water' : ''}`}>Contact</h1>
+        <h1 className="contact-h1 contact-heading-material">Contact</h1>
 
-        <div className={`form-container ${!isFireTheme ? 'water' : ''}`}>
+        <div className="form-container contact-form-material material-surface material-edge material-glow material-motion">
           <div className="form" onSubmit={(e) => e.preventDefault()}>
-            <span className={`form-heading ${!isFireTheme ? 'water' : ''}`}>Get in touch with me.</span>
+            <span className="form-heading">Get in touch with me.</span>
             <div className="form-errors-container">
               {Object.keys(errors).map((key) => (
                 key === 'submit' ? (
@@ -132,55 +132,58 @@ function ContactForm({isFireTheme}) {
 
             <input 
               placeholder="Name" 
+              aria-label="Name"
               type="text" 
-              className={errors.name ? `form-input-error ${!isFireTheme ? 'water' : ''}` : `form-input ${!isFireTheme ? 'water' : ''}`} 
+              className={`material-input ${errors.name ? 'form-input-error' : 'form-input'}`} 
               value={name} 
               onChange={(e) => setName(e.target.value)} 
               onClick={() => closeError('name')} 
             />
             <input 
               placeholder="Email" 
+              aria-label="Email"
               id="mail" 
               type="email" 
-              className={errors.email || errors.emailInvalid ? `form-input-error ${!isFireTheme ? 'water' : ''}` : `form-input ${!isFireTheme ? 'water' : ''}`} 
+              className={`material-input ${errors.email || errors.emailInvalid ? 'form-input-error' : 'form-input'}`} 
               value={email} 
               onChange={(e) => setEmail(e.target.value)} 
               onClick={() => closeError('email')} 
             />
             <textarea 
               placeholder="Write your message/details here..." 
+              aria-label="Write your message/details here"
               rows="10" 
               cols="30" 
               id="message" 
               name="message" 
-              className={errors.message ? `form-textarea-error ${!isFireTheme ? 'water' : ''}` : `form-textarea ${!isFireTheme ? 'water' : ''}`} 
+              className={`material-input ${errors.message ? 'form-textarea-error' : 'form-textarea'}`} 
               value={message} 
               onChange={(e) => setMessage(e.target.value)} 
               onClick={() => closeError('message')} 
             ></textarea>
-            <div className={`button-container ${!isFireTheme ? 'water' : ''}`}>
-              <button className={`send-button ${!isFireTheme ? 'water' : ''}`} onClick={send} disabled={loading}>Send</button>
-              <div className={`reset-button-container ${!isFireTheme ? 'water' : ''}`}>
-                <div id="reset-btn" className={`reset-button ${!isFireTheme ? 'water' : ''}`} onClick={resetForm}>Reset</div>
+            <div className="button-container">
+              <button type="button" className="send-button material-button" onClick={send} disabled={loading}>Send</button>
+              <div className="reset-button-container">
+                <button type="button" id="reset-btn" className="reset-button material-button material-button--quiet" onClick={resetForm}>Reset</button>
               </div>
             </div>
           </div>
         </div>
 
-        <div className={`social-container ${!isFireTheme ? 'water' : ''}`}>
+        <div className="social-container">
   <div className="up">
-    <button className={`card1 ${!isFireTheme ? 'water' : ''}`}>
+    <button type="button" aria-label="GitHub" className="card1 social-material material-surface material-edge">
       <FontAwesomeIcon icon={faGithub} className='github'/>
     </button>
-    <button className={`card2 ${!isFireTheme ? 'water' : ''}`}>
+    <button type="button" aria-label="LinkedIn" className="card2 social-material material-surface material-edge">
       <FontAwesomeIcon icon={faLinkedin} className='linkedin' />
     </button>
   </div>
   <div className="down">
-    <button className={`card3 ${!isFireTheme ? 'water' : ''}`}>
+    <button type="button" aria-label="Email" className="card3 social-material material-surface material-edge">
       <FontAwesomeIcon icon={faEnvelope} className='social-envelope'/>
     </button>
-    <button className={`card4 ${!isFireTheme ? 'water' : ''}`}>
+    <button type="button" aria-label="WhatsApp" className="card4 social-material material-surface material-edge">
       <FontAwesomeIcon icon={faWhatsapp} className='whatsapp' />
     </button>
   </div>
@@ -190,8 +193,8 @@ function ContactForm({isFireTheme}) {
             
 
 
-            <footer className={`footer-flex ${!isFireTheme ? 'water' : ''}`}>
-              <p>Made with<img  className={`footer-gif ${!isFireTheme ? 'water' : ''}`} src={isFireTheme ? burningheart : blueheart} alt='burning Logo'></img>by Elena Barlow.</p>
+            <footer className="footer-flex footer-material">
+              <p>Made with<img  className="footer-gif" src={isFireTheme ? burningheart : blueheart} alt='burning Logo'></img>by Elena Barlow.</p>
               <p>&copy; 2024. All rights reserved.</p>
             </footer>
       </div>

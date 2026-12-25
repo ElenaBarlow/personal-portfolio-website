@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useId, useRef } from 'react';
 import './Introduction.css';
 import '../../PopupFire.scss';
 import '../../PopupWater.scss';
@@ -7,6 +7,9 @@ import '../../PopupWater.scss';
 function Introduction({ isFireTheme}) {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
+  const popupLinkRef = useRef(null);
+  const popupRef = useRef(null);
+  const closeButtonRef = useRef(null);
 
 
   useEffect(() => {
@@ -21,16 +24,52 @@ function Introduction({ isFireTheme}) {
     };
   }, [isPopupOpen]);
 
+  useEffect(() => {
+    if (!isPopupOpen) return undefined;
+
+    closeButtonRef.current?.focus();
+    const handleDialogKeys = (event) => {
+      if (event.key === 'Escape') {
+        togglePopup();
+        return;
+      }
+      if (event.key !== 'Tab' || !popupRef.current) return;
+
+      const focusable = [...popupRef.current.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])')]
+        .filter((element) => !element.disabled && element.getClientRects().length > 0);
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', handleDialogKeys);
+    return () => document.removeEventListener('keydown', handleDialogKeys);
+  }, [isPopupOpen]);
+
   function AccordionItem({ title, description }) {
     const [isOpen, setIsOpen] = useState(false);
+    const descriptionId = useId();
   
     const toggleAccordion = () => {
       setIsOpen(!isOpen);
     };
   
     return (
-      <div className={`accordion-item ${isOpen ? 'open' : ''} ${!isFireTheme ? 'water' : ''}`}>
-        <div className="accordion-item-header" onClick={toggleAccordion}>
+      <div className={`accordion-item material-surface material-edge ${isOpen ? 'open' : ''}`}>
+        <button
+          type="button"
+          className="accordion-item-header material-focus"
+          aria-expanded={isOpen}
+          aria-controls={descriptionId}
+          onClick={toggleAccordion}
+        >
           <span className="accordion-item-header-title">{title}</span>
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -43,11 +82,12 @@ function Introduction({ isFireTheme}) {
             strokeLinecap="round"
             strokeLinejoin="round"
             className="lucide lucide-chevron-down accordion-item-header-icon"
+            aria-hidden="true"
           >
             <path d="m6 9 6 6 6-6" />
           </svg>
-        </div>
-        <div className="accordion-item-description-wrapper">
+        </button>
+        <div className="accordion-item-description-wrapper" id={descriptionId}>
           <div className="accordion-item-description">
             <hr />
             <p>{description}</p>
@@ -65,6 +105,7 @@ function Introduction({ isFireTheme}) {
       setTimeout(() => {
         setIsPopupOpen(false);
         setIsClosing(false);
+        popupLinkRef.current?.focus();
       }, 300); 
     } else {
       setIsPopupOpen(true);
@@ -75,23 +116,23 @@ function Introduction({ isFireTheme}) {
     <> 
       
       <div className='All-intro-Container' id='about'>
-      <div className='pic-container'> <div id='intro-profile-pic' className={`${!isFireTheme ? 'water' : ''}`}></div></div>
+      <div className='pic-container'> <div id='intro-profile-pic' className='material-orb material-motion'></div></div>
         <div className='h-intro-wrapper'>
           <div className='name-h1-name-li-flex'>
-            <h1 className={`name-h1 ${!isFireTheme ? 'water' : ''}`}>Hello, I'm</h1>
+            <h1 className='name-h1'>Hello, I'm</h1>
             <ul className='name-ul'>
-              <li className={`name-li ${!isFireTheme ? 'water' : ''}`}>E</li>
-              <li className={`name-li ${!isFireTheme ? 'water' : ''}`}>l</li>
-              <li className={`name-li ${!isFireTheme ? 'water' : ''}`}>e</li>
-              <li className={`name-li ${!isFireTheme ? 'water' : ''}`}>n</li>
-              <li className={`name-li ${!isFireTheme ? 'water' : ''}`}>a</li>
+              <li className='name-li'>E</li>
+              <li className='name-li'>l</li>
+              <li className='name-li'>e</li>
+              <li className='name-li'>n</li>
+              <li className='name-li'>a</li>
             </ul>
           </div>
           
-            <h2 className={`name-h2 ${!isFireTheme ? 'water' : ''}`} data-text="Frontend/Email Web Developer">Frontend/Email Web Developer</h2>
+            <h2 className='name-h2' data-text="Frontend/Email Web Developer">Frontend/Email Web Developer</h2>
           
-          <section className='introduction-description-container'>
-            <h3 className={`introduction-description-h3 ${!isFireTheme ? 'water' : ''}`}>
+          <section className='introduction-description-container material-surface material-edge material-motion'>
+            <h3 className='introduction-description-h3'>
               I am a passionate British email and frontend web developer (with firebase experience as backend) with over 2 years of experience crafting responsive, user-friendly interfaces. 
               My strong attention to detail, creativity, and problem-solving skills ensure that every project I tackle is both functional and visually appealing. 
               I am an enthusiastic developer who thrives in collaborative environments, always mindful of deadlines, and committed to delivering high-quality work on time. My skills are ever expanding with new technologies, as I'm a fast learner who is willing to put the work and time into adding more skills. I can quickly and easily learn any technology you or your company uses. 
@@ -100,61 +141,24 @@ function Introduction({ isFireTheme}) {
             </h3>
           </section>
           <div id="pop-textcontainer">
-          <p className={`about-me-popup ${!isFireTheme ? 'water' : ''}`}> <a href='#popup1' onClick={togglePopup}>Interested to know more about me?</a></p>
+          <p className='about-me-popup'> <a className='material-link' href='#popup1' ref={popupLinkRef} onClick={togglePopup}>Interested to know more about me?</a></p>
           </div>
           {isPopupOpen && (
             <div className="overlay" onClick={togglePopup}>
-              <div className={`popup ${isClosing ? 'popup-closing' : ''} ${!isFireTheme ? 'water' : ''}`} onClick={(e) => e.stopPropagation()}>
-            {isFireTheme ? (
-              <>
-                  <div class="fire">
-                    <div class="fire-left">
-                      <div class="main-fire"></div>
-                      <div class="particle-fire"></div>
-                    </div>
-                    <div class="fire-center">
-                      <div class="main-fire"></div>
-                      <div class="particle-fire"></div>
-                    </div>
-                    <div class="fire-right">
-                      <div class="main-fire"></div>
-                      <div class="particle-fire"></div>
-                    </div>
-                    <div class="fire-bottom">
-                      <div class="main-fire"></div>
-                    </div>
-                  </div>
-              </>
-            ) : (
-               <>
-
-               
-                   <div className="water-wrapper">
-                      <div className="water-droplet">
-                        <ul className="eye">
-                          <li className='eye-li'></li>
-                          <li className='eye-li'></li>
-                        </ul>
-                        <div className="mouth"></div>
-                      </div>
-                      <ul className="water-ripple">
-                        <li></li>
-                        <li></li>
-                        <li></li>
-                        <li></li>
-                        <li></li>
-                        <li></li>
-                      </ul>
-                    </div>
-               </>
-            )}            
-            
-            <button className={`close ${!isFireTheme ? 'water' : ''}`} onClick={togglePopup}>&times;</button>
+              <div
+                className={`popup material-surface material-edge material-glow material-scrollbar ${isClosing ? 'popup-closing' : ''}`}
+                role="dialog"
+                ref={popupRef}
+                aria-modal="true"
+                aria-label="About Elena Barlow"
+                onClick={(e) => e.stopPropagation()}
+              >
+            <button className='close material-button material-button--quiet' type="button" aria-label="Close about popup" ref={closeButtonRef} onClick={togglePopup}>&times;</button>
 
 		<div className="content">
     <main>
 
-      <quote className={`popup-quote ${!isFireTheme ? 'water' : ''}`}> “Code with purpose, create with passion and make an impact!” </quote>
+      <quote className='popup-quote'> “Code with purpose, create with passion and make an impact!” </quote>
                   <div className="accordion">
                     <AccordionItem title="How old am I?" description="I'm 26 years old. Like a modern website - I'm adaptive, responsive and scaling to whatever life throws at me." />               
                     <AccordionItem title="Where do I live?" description="I live in the beautiful, vibrant seaside city of Alexandria in Egypt (they call it the mother of the world haha) where I got married. I consider it my second home after my hometown of Brighton in England." />
@@ -197,55 +201,11 @@ function Introduction({ isFireTheme}) {
       </div>
       
   
-            <div className={`download-btn-container ${!isFireTheme ? 'water' : ''} `}> 
-            {isFireTheme ? (
-               <>
-                  <a href='cv.jpg' download={'cv.jpg'}> 
-                    <button className="btn" type="button">
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__p"></span>
-                        <span className="btn__text">Download CV</span>
-                    </button>
-                    </a>
-                    <svg className="effects" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <filter id="fire">
-                                <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
-                                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="fire" />
-                                <feBlend in="SourceGraphic" in2="fire" />
-                            </filter>
-                        </defs>
-                    </svg>
-                  </>
-            ) : (
-                 <>
-                  <div class="box">
-                  <a href='cv.jpg' download={'cv.jpg'}> 
-                    <span className='cv-water'>Download<br />CV</span>
-                    <i></i>
-                    </a>
-                  </div>
-                 </>
-            )}
-        </div>
+            <div className='download-btn-container'> 
+              <a className='download-cv-link material-button material-glow' href='cv.jpg' download={'cv.jpg'}> 
+                Download CV
+              </a>
+            </div>
     </>
   );
 }

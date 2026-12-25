@@ -29,6 +29,7 @@ function Projects({isFireTheme}) {
                 title="Coffina Cafe"
                 body="Responsive react based website made for a coffee shop."
                 isFireTheme={isFireTheme}
+                useMaterial
             />
 
 <ProjectCard

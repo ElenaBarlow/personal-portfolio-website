@@ -130,3 +130,97 @@
 
    
   }
+.project-card-material.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 2rem;
+  color: var(--text-primary);
+  border: 0.1rem solid transparent;
+  background: var(--surface-fill) padding-box, var(--surface-edge-gradient) border-box;
+  box-shadow: var(--surface-shadow);
+  font-family: var(--font-body);
+  translate: none;
+  animation: none;
+  transition: transform var(--motion-medium) ease, opacity var(--motion-medium) ease;
+}
+
+.project-card-material.card:hover {
+  transform: translateY(-0.5rem);
+}
+
+.project-card-material .card-image.material-media {
+  flex: 0 0 auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-color: var(--edge-soft);
+  border-radius: calc(var(--radius-control) + 0.4rem);
+  box-shadow: var(--input-shadow);
+  transition: transform var(--motion-medium) ease, opacity var(--motion-medium) ease;
+}
+
+.project-card-material .card-image.material-media:hover {
+  background-position: center;
+  opacity: 0.9;
+  transform: scale(1.015);
+}
+
+.project-card-material .card-title {
+  margin: 1.8rem 0 0;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.project-card-material .card-body {
+  max-height: none;
+  margin: 0.8rem 0 1.6rem;
+  overflow: visible;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.project-card-material .card__links {
+  align-self: stretch;
+  gap: 1.5rem;
+  margin-top: auto;
+}
+
+.project-card-material .card__links > div {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.project-card-material .card__links .link.material-link {
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 1.45rem;
+  text-decoration: underline;
+}
+
+.project-card-material .card__links .svg {
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  fill: var(--accent);
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card-material.card,
+  .project-card-material .card-image.material-media {
+    transition: none !important;
+  }
+
+  .project-card-material.card:hover,
+  .project-card-material .card-image.material-media:hover {
+    transform: none;
+  }
+}

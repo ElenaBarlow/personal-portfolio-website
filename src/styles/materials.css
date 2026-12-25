@@ -1,0 +1,310 @@
+.material-surface,
+.material-input,
+.material-button,
+.material-orb,
+.material-media {
+  font-family: var(--font-body);
+}
+
+.material-surface {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--text-primary);
+  border: 0.1rem solid var(--edge-soft);
+  border-radius: var(--radius-surface);
+  background: var(--surface-fill);
+  box-shadow: var(--surface-shadow);
+}
+
+.material-edge {
+  border-color: transparent;
+  background: var(--surface-fill) padding-box, var(--surface-edge-gradient) border-box;
+}
+
+.material-glow {
+  box-shadow: var(--glow-shadow);
+}
+
+.material-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--surface-texture);
+  opacity: var(--surface-texture-opacity);
+  pointer-events: none;
+}
+
+.material-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+.material-motion::after {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--motion-texture);
+  opacity: 0.42;
+  pointer-events: none;
+  animation-duration: 9s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  will-change: transform, opacity;
+}
+
+.theme-root[data-theme="fire"] .material-motion::after {
+  animation-name: material-fire-motion;
+}
+
+.theme-root[data-theme="water"] .material-motion::after {
+  animation-name: material-water-motion;
+  animation-duration: 13s;
+}
+
+.material-motion--paused::after {
+  animation-play-state: paused;
+}
+
+@keyframes material-fire-motion {
+  0% {
+    transform: translate3d(-14%, 16%, 0) rotate(-7deg) scale(1.08);
+    opacity: 0.22;
+  }
+  55% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(14%, -14%, 0) rotate(-2deg) scale(1.14);
+    opacity: 0.34;
+  }
+}
+
+@keyframes material-water-motion {
+  0% {
+    transform: translate3d(-18%, 8%, 0) rotate(4deg) scale(1.04);
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(18%, -8%, 0) rotate(-3deg) scale(1.1);
+    opacity: 0.28;
+  }
+}
+
+.material-input {
+  width: 100%;
+  color: var(--input-text);
+  caret-color: var(--accent);
+  background: var(--input-bg);
+  border: 0.1rem solid var(--input-border);
+  border-radius: var(--radius-control);
+  box-shadow: var(--input-shadow);
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  line-height: 1.5;
+  transition: transform var(--motion-fast) ease, opacity var(--motion-fast) ease;
+}
+
+.material-input::placeholder {
+  color: var(--input-placeholder);
+  opacity: 1;
+}
+
+.material-input:hover {
+  transform: translateY(-0.1rem);
+}
+
+.material-input:focus,
+.material-input:focus-visible {
+  border-color: var(--focus);
+  outline: 0.3rem solid var(--focus);
+  outline-offset: 0.2rem;
+}
+
+.material-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--button-text);
+  background: var(--button-bg);
+  border: 0.1rem solid var(--edge-strong);
+  border-radius: var(--radius-control);
+  box-shadow: var(--surface-shadow);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform var(--motion-fast) ease, opacity var(--motion-fast) ease;
+}
+
+.material-button::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  background: var(--button-highlight);
+  opacity: 0;
+  transform: translate3d(-45%, 0, 0) scaleX(0.7);
+  transition: transform var(--motion-medium) ease, opacity var(--motion-medium) ease;
+  pointer-events: none;
+}
+
+.material-button:hover,
+.material-button:focus-visible {
+  transform: translateY(-0.2rem);
+}
+
+.material-button:hover::before,
+.material-button:focus-visible::before {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scaleX(1);
+}
+
+.material-button:active {
+  transform: translateY(0.1rem);
+}
+
+.material-button:focus-visible {
+  outline: 0.3rem solid var(--focus);
+  outline-offset: 0.25rem;
+}
+
+.material-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+  transform: none;
+}
+
+.material-button--quiet {
+  color: var(--button-quiet-text);
+  background: var(--button-quiet-bg);
+  box-shadow: none;
+}
+
+.material-link {
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-decoration-thickness: 0.15em;
+  text-underline-offset: 0.22em;
+  transition: opacity var(--motion-fast) ease, transform var(--motion-fast) ease;
+}
+
+.material-link:hover {
+  opacity: 0.78;
+}
+
+.material-link:focus-visible {
+  outline: 0.3rem solid var(--focus);
+  outline-offset: 0.35rem;
+  border-radius: 0.4rem;
+}
+
+.material-orb {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0.35rem solid var(--orb-edge);
+  border-radius: var(--radius-orb);
+  box-shadow: var(--orb-shadow);
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+.material-orb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: var(--orb-glaze);
+  pointer-events: none;
+}
+
+.material-orb.material-motion::after {
+  z-index: 2;
+  inset: -45%;
+}
+
+.theme-root[data-theme="water"] .material-orb.material-motion::after {
+  animation-name: material-water-orb-motion;
+}
+
+@keyframes material-water-orb-motion {
+  0% {
+    transform: translate3d(-12%, 6%, 0) rotate(3deg) scale(1.03);
+    opacity: 0.07;
+  }
+  50% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: translate3d(12%, -6%, 0) rotate(-2deg) scale(1.07);
+    opacity: 0.1;
+  }
+}
+
+.material-media {
+  border: 0.1rem solid var(--edge-soft);
+  box-shadow: inset 0 0 0 0.1rem rgba(255, 255, 255, 0.12), 0 1rem 2.4rem rgba(0, 0, 0, 0.18);
+}
+
+.material-focus:focus-visible {
+  outline: 0.3rem solid var(--focus);
+  outline-offset: 0.3rem;
+}
+
+.material-scrollbar {
+  scrollbar-color: var(--accent) transparent;
+  scrollbar-width: thin;
+}
+
+.material-scrollbar::-webkit-scrollbar {
+  width: 0.8rem;
+}
+
+.material-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.material-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 999rem;
+}
+
+.material-error,
+.material-success {
+  font-family: var(--font-body);
+  border-radius: var(--radius-control);
+}
+
+.material-error {
+  color: var(--danger-text);
+  background: var(--danger-bg);
+  border: 0.1rem solid var(--danger-edge);
+}
+
+.material-success {
+  color: var(--success-text);
+  background: var(--success-bg);
+  border: 0.1rem solid var(--success-edge);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .material-motion::after,
+  .material-button,
+  .material-button::before,
+  .material-input,
+  .material-link {
+    animation: none !important;
+    transition: none !important;
+  }
+}

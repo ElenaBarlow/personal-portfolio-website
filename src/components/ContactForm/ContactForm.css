@@ -609,3 +609,296 @@ align-self: center;
   
 
 }
+.contact-component-container {
+  font-family: var(--font-body);
+}
+
+.contact-h1.contact-heading-material {
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  text-shadow: none;
+  animation: none;
+}
+
+.theme-root[data-theme="fire"] .contact-heading-material {
+  text-shadow: 0 0 1.1rem rgba(255, 113, 31, 0.34), 0 0 3rem rgba(255, 68, 12, 0.18);
+}
+
+.contact-form-material.form-container {
+  box-sizing: border-box;
+  width: min(90rem, calc(100% - 4rem));
+  padding: clamp(2.4rem, 5vw, 4.5rem);
+  clip-path: none;
+  border: 0.1rem solid transparent;
+  background: var(--surface-fill) padding-box, var(--surface-edge-gradient) border-box;
+  box-shadow: var(--glow-shadow);
+}
+
+.contact-form-material .form-heading {
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.contact-form-material .form .material-input {
+  display: block;
+  box-sizing: border-box;
+  padding: 1.35rem 1.5rem;
+  color: var(--input-text);
+  border: 0.1rem solid var(--input-border);
+  background: var(--input-bg);
+  box-shadow: var(--input-shadow);
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.45;
+  transition: transform var(--motion-fast) ease, opacity var(--motion-fast) ease;
+}
+
+.contact-form-material .form textarea.material-input {
+  min-height: 15rem;
+}
+
+.contact-form-material .form .material-input:focus,
+.contact-form-material .form .material-input:focus-visible {
+  border: 0.1rem solid var(--focus);
+  outline: 0.3rem solid var(--focus);
+  outline-offset: 0.2rem;
+}
+
+.contact-form-material .form .material-input.form-input-error,
+.contact-form-material .form .material-input.form-textarea-error {
+  color: var(--input-text);
+  border: 0.1rem solid var(--danger-edge);
+  background: var(--input-bg);
+  box-shadow: var(--input-shadow);
+}
+
+.contact-form-material .form .button-container .send-button.material-button {
+  flex-basis: 70%;
+  padding: 1.2rem 1.5rem;
+  color: var(--button-text);
+  border: 0.1rem solid var(--edge-strong);
+  background: var(--button-bg);
+  box-shadow: var(--surface-shadow);
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+}
+
+.contact-form-material .form .button-container .send-button.material-button:not(:disabled):hover {
+  color: var(--button-text);
+  border-color: var(--edge-strong);
+  background: var(--button-bg);
+}
+
+.contact-form-material .form .button-container .reset-button-container {
+  display: flex;
+  flex-basis: 30%;
+  filter: none;
+}
+
+.contact-form-material .form .button-container #reset-btn.reset-button.material-button {
+  width: 100%;
+  padding: 1.2rem 1.5rem;
+  clip-path: none;
+  color: var(--button-quiet-text);
+  border: 0.1rem solid var(--edge-strong);
+  background: var(--button-quiet-bg);
+  box-shadow: none;
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+}
+
+.contact-form-material .form .button-container #reset-btn.reset-button.material-button:hover {
+  color: var(--button-quiet-text);
+  background: var(--button-quiet-bg);
+}
+
+.contact-form-material .message.material-error,
+.contact-form-material .message.material-success {
+  box-sizing: border-box;
+  max-width: 100%;
+  box-shadow: none;
+  font-family: var(--font-body);
+  white-space: normal;
+}
+
+.contact-form-material .message.material-error {
+  color: var(--danger-text);
+  border-color: var(--danger-edge);
+  background: var(--danger-bg);
+}
+
+.contact-form-material .message.material-success {
+  color: var(--success-text);
+  border-color: var(--success-edge);
+  background: var(--success-bg);
+}
+
+.contact-form-material .message.material-error .message__title,
+.contact-form-material .message.material-error .message__close,
+.contact-form-material .message.material-success .message__title,
+.contact-form-material .message.material-success .message__close {
+  color: inherit;
+}
+
+.contact-form-material .message.material-error .message__icon {
+  color: var(--danger-edge);
+}
+
+.contact-form-material .message.material-success .message__icon {
+  color: var(--success-edge);
+}
+
+.contact-form-material .message.material-error .message__icon path,
+.contact-form-material .message.material-error .message__close path,
+.contact-form-material .message.material-success .message__icon path,
+.contact-form-material .message.material-success .message__close path {
+  fill: currentColor;
+}
+
+.contact-form-material .message__close {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: inherit;
+  border: 0;
+  background: transparent;
+}
+
+.contact-form-material .message__close:focus-visible {
+  outline: 0.25rem solid var(--focus);
+  outline-offset: 0.2rem;
+  border-radius: 0.4rem;
+}
+
+.social-material.card1,
+.social-material.card2,
+.social-material.card3,
+.social-material.card4 {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--accent);
+  border: 0.1rem solid transparent;
+  background: var(--surface-fill) padding-box, var(--surface-edge-gradient) border-box;
+  box-shadow: var(--surface-shadow);
+  transition: transform var(--motion-fast) ease, opacity var(--motion-fast) ease;
+}
+
+.social-material.card1 { border-radius: var(--radius-social-1); }
+.social-material.card2 { border-radius: var(--radius-social-2); }
+.social-material.card3 { border-radius: var(--radius-social-3); }
+.social-material.card4 { border-radius: var(--radius-social-4); }
+
+.social-material.card1::before,
+.social-material.card2::before,
+.social-material.card3::before,
+.social-material.card4::before {
+  inset: 0;
+  border: 0;
+  border-radius: inherit;
+  background: var(--surface-texture);
+  box-shadow: none;
+  opacity: var(--surface-texture-opacity);
+  animation: none;
+}
+
+.social-material.card1:hover,
+.social-material.card2:hover,
+.social-material.card3:hover,
+.social-material.card4:hover {
+  color: var(--accent-strong);
+  scale: 1;
+  background-color: transparent;
+  opacity: 0.94;
+  transform: translateY(-0.3rem) scale(1.035);
+}
+
+.social-material.card1:focus-visible,
+.social-material.card2:focus-visible,
+.social-material.card3:focus-visible,
+.social-material.card4:focus-visible {
+  outline: 0.3rem solid var(--focus);
+  outline-offset: 0.3rem;
+}
+
+.social-material .github,
+.social-material .linkedin,
+.social-material .social-envelope,
+.social-material .whatsapp {
+  width: 3rem;
+  height: 3rem;
+  margin: 0;
+  color: currentColor;
+}
+
+.footer-material p {
+  margin: 0.5rem 0;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 650;
+  text-align: center;
+}
+
+.footer-material .footer-gif {
+  width: 5rem;
+  height: 5rem;
+  margin: 0 0.35rem -1rem;
+  object-fit: contain;
+}
+
+.theme-root[data-theme="water"] .footer-material .footer-gif {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: -0.5rem;
+}
+
+@media (max-width: 430px) {
+  .contact-form-material.form-container {
+    width: min(90rem, calc(100% - 2.4rem));
+    padding: 2rem;
+  }
+
+  .contact-form-material .form .material-input {
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .social-material .github,
+  .social-material .linkedin,
+  .social-material .social-envelope,
+  .social-material .whatsapp {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .contact-form-material .form .button-container .send-button.material-button,
+  .contact-form-material .form .button-container #reset-btn.reset-button.material-button {
+    padding: 1rem 0.8rem;
+    font-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form-material .form .material-input,
+  .social-material.card1,
+  .social-material.card2,
+  .social-material.card3,
+  .social-material.card4 {
+    transition: none !important;
+  }
+
+  .social-material.card1:hover,
+  .social-material.card2:hover,
+  .social-material.card3:hover,
+  .social-material.card4:hover {
+    transform: none;
+  }
+}

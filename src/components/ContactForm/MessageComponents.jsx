@@ -13,6 +13,15 @@ const Icon = ({ type, color }) => {
         />
       );
     }
+    if (type === 'error') {
+      return (
+        <path
+          d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm-1 4h2v7h-2V6zm0 9h2v2h-2v-2z"
+          fill={color}
+          fillRule="evenodd"
+        />
+      );
+    }
     // Default path for check icon
     return (
       <path
@@ -40,10 +49,10 @@ const Message = ({ message, icon: IconComponent, titleClass, closeIcon: CloseIco
   if (!message) return null; // Do not render if there's no message
 
   return (
-    <div className={`message ${titleClass}`}>
+    <div className={`message ${titleClass}`} role={titleClass.includes('error') ? 'alert' : 'status'}>
       <div className="message__icon"><IconComponent /></div>
       <div className="message__title">{message}</div>
-      <div className="message__close" onClick={closeMessage}><CloseIconComponent /></div>
+      <button type="button" className="message__close" aria-label="Dismiss message" onClick={closeMessage}><CloseIconComponent /></button>
     </div>
   );
 };
@@ -51,17 +60,17 @@ const Message = ({ message, icon: IconComponent, titleClass, closeIcon: CloseIco
 // ErrorMessage Component
 const ErrorMessage = ({ error, errorType, closeError }) => {
   const ErrorIcon = () => (
-    <Icon type="error" color="#EF665B" />
+    <Icon type="error" color="currentColor" />
   );
   const CloseIcon = () => (
-    <Icon type="close" color="#71192F" />
+    <Icon type="close" color="currentColor" />
   );
   
   return (
     <Message
       message={error}
       icon={ErrorIcon}
-      titleClass="error__title"
+      titleClass="error__title material-error"
       closeIcon={CloseIcon}
       closeMessage={() => closeError(errorType)}
     />
@@ -71,17 +80,17 @@ const ErrorMessage = ({ error, errorType, closeError }) => {
 // SuccessMessage Component
 const SuccessMessage = ({ message, closeMessage }) => {
   const SuccessIcon = () => (
-    <Icon type="check" color="#28A745" />
+    <Icon type="check" color="currentColor" />
   );
   const CloseIcon = () => (
-    <Icon type="close" color="#155724" />
+    <Icon type="close" color="currentColor" />
   );
 
   return (
     <Message
       message={message}
       icon={SuccessIcon}
-      titleClass="success__title"
+      titleClass="success__title material-success"
       closeIcon={CloseIcon}
       closeMessage={closeMessage}
     />

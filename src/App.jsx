@@ -11,6 +11,7 @@ import ContactForm from './components/ContactForm/ContactForm';
 import './App.css';
 import ScrollButton from './components/ScrollButton/ScrollButton';
 import ScrollAnimation from './components/ScrollAnimation';
+import { observeMaterialMotion } from './utils/materialMotion';
 
 function App() {
   const [isFireTheme, setIsFireTheme] = useState(() => {
@@ -19,6 +20,8 @@ function App() {
   });
 
   const [isLoading, setIsLoading] = useState(true); 
+
+  useEffect(() => observeMaterialMotion(), []);
 
   useEffect(() => {
     const checkReadyState = () => {
@@ -46,7 +49,7 @@ function App() {
   };
 
   return (
-    <div className="App">
+    <div className="App theme-root" data-theme={isFireTheme ? 'fire' : 'water'}>
       {isLoading ? ( 
         <LoadingSkeleton isFireTheme={isFireTheme} />
       ) : (
