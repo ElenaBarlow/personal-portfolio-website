@@ -1,0 +1,61 @@
+{
+  "theme": "water",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "link": {
+    "tag": "A",
+    "classes": "download-cv-link download-cv-link--water",
+    "href": "cv.jpg",
+    "download": "cv.jpg",
+    "nestedButton": false,
+    "rect": {
+      "x": 619.8,
+      "y": 472,
+      "width": 186.5,
+      "height": 56
+    },
+    "position": "relative",
+    "filter": "none",
+    "outlineWidth": "3px",
+    "outlineStyle": "none"
+  },
+  "label": {
+    "text": "Download CV",
+    "rect": {
+      "width": 122.5,
+      "height": 21.6
+    },
+    "fontFamily": "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+    "fontSize": "18px",
+    "color": "rgb(239, 251, 255)",
+    "background": "rgba(0, 0, 0, 0)",
+    "withinViewport": true
+  },
+  "fire": {
+    "particleCount": 0,
+    "flameWrapper": false,
+    "filterPresent": false,
+    "filterPrimitives": [],
+    "blendPresent": false,
+    "blurDeviation": null,
+    "matrixValues": null
+  },
+  "water": {
+    "waveElement": true,
+    "waveRunningAnimations": 0
+  },
+  "animations": {
+    "totalRunning": 210,
+    "downloadRunning": 2,
+    "downloadNames": [
+      "button-water-spin"
+    ],
+    "downloadNonCompositor": [],
+    "cartoonRunning": 204,
+    "cartoonNonCompositor": [],
+    "pausedHosts": 37,
+    "frameCount": 44
+  }
+}

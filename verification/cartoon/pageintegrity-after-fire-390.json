@@ -1,0 +1,30 @@
+{
+  "innerWidth": 390,
+  "innerHeight": 844,
+  "scrollWidth": 390,
+  "scrollHeight": 11668,
+  "bodyScrollWidth": 390,
+  "bodyScrollHeight": 11668,
+  "overflowX": "visible",
+  "downloadRect": {
+    "x": 117.703125,
+    "y": 1248.71875,
+    "width": 154.59375,
+    "height": 50,
+    "top": 1248.71875,
+    "right": 272.296875,
+    "bottom": 1298.71875,
+    "left": 117.703125
+  },
+  "effectsRect": {
+    "x": 195,
+    "y": 1298.71875,
+    "width": 0,
+    "height": 0,
+    "top": 1298.71875,
+    "right": 195,
+    "bottom": 1298.71875,
+    "left": 195
+  },
+  "materialMotionCount": 0
+}

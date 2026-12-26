@@ -204,16 +204,10 @@ function Introduction({ isFireTheme}) {
       </div>
       
   
-            <div className={`download-btn-container material-motion ${!isFireTheme ? 'water' : ''}`}> 
+            <div className={`download-btn-container ${!isFireTheme ? 'water' : ''}`}> 
               {isFireTheme ? (
-                <>
-                  <a className='btn download-cv-link download-cv-link--fire' href='cv.jpg' download='cv.jpg'>
-                    <span className='btn__flame' aria-hidden='true'>
-                      {Array.from({ length: 20 }, (_, index) => <span key={index} className='btn__p' />)}
-                    </span>
-                    <span className='btn__text'>Download CV</span>
-                  </a>
-                  <svg className='effects' xmlns='http://www.w3.org/2000/svg' aria-hidden='true' focusable='false'>
+                <a className='download-cv-link download-cv-link--fire' href='cv.jpg' download='cv.jpg'>
+                  <svg className='effects' xmlns='http://www.w3.org/2000/svg' width='0' height='0' aria-hidden='true' focusable='false'>
                     <defs>
                       <filter id='fire'>
                         <feGaussianBlur in='SourceGraphic' stdDeviation='6' result='blur' />
@@ -222,11 +216,27 @@ function Introduction({ isFireTheme}) {
                       </filter>
                     </defs>
                   </svg>
-                </>
+                  <span className='download-cv-link__flame' aria-hidden='true'>
+                    {Array.from({ length: 20 }, (_, index) => {
+                      const progress = index / 19;
+                      return (
+                        <span
+                          key={index}
+                          className='btn__p'
+                          style={{
+                            '--x': (4 + progress * 92).toFixed(2),
+                            '--y': (68 - Math.sin(progress * Math.PI) * 14).toFixed(2),
+                          }}
+                        />
+                      );
+                    })}
+                  </span>
+                  <span className='download-cv-link__label'>Download CV</span>
+                </a>
               ) : (
-                <a className='box download-cv-link download-cv-link--water' href='cv.jpg' download='cv.jpg'>
-                  <span className='cv-water'>Download<br />CV</span>
-                  <i aria-hidden='true' />
+                <a className='download-cv-link download-cv-link--water' href='cv.jpg' download='cv.jpg'>
+                  <i className='download-cv-link__water' aria-hidden='true' />
+                  <span className='download-cv-link__label'>Download CV</span>
                 </a>
               )}
             </div>

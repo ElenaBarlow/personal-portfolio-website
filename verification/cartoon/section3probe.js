@@ -9,7 +9,7 @@
   const clsOf = (el) => ((el?.className?.baseVal || el?.className || '').toString());
   const link = document.querySelector('.download-cv-link');
   const linkRect = link?.getBoundingClientRect();
-  const label = link?.querySelector('.btn__text, .cv-water');
+  const label = link?.querySelector('.download-cv-link__label');
   const labelRect = label?.getBoundingClientRect();
   const labelStyle = label ? getComputedStyle(label) : null;
   const animations = document.getAnimations();
@@ -66,7 +66,7 @@
       matrixValues: filter?.querySelector('feColorMatrix')?.getAttribute('values') || null
     },
     water: {
-      waveElement: !!document.querySelector('.download-cv-link--water i'),
+      waveElement: !!document.querySelector('.download-cv-link--water .download-cv-link__water'),
       waveRunningAnimations: runningDownload.filter((a) => ['animate', 'water-animate'].includes(a.animationName)).length
     },
     animations: {
