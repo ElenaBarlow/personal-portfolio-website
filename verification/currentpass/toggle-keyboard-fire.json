@@ -1,0 +1,77 @@
+{
+  "theme": "fire",
+  "states": [
+    {
+      "tag": "A",
+      "cls": "nav-item",
+      "label": "Skills",
+      "focusVisible": true,
+      "outline": "3px solid rgb(255, 209, 102)",
+      "outlineColor": "rgb(255, 209, 102)",
+      "outlineWidth": "3px",
+      "outlineStyle": "solid",
+      "focusVar": "#ffd166",
+      "color": "rgb(255, 179, 71)"
+    },
+    {
+      "tag": "A",
+      "cls": "nav-item",
+      "label": "Projects",
+      "focusVisible": true,
+      "outline": "3px solid rgb(255, 209, 102)",
+      "outlineColor": "rgb(255, 209, 102)",
+      "outlineWidth": "3px",
+      "outlineStyle": "solid",
+      "focusVar": "#ffd166",
+      "color": "rgb(255, 179, 71)"
+    },
+    {
+      "tag": "A",
+      "cls": "nav-item",
+      "label": "Services",
+      "focusVisible": true,
+      "outline": "3px solid rgb(255, 209, 102)",
+      "outlineColor": "rgb(255, 209, 102)",
+      "outlineWidth": "3px",
+      "outlineStyle": "solid",
+      "focusVar": "#ffd166",
+      "color": "rgb(255, 179, 71)"
+    },
+    {
+      "tag": "A",
+      "cls": "nav-item",
+      "label": "Contact",
+      "focusVisible": true,
+      "outline": "3px solid rgb(255, 209, 102)",
+      "outlineColor": "rgb(255, 209, 102)",
+      "outlineWidth": "3px",
+      "outlineStyle": "solid",
+      "focusVar": "#ffd166",
+      "color": "rgb(255, 179, 71)"
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "theme-toggle__half theme-toggle__half--fire",
+      "label": "Fire theme",
+      "focusVisible": true,
+      "outline": "3px solid rgb(255, 209, 102)",
+      "outlineColor": "rgb(255, 209, 102)",
+      "outlineWidth": "3px",
+      "outlineStyle": "solid",
+      "focusVar": "#ffd166",
+      "color": "rgb(255, 179, 71)"
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "theme-toggle__half theme-toggle__half--water",
+      "label": "Water theme",
+      "focusVisible": true,
+      "outline": "3px solid rgb(255, 209, 102)",
+      "outlineColor": "rgb(255, 209, 102)",
+      "outlineWidth": "3px",
+      "outlineStyle": "solid",
+      "focusVar": "#ffd166",
+      "color": "rgb(0, 93, 122)"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+(()=>{const a=document.querySelector('.download-cv-link');const l=document.querySelector('.download-cv-link__label');const ar=a.getBoundingClientRect(),lr=l.getBoundingClientRect();return {a:{w:ar.width,h:ar.height},l:{w:lr.width,h:lr.height},font:getComputedStyle(l).fontSize,weight:getComputedStyle(l).fontWeight,padding:getComputedStyle(a).padding}})()

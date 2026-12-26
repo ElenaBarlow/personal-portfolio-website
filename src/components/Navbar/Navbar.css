@@ -8,6 +8,7 @@
   font-family: fontWater;
   src: url(AquinoDemo-511lj.ttf);
   font-display: swap;
+  unicode-range: U+0-26, U+28-2017, U+201A-10FFFF;
 }
 
 .site-header {
@@ -300,4 +301,52 @@
 .theme-root[data-theme="water"] .nav-item:hover,
 .theme-root[data-theme="water"] .nav-item:focus-visible {
   color: var(--accent-strong);
+}
+
+.theme-toggle {
+  --frame-band: 0.9rem;
+  padding: 1.1rem;
+}
+
+.theme-toggle__icon {
+  width: 3rem;
+  height: 3rem;
+  overflow: visible;
+}
+
+.theme-toggle__icon-main {
+  fill: currentColor;
+  stroke: color-mix(in srgb, currentColor 72%, #000);
+  stroke-width: 0.35;
+  stroke-linejoin: round;
+}
+
+.theme-toggle__icon-detail {
+  fill: none;
+  stroke: var(--toggle-icon-detail, #fff3d6);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle__icon--fire .theme-toggle__icon-detail {
+  fill: var(--toggle-icon-detail, #fff3d6);
+  stroke-width: 0.25;
+}
+
+.theme-toggle__half--water {
+  --toggle-icon-detail: #e8f7fc;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-toggle__half,
+  .theme-toggle__icon {
+    transition: none;
+  }
+}
+
+.theme-root .theme-toggle {
+  --frame-band: 0.9rem;
+  padding: 1.3rem;
 }

@@ -1,6 +1,21 @@
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const fmt = (value) => Math.round(value * 10) / 10;
 
+function capsulePath(x, y, width, height) {
+  const radius = Math.min(height / 2, width / 2);
+  const right = x + width;
+  const bottom = y + height;
+  return `M${fmt(x + radius)} ${fmt(y)}` +
+    `H${fmt(right - radius)}` +
+    `A${fmt(radius)} ${fmt(radius)} 0 0 1 ${fmt(right)} ${fmt(y + radius)}` +
+    `V${fmt(bottom - radius)}` +
+    `A${fmt(radius)} ${fmt(radius)} 0 0 1 ${fmt(right - radius)} ${fmt(bottom)}` +
+    `H${fmt(x + radius)}` +
+    `A${fmt(radius)} ${fmt(radius)} 0 0 1 ${fmt(x)} ${fmt(bottom - radius)}` +
+    `V${fmt(y + radius)}` +
+    `A${fmt(radius)} ${fmt(radius)} 0 0 1 ${fmt(x + radius)} ${fmt(y)}Z`;
+}
+
 function noise(seed, index) {
   const value = Math.sin(seed * 91.17 + index * 37.31) * 10000;
   return value - Math.floor(value);
@@ -212,8 +227,8 @@ function cornerCommand(corner, width, height, base, start) {
   return `Q${fmt(control[0])} ${fmt(control[1])} ${fmt(start[0])} ${fmt(start[1])}`;
 }
 
-function irregularRectDetails(width, height, type, amplitude, seed, energy = 1, hostRadii = null) {
-  const requestedBase = amplitude + 12;
+function irregularRectDetails(width, height, type, amplitude, seed, energy = 1, hostRadii = null, baseOverride = 0) {
+  const requestedBase = baseOverride || amplitude + 12;
   const base = Math.min(requestedBase, Math.max(5, Math.min(width, height) * 0.4));
   const radii = normalizeRadii(hostRadii, width, height, base);
   const [tl, tr, br, bl] = radii;
@@ -246,7 +261,9 @@ function irregularRectDetails(width, height, type, amplitude, seed, energy = 1, 
       if (type === 'fire') {
         const { angle, inward } = edgeFlickerTransform(spec.edge);
         const strength = Math.max(3, feature.peak - feature.valley);
-        const size = clamp(strength * 0.52 + feature.span * 0.05, 5, 13);
+        const minimumSize = clamp(amplitude * 0.48, 2, 5);
+        const maximumSize = Math.max(minimumSize, clamp(amplitude * 1.25, 5, 13));
+        const size = clamp(strength * 0.52 + feature.span * 0.05, minimumSize, maximumSize);
         flickerCandidates.push({
           x: (peakPoint[0] + valleyPoint[0]) / 2 + inward[0] * size * 0.56,
           y: (peakPoint[1] + valleyPoint[1]) / 2 + inward[1] * size * 0.56,
@@ -261,7 +278,7 @@ function irregularRectDetails(width, height, type, amplitude, seed, energy = 1, 
           edge: spec.edge,
           strength: feature.peak,
           order: crestCandidates.length,
-          size: clamp(feature.span * 0.24, 5, 11),
+          size: clamp(feature.span * 0.24, clamp(amplitude * 0.5, 2, 5), Math.max(5, clamp(amplitude * 1.28, 5, 11))),
         });
       }
     });
@@ -573,8 +590,12 @@ function orbWaterDetails(width, height, band, seed) {
 export function buildFrameGeometry({ width, height, type, seed = 1, bandOverride = 0, radius = 0, radii = null, variant = 'frame', energy = 1 }) {
   if (!width || !height || width < 8 || height < 8) return null;
 
+  const minDimension = Math.min(width, height);
+  const minimumBand = Math.min(20, Math.max(8, minDimension * 0.08));
+  const maximumBand = 40;
+
   if (variant === 'orb') {
-    const band = clamp(bandOverride || Math.min(width, height) * 0.085, 20, 40);
+    const band = clamp(bandOverride || minDimension * 0.085, minimumBand, maximumBand);
     const amplitude = band * (type === 'fire' ? 0.68 * energy : 0.44);
     const details = type === 'water' ? orbWaterDetails(width, height, band, seed) : { droplets: [], highlights: [] };
     return {
@@ -585,6 +606,25 @@ export function buildFrameGeometry({ width, height, type, seed = 1, bandOverride
       droplets: details.droplets,
       flickers: type === 'fire' ? orbFlickers(width, height, amplitude, seed) : [],
       ripples: type === 'water' ? waterRipples(width, height, band, 'orb') : [],
+    };
+  }
+
+  if (variant === 'pill') {
+    const band = clamp(bandOverride || minDimension * 0.125, minimumBand, maximumBand);
+    const inset = band + 4;
+    const outerInset = 1;
+    return {
+      band,
+      outer: capsulePath(outerInset, outerInset, width - outerInset * 2, height - outerInset * 2),
+      inner: capsulePath(inset, inset, Math.max(4, width - inset * 2), Math.max(4, height - inset * 2)),
+      highlights: type === 'water' ? [
+        `M${fmt(width * 0.2)} ${fmt(band * 0.62)}q${fmt(width * 0.08)} ${fmt(-band * 0.14)} ${fmt(width * 0.16)} 0`,
+        `M${fmt(width * 0.58)} ${fmt(height - band * 0.6)}q${fmt(width * 0.07)} ${fmt(band * 0.13)} ${fmt(width * 0.14)} 0`,
+      ] : [],
+      droplets: [],
+      flickers: [],
+      crests: [],
+      ripples: [],
     };
   }
 
@@ -608,8 +648,8 @@ export function buildFrameGeometry({ width, height, type, seed = 1, bandOverride
     };
   }
 
-  const naturalBand = clamp(Math.min(width, height) * 0.1, 20, 40);
-  const band = clamp(bandOverride || naturalBand, 20, 40);
+  const naturalBand = clamp(minDimension * 0.1, minimumBand, maximumBand);
+  const band = clamp(bandOverride || naturalBand, minimumBand, maximumBand);
   const amplitude = band * (type === 'fire' ? 0.52 * energy : 0.43);
   const panelOverlap = 4;
   const innerInset = band + panelOverlap;
@@ -617,7 +657,8 @@ export function buildFrameGeometry({ width, height, type, seed = 1, bandOverride
   const innerHeight = Math.max(4, height - innerInset * 2);
   const innerAmplitude = clamp(band * (type === 'fire' ? 0.18 : 0.15), 3, 7);
 
-  const rect = irregularRectDetails(width, height, type, amplitude, seed, energy, radii);
+  const smallBase = band < 20 ? innerInset * (type === 'fire' ? 0.93 : 0.86) : 0;
+  const rect = irregularRectDetails(width, height, type, amplitude, seed, energy, radii, smallBase);
 
   return {
     band,

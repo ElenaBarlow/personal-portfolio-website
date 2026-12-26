@@ -1,0 +1,28 @@
+{
+  "method": "WCAG relative luminance. Page text is measured on --page-bg. Card/popup text uses the worst surface-gradient stop, not the best. Gradient button labels show both the center stop behind the centered label and the worst endpoint range. Water section headings are large text with a two-layer fill/stroke treatment.",
+  "fire": {
+    "nav items, hero h1, services subsection headings: primary on page": 18.77,
+    "hero h2 and section headings: accent on page": 11.44,
+    "popup quote: accent on worst popup surface stop": 10.2,
+    "project/service/skill/certificate/contact/accordion titles: primary on worst surface stop": 16.72,
+    "project Preview/Code links: accent on worst surface stop": 10.2,
+    "download/Send/Reset labels: center gradient stop": 4.91,
+    "download/Send/Reset labels: resting endpoint range": "3.08-7.75",
+    "close icon non-text contrast": 9.76,
+    "fire toggle icon non-text contrast": 11.0,
+    "water toggle icon non-text contrast": 5.38
+  },
+  "water": {
+    "nav items, hero h1, services subsection headings: primary on page": 13.51,
+    "hero h2: accent on page": 5.21,
+    "section headings: accent-strong fill on page / accent-deep stroke on page": "3.93 / 8.38 (large text)",
+    "popup quote: accent on worst popup surface stop": 4.97,
+    "project/service/skill/certificate/contact/accordion titles: primary on worst surface stop": 12.89,
+    "project Preview/Code links: accent on worst surface stop": 4.97,
+    "download/Send/Reset labels: center gradient stop": 4.66,
+    "download/Send/Reset labels: resting endpoint range": "4.08-5.41",
+    "close icon non-text contrast": 4.3,
+    "fire toggle icon non-text contrast": 11.0,
+    "water toggle icon non-text contrast": 5.38
+  }
+}

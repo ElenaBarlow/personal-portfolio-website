@@ -328,3 +328,18 @@
 .section-divider:hover .cartoon-frame__core {
   stroke-width: 6;
 }
+
+.cartoon-frame--pill .cartoon-frame__layer--fire-0,
+.cartoon-frame--pill .cartoon-frame__layer--water-0 {
+  animation-name: frame-crossfade-a;
+}
+
+.cartoon-frame--pill .cartoon-frame__layer--fire-1,
+.cartoon-frame--pill .cartoon-frame__layer--water-1 {
+  animation-name: frame-crossfade-b;
+}
+
+.cartoon-frame--pill .cartoon-frame__layer--fire-2,
+.cartoon-frame--pill .cartoon-frame__layer--water-2 {
+  animation-name: frame-crossfade-c;
+}

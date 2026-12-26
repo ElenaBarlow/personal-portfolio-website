@@ -1,0 +1,485 @@
+{
+  "theme": "water",
+  "width": 1440,
+  "clientWidth": 1426,
+  "scrollWidth": 1426,
+  "scrollHeight": 8979,
+  "reduced": false,
+  "profile": {
+    "host": {
+      "x": 498,
+      "y": 141,
+      "width": 430,
+      "height": 430,
+      "top": 141,
+      "right": 928,
+      "bottom": 571,
+      "left": 498
+    },
+    "band": "3.4rem",
+    "padding": "34px",
+    "imageBox": 362,
+    "bandPercentOfHost": 7.91,
+    "radius": "50%"
+  },
+  "social": {
+    "rects": [
+      {
+        "x": 594,
+        "y": 8540.77,
+        "width": 115,
+        "height": 115,
+        "top": 8540.77,
+        "right": 709,
+        "bottom": 8655.77,
+        "left": 594
+      },
+      {
+        "x": 717,
+        "y": 8540.77,
+        "width": 115,
+        "height": 115,
+        "top": 8540.77,
+        "right": 832,
+        "bottom": 8655.77,
+        "left": 717
+      },
+      {
+        "x": 594,
+        "y": 8663.77,
+        "width": 115,
+        "height": 115,
+        "top": 8663.77,
+        "right": 709,
+        "bottom": 8778.77,
+        "left": 594
+      },
+      {
+        "x": 717,
+        "y": 8663.77,
+        "width": 115,
+        "height": 115,
+        "top": 8663.77,
+        "right": 832,
+        "bottom": 8778.77,
+        "left": 717
+      }
+    ],
+    "gapX": 8,
+    "gapY": 8,
+    "bands": [
+      "1rem",
+      "1rem",
+      "1rem",
+      "1rem"
+    ],
+    "icons": [
+      {
+        "x": 636.5,
+        "y": 8583.27,
+        "width": 30,
+        "height": 30,
+        "top": 8583.27,
+        "right": 666.5,
+        "bottom": 8613.27,
+        "left": 636.5
+      },
+      {
+        "x": 759.5,
+        "y": 8583.27,
+        "width": 30,
+        "height": 30,
+        "top": 8583.27,
+        "right": 789.5,
+        "bottom": 8613.27,
+        "left": 759.5
+      },
+      {
+        "x": 636.5,
+        "y": 8706.27,
+        "width": 30,
+        "height": 30,
+        "top": 8706.27,
+        "right": 666.5,
+        "bottom": 8736.27,
+        "left": 636.5
+      },
+      {
+        "x": 759.5,
+        "y": 8706.27,
+        "width": 30,
+        "height": 30,
+        "top": 8706.27,
+        "right": 789.5,
+        "bottom": 8736.27,
+        "left": 759.5
+      }
+    ],
+    "iconColors": [
+      "rgb(0, 132, 170)",
+      "rgb(0, 132, 170)",
+      "rgb(0, 132, 170)",
+      "rgb(0, 132, 170)"
+    ],
+    "motionLayers": 0,
+    "runningSocialAnimations": []
+  },
+  "toggle": {
+    "host": {
+      "x": 1270,
+      "y": 25,
+      "width": 140,
+      "height": 72,
+      "top": 25,
+      "right": 1410,
+      "bottom": 97,
+      "left": 1270
+    },
+    "band": "0.9rem",
+    "padding": "13px",
+    "halves": [
+      {
+        "x": 1283,
+        "y": 38,
+        "width": 56,
+        "height": 46,
+        "top": 38,
+        "right": 1339,
+        "bottom": 84,
+        "left": 1283
+      },
+      {
+        "x": 1341,
+        "y": 38,
+        "width": 56,
+        "height": 46,
+        "top": 38,
+        "right": 1397,
+        "bottom": 84,
+        "left": 1341
+      }
+    ],
+    "icons": [
+      {
+        "x": 1296,
+        "y": 46,
+        "width": 30,
+        "height": 30,
+        "top": 46,
+        "right": 1326,
+        "bottom": 76,
+        "left": 1296
+      },
+      {
+        "x": 1354,
+        "y": 46,
+        "width": 30,
+        "height": 30,
+        "top": 46,
+        "right": 1384,
+        "bottom": 76,
+        "left": 1354
+      }
+    ],
+    "pressed": [
+      "false",
+      "true"
+    ],
+    "labels": [
+      "Fire theme",
+      "Water theme"
+    ],
+    "tabIndex": [
+      0,
+      0
+    ],
+    "focus": {
+      "active": true,
+      "outline": "3px rgb(255, 179, 71)"
+    },
+    "iconPaths": [
+      2,
+      3
+    ]
+  },
+  "scrollButton": {
+    "initiallyPresent": false,
+    "presentAfterScroll": true,
+    "rect": {
+      "x": 1358,
+      "y": 932,
+      "width": 48,
+      "height": 48,
+      "top": 932,
+      "right": 1406,
+      "bottom": 980,
+      "left": 1358
+    },
+    "position": "fixed",
+    "zIndex": "999",
+    "hitSelf": true,
+    "beforeClickY": 220,
+    "afterClickY": 0
+  },
+  "fonts": {
+    "navItem": {
+      "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+      "size": "19px",
+      "weight": "400",
+      "color": "rgb(6, 43, 61)"
+    },
+    "heroH1": {
+      "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+      "size": "60px",
+      "weight": "400",
+      "color": "rgb(6, 43, 61)"
+    },
+    "heroH2": {
+      "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+      "size": "43px",
+      "weight": "400",
+      "color": "rgb(0, 111, 145)"
+    },
+    "heroLong": {
+      "font": "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "size": "19px",
+      "weight": "500",
+      "color": "rgb(49, 95, 112)"
+    },
+    "download": {
+      "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+      "size": "18px",
+      "weight": "400",
+      "color": "rgb(239, 251, 255)"
+    },
+    "sectionHeading": {
+      "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+      "size": "88px",
+      "weight": "400",
+      "color": "rgba(0, 0, 0, 0)"
+    },
+    "skillName": {
+      "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+      "size": "18px",
+      "weight": "400",
+      "color": "rgb(6, 43, 61)"
+    },
+    "certificateName": {
+      "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+      "size": "20px",
+      "weight": "400",
+      "color": "rgb(6, 43, 61)"
+    },
+    "projectTitle": {
+      "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+      "size": "20px",
+      "weight": "400",
+      "color": "rgb(6, 43, 61)"
+    },
+    "projectBody": {
+      "font": "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "size": "15.5px",
+      "weight": "500",
+      "color": "rgb(49, 95, 112)"
+    },
+    "serviceTitle": {
+      "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+      "size": "23px",
+      "weight": "400",
+      "color": "rgb(6, 43, 61)"
+    },
+    "serviceBody": {
+      "font": "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "size": "17px",
+      "weight": "500",
+      "color": "rgb(49, 95, 112)"
+    },
+    "servicesH2": {
+      "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+      "size": "44px",
+      "weight": "400",
+      "color": "rgb(6, 43, 61)"
+    },
+    "contactHeading": {
+      "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+      "size": "30px",
+      "weight": "400",
+      "color": "rgb(6, 43, 61)"
+    },
+    "input": {
+      "font": "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "size": "16px",
+      "weight": "600",
+      "color": "rgb(18, 58, 76)"
+    },
+    "send": {
+      "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+      "size": "16px",
+      "weight": "400",
+      "color": "rgb(239, 251, 255)"
+    },
+    "reset": {
+      "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+      "size": "16px",
+      "weight": "400",
+      "color": "rgb(239, 251, 255)"
+    },
+    "footer": {
+      "font": "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "size": "30px",
+      "weight": "650",
+      "color": "rgb(49, 95, 112)"
+    }
+  },
+  "popup": {
+    "portalParent": "BODY",
+    "zIndex": "999999",
+    "position": "fixed",
+    "popup": {
+      "x": 370,
+      "y": 90,
+      "width": 700,
+      "height": 820,
+      "top": 90,
+      "right": 1070,
+      "bottom": 910,
+      "left": 370
+    },
+    "panel": {
+      "x": 418,
+      "y": 138,
+      "width": 604,
+      "height": 724,
+      "top": 138,
+      "right": 1022,
+      "bottom": 862,
+      "left": 418
+    },
+    "hits": {
+      "center": {
+        "tag": "BUTTON",
+        "insideOverlay": true,
+        "insidePopup": true,
+        "isClose": false,
+        "cls": "accordion-item-header material-focus"
+      },
+      "close": {
+        "tag": "path",
+        "insideOverlay": true,
+        "insidePopup": true,
+        "isClose": true,
+        "cls": "[object SVGAnimatedString]"
+      },
+      "frameTopLeft": {
+        "tag": "DIV",
+        "insideOverlay": true,
+        "insidePopup": true,
+        "isClose": false,
+        "cls": "popup material-surface material-fx material-scrollbar "
+      },
+      "frameBottomRight": {
+        "tag": "DIV",
+        "insideOverlay": true,
+        "insidePopup": true,
+        "isClose": false,
+        "cls": "popup material-surface material-fx material-scrollbar "
+      },
+      "accordion": {
+        "tag": "BUTTON",
+        "insideOverlay": true,
+        "insidePopup": true,
+        "isClose": false,
+        "cls": "accordion-item-header material-focus"
+      }
+    },
+    "close": {
+      "rect": {
+        "x": 964,
+        "y": 148,
+        "width": 48,
+        "height": 48,
+        "top": 148,
+        "right": 1012,
+        "bottom": 196,
+        "left": 964
+      },
+      "clearance": {
+        "top": 10,
+        "right": 10
+      },
+      "color": "rgb(0, 132, 170)",
+      "background": "rgba(0, 0, 0, 0) linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(222, 243, 250, 0.93) 52%, rgba(246, 253, 255, 0.95)) repeat scroll 0% 0% / auto padding-box border-box",
+      "border": "2px solid rgb(0, 122, 156)",
+      "outline": "3px rgb(0, 132, 170)",
+      "icon": {
+        "x": 975.5,
+        "y": 159.5,
+        "width": 25,
+        "height": 25,
+        "top": 159.5,
+        "right": 1000.5,
+        "bottom": 184.5,
+        "left": 975.5
+      }
+    },
+    "figure": {
+      "rect": {
+        "x": 630,
+        "y": 148,
+        "width": 170,
+        "height": 170,
+        "top": 148,
+        "right": 800,
+        "bottom": 318,
+        "left": 630
+      },
+      "badSamples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "maxBad": 0,
+      "minTopMargin": 40.52000000000001,
+      "maxBottomOverflow": -559.19,
+      "minLeftMargin": 238.65999999999997,
+      "maxRightOverflow": -248.65999999999997,
+      "animationNames": [
+        "water-droplet",
+        "sleep_mouth",
+        "water-ripple"
+      ],
+      "displayed": "block"
+    },
+    "accordionSamples": [
+      {
+        "scrollTop": 0,
+        "minRightClearance": 22,
+        "minLeftClearance": 0,
+        "lastBottomClearance": -662.91,
+        "crossing": false
+      },
+      {
+        "scrollTop": 342,
+        "minRightClearance": 22,
+        "minLeftClearance": 0,
+        "lastBottomClearance": -320.91,
+        "crossing": false
+      },
+      {
+        "scrollTop": 683,
+        "minRightClearance": 22,
+        "minLeftClearance": 0,
+        "lastBottomClearance": 20.09,
+        "crossing": false
+      }
+    ]
+  },
+  "animations": {
+    "cartoonRunning": 141,
+    "ambientRunning": 2,
+    "totalRunning": 155
+  }
+}

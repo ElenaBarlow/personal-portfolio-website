@@ -1208,3 +1208,31 @@ align-self: center;
     padding: calc(var(--frame-band) + 2.6rem);
   }
 }
+
+.contact-component-container .social-material.card1,
+.contact-component-container .social-material.card2,
+.contact-component-container .social-material.card3,
+.contact-component-container .social-material.card4 {
+  --frame-band: 1rem;
+  width: 11.5rem;
+  height: 11.5rem;
+}
+
+@media (max-width: 430px) {
+  .contact-component-container .social-material.card1,
+  .contact-component-container .social-material.card2,
+  .contact-component-container .social-material.card3,
+  .contact-component-container .social-material.card4 {
+    --frame-band: 0.9rem;
+    width: 11rem;
+    height: 11rem;
+  }
+}
+
+.theme-root .contact-form-material .form-heading,
+.theme-root .contact-form-material .form .button-container .send-button.material-button,
+.theme-root .contact-form-material .form .button-container #reset-btn.reset-button.material-button {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}

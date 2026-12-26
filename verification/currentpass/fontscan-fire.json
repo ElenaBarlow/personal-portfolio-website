@@ -1,0 +1,441 @@
+{
+  "headings": [
+    {
+      "tag": "H1",
+      "cls": "name-h1",
+      "text": "Hello, I'm",
+      "font": "myFont"
+    },
+    {
+      "tag": "H2",
+      "cls": "name-h2",
+      "text": "Frontend/Email Web Developer",
+      "font": "myFont"
+    },
+    {
+      "tag": "H3",
+      "cls": "introduction-description-h3",
+      "text": "I am a passionate British email and frontend web developer (with fireb",
+      "font": "Segoe UI"
+    },
+    {
+      "tag": "H1",
+      "cls": "skills-h1 section-heading",
+      "text": "Skills",
+      "font": "myFont"
+    },
+    {
+      "tag": "H1",
+      "cls": "projects-h1 section-heading",
+      "text": "Projects",
+      "font": "myFont"
+    },
+    {
+      "tag": "H1",
+      "cls": "services-h1 section-heading",
+      "text": "Services",
+      "font": "myFont"
+    },
+    {
+      "tag": "H2",
+      "cls": "services-h2",
+      "text": "Frontend/Backend Development",
+      "font": "myFont"
+    },
+    {
+      "tag": "H3",
+      "cls": "service-card-title",
+      "text": "Responsive Web Design and Development",
+      "font": "myFont"
+    },
+    {
+      "tag": "H3",
+      "cls": "service-card-title",
+      "text": "HTML, CSS, and JavaScript Expertise",
+      "font": "myFont"
+    },
+    {
+      "tag": "H3",
+      "cls": "service-card-title",
+      "text": "UI/UX Implementation",
+      "font": "myFont"
+    },
+    {
+      "tag": "H2",
+      "cls": "services-h2",
+      "text": "Email Development",
+      "font": "myFont"
+    },
+    {
+      "tag": "H3",
+      "cls": "service-card-title",
+      "text": "Custom Responsive Email Template Design",
+      "font": "myFont"
+    },
+    {
+      "tag": "H3",
+      "cls": "service-card-title",
+      "text": "Email Campaign Management",
+      "font": "myFont"
+    },
+    {
+      "tag": "H3",
+      "cls": "service-card-title",
+      "text": "Integration with Email Marketing Platforms",
+      "font": "myFont"
+    },
+    {
+      "tag": "H1",
+      "cls": "contact-h1 contact-heading-material section-heading",
+      "text": "Contact",
+      "font": "myFont"
+    }
+  ],
+  "buttonsWithText": [
+    {
+      "tag": "A",
+      "cls": "download-cv-link download-cv-link--fire",
+      "text": "Download CV",
+      "font": "Segoe UI",
+      "hasText": true
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "send-button material-button elemental-action",
+      "text": "Send",
+      "font": "myFont",
+      "hasText": true
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "reset-button material-button material-button--quiet elemental-action",
+      "text": "Reset",
+      "font": "myFont",
+      "hasText": true
+    }
+  ],
+  "paragraphs": [
+    {
+      "tag": "P",
+      "cls": "about-me-popup",
+      "text": "Interested to know more about me?",
+      "font": "Segoe UI",
+      "len": 33
+    },
+    {
+      "tag": "P",
+      "cls": "skill-name",
+      "text": "HTML",
+      "font": "myFont",
+      "len": 4
+    },
+    {
+      "tag": "P",
+      "cls": "skill-name",
+      "text": "CSS",
+      "font": "myFont",
+      "len": 3
+    },
+    {
+      "tag": "P",
+      "cls": "skill-name",
+      "text": "Javascript",
+      "font": "myFont",
+      "len": 10
+    },
+    {
+      "tag": "P",
+      "cls": "skill-name",
+      "text": "React",
+      "font": "myFont",
+      "len": 5
+    },
+    {
+      "tag": "P",
+      "cls": "skill-name",
+      "text": "Sass",
+      "font": "myFont",
+      "len": 4
+    },
+    {
+      "tag": "P",
+      "cls": "skill-name",
+      "text": "Material UI",
+      "font": "myFont",
+      "len": 11
+    },
+    {
+      "tag": "P",
+      "cls": "skill-name",
+      "text": "Responsive UI/UX Design",
+      "font": "myFont",
+      "len": 23
+    },
+    {
+      "tag": "P",
+      "cls": "skill-name",
+      "text": "Firebase",
+      "font": "myFont",
+      "len": 8
+    },
+    {
+      "tag": "P",
+      "cls": "skill-name",
+      "text": "Github",
+      "font": "myFont",
+      "len": 6
+    },
+    {
+      "tag": "P",
+      "cls": "skill-name",
+      "text": "Git",
+      "font": "myFont",
+      "len": 3
+    },
+    {
+      "tag": "P",
+      "cls": "skill-name",
+      "text": "Hubspot Academy",
+      "font": "myFont",
+      "len": 15
+    },
+    {
+      "tag": "P",
+      "cls": "skill-name",
+      "text": "Mailchimp",
+      "font": "myFont",
+      "len": 9
+    },
+    {
+      "tag": "P",
+      "cls": "skill-name",
+      "text": "Litmus",
+      "font": "myFont",
+      "len": 6
+    },
+    {
+      "tag": "P",
+      "cls": "skill-name",
+      "text": "Email on Acid",
+      "font": "myFont",
+      "len": 13
+    },
+    {
+      "tag": "P",
+      "cls": "skill-name",
+      "text": "Canva",
+      "font": "myFont",
+      "len": 5
+    },
+    {
+      "tag": "P",
+      "cls": "certificate-name",
+      "text": "Responsive Web Design Certificate",
+      "font": "myFont",
+      "len": 33
+    },
+    {
+      "tag": "P",
+      "cls": "certificate-name",
+      "text": "Front End Development Certificate",
+      "font": "myFont",
+      "len": 33
+    },
+    {
+      "tag": "P",
+      "cls": "certificate-name",
+      "text": "Email Marketing/Design Certificate",
+      "font": "myFont",
+      "len": 34
+    },
+    {
+      "tag": "P",
+      "cls": "card-title",
+      "text": "Project 1",
+      "font": "myFont",
+      "len": 9
+    },
+    {
+      "tag": "P",
+      "cls": "card-body",
+      "text": "Description for project 1.",
+      "font": "Segoe UI",
+      "len": 26
+    },
+    {
+      "tag": "P",
+      "cls": "card-title",
+      "text": "Coffina Cafe",
+      "font": "myFont",
+      "len": 12
+    },
+    {
+      "tag": "P",
+      "cls": "card-body",
+      "text": "Responsive react based website made for a coffee shop.",
+      "font": "Segoe UI",
+      "len": 54
+    },
+    {
+      "tag": "P",
+      "cls": "card-title",
+      "text": "Currency Converter",
+      "font": "myFont",
+      "len": 18
+    },
+    {
+      "tag": "P",
+      "cls": "card-body",
+      "text": "Currency converter with advanced features created in using react, vite",
+      "font": "Segoe UI",
+      "len": 101
+    },
+    {
+      "tag": "P",
+      "cls": "card-title",
+      "text": "The Amish Craftsman",
+      "font": "myFont",
+      "len": 19
+    },
+    {
+      "tag": "P",
+      "cls": "card-body",
+      "text": "Responsive promotional email for a furniture company.",
+      "font": "Segoe UI",
+      "len": 53
+    },
+    {
+      "tag": "P",
+      "cls": "card-title",
+      "text": "World Lens",
+      "font": "myFont",
+      "len": 10
+    },
+    {
+      "tag": "P",
+      "cls": "card-body",
+      "text": "Responsive newsletter email for a travel blog website.",
+      "font": "Segoe UI",
+      "len": 54
+    },
+    {
+      "tag": "P",
+      "cls": "card-title",
+      "text": "Shopping",
+      "font": "myFont",
+      "len": 8
+    },
+    {
+      "tag": "P",
+      "cls": "card-body",
+      "text": "Responsive transactional email after a purchase from an E-commerce web",
+      "font": "Segoe UI",
+      "len": 75
+    },
+    {
+      "tag": "P",
+      "cls": "card-title",
+      "text": "Owl Security",
+      "font": "myFont",
+      "len": 12
+    },
+    {
+      "tag": "P",
+      "cls": "card-body",
+      "text": "Responsive operational email for resetting user's password.",
+      "font": "Segoe UI",
+      "len": 59
+    },
+    {
+      "tag": "P",
+      "cls": "card-title",
+      "text": "Project 2",
+      "font": "myFont",
+      "len": 9
+    },
+    {
+      "tag": "P",
+      "cls": "card-body",
+      "text": "Description for project 2.",
+      "font": "Segoe UI",
+      "len": 26
+    },
+    {
+      "tag": "P",
+      "cls": "service-card-body",
+      "text": "Create fully responsive and mobile-friendly websites that provide a se",
+      "font": "Segoe UI",
+      "len": 112
+    },
+    {
+      "tag": "P",
+      "cls": "service-card-body",
+      "text": "Utilize modern HTML, CSS, JavaScript and react framework to build dyna",
+      "font": "Segoe UI",
+      "len": 97
+    },
+    {
+      "tag": "P",
+      "cls": "service-card-body",
+      "text": "Collaborate with designers to implement intuitive and visually appeali",
+      "font": "Segoe UI",
+      "len": 118
+    },
+    {
+      "tag": "P",
+      "cls": "service-card-body",
+      "text": "Create visually appealing, dynamic, interactive and responsive custom ",
+      "font": "Segoe UI",
+      "len": 220
+    },
+    {
+      "tag": "P",
+      "cls": "service-card-body",
+      "text": "Plan, create, and execute email campaigns to maximize engagement and c",
+      "font": "Segoe UI",
+      "len": 81
+    },
+    {
+      "tag": "P",
+      "cls": "service-card-body",
+      "text": "Seamlessly integrate email templates with popular platforms like Mailc",
+      "font": "Segoe UI",
+      "len": 75
+    },
+    {
+      "tag": "INPUT",
+      "cls": "material-input form-input",
+      "text": "Name",
+      "font": "Segoe UI",
+      "len": 4
+    },
+    {
+      "tag": "INPUT",
+      "cls": "material-input form-input",
+      "text": "Email",
+      "font": "Segoe UI",
+      "len": 5
+    },
+    {
+      "tag": "TEXTAREA",
+      "cls": "material-input form-textarea",
+      "text": "Write your message/details here...",
+      "font": "Segoe UI",
+      "len": 34
+    },
+    {
+      "tag": "P",
+      "cls": "",
+      "text": "Made withby Elena Barlow.",
+      "font": "Segoe UI",
+      "len": 25
+    },
+    {
+      "tag": "P",
+      "cls": "",
+      "text": "© 2024. All rights reserved.",
+      "font": "Segoe UI",
+      "len": 28
+    }
+  ]
+}

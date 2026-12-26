@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useId, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import './Introduction.css';
 import '../../PopupFire.scss';
 import '../../PopupWater.scss';
@@ -10,9 +11,9 @@ function PopupFigure({ isFireTheme }) {
     <div className={`popup-figure popup-figure--${isFireTheme ? 'fire' : 'water'}`} aria-hidden="true">
       {isFireTheme ? (
         <div className="fire">
+          <div className="fire-left"><div className="main-fire" /><div className="particle-fire" /></div>
           <div className="fire-center"><div className="main-fire" /><div className="particle-fire" /></div>
           <div className="fire-right"><div className="main-fire" /><div className="particle-fire" /></div>
-          <div className="fire-left"><div className="main-fire" /><div className="particle-fire" /></div>
           <div className="fire-bottom"><div className="main-fire" /></div>
         </div>
       ) : (
@@ -168,7 +169,7 @@ function Introduction({ isFireTheme}) {
           <div id="pop-textcontainer">
           <p className='about-me-popup'> <a className='material-link' href='#popup1' ref={popupLinkRef} onClick={togglePopup}>Interested to know more about me?</a></p>
           </div>
-          {isPopupOpen && (
+          {isPopupOpen && createPortal(
             <div className="overlay" onClick={togglePopup}>
               <div
                 className={`popup material-surface material-fx material-scrollbar ${isClosing ? 'popup-closing' : ''}`}
@@ -180,7 +181,11 @@ function Introduction({ isFireTheme}) {
               >
             <CartoonFrame />
             <div className="popup-inner-panel">
-            <button className='close material-button material-button--quiet' type="button" aria-label="Close about popup" ref={closeButtonRef} onClick={togglePopup}>&times;</button>
+            <button className='close material-button material-button--quiet' type="button" aria-label="Close about popup" ref={closeButtonRef} onClick={togglePopup}>
+              <svg className="close__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 7l10 10M17 7L7 17" />
+              </svg>
+            </button>
 
 		<div className="content material-scrollbar">
     <main>
@@ -222,8 +227,9 @@ function Introduction({ isFireTheme}) {
 		</div>
             </div>
 	</div>
-</div> 
-)}
+</div>,
+            document.body
+          )}
         </div> 
       </div>
       

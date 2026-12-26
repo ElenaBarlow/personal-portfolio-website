@@ -1,0 +1,21 @@
+{
+  "method": "WCAG relative luminance. Gradient buttons are measured at the center stop immediately behind the centered label; card text uses the darkest/lightest surface stop.",
+  "fire": {
+    "nav items, hero h1, services h2: primary on page": 18.77,
+    "hero h2 and section headings: accent on page": 11.44,
+    "popup quote: accent on popup surface": 11.23,
+    "project, service, skill, certificate, contact heading, accordion titles: primary on surface": 18.42,
+    "download, Send and Reset labels: dark text at center gradient stop": 4.91,
+    "close icon non-text contrast": 9.76,
+    "fire toggle icon non-text contrast": 11.0
+  },
+  "water": {
+    "nav items, hero h1, services h2: primary on page": 13.51,
+    "hero h2 and section headings: accent on page": 5.21,
+    "popup quote: accent on popup surface": 5.7,
+    "project, service, skill, certificate, contact heading, accordion titles: primary on surface": 14.78,
+    "download, Send and Reset labels: light text on lightest button stop": 4.67,
+    "close icon non-text contrast": 4.3,
+    "water toggle icon non-text contrast": 5.38
+  }
+}
