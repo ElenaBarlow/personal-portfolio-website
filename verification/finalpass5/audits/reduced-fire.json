@@ -1,0 +1,15 @@
+{
+  "reducedMatches": true,
+  "flecksDisplay": [
+    "none"
+  ],
+  "ctaRunDisplay": [
+    "none",
+    "none"
+  ],
+  "ctaRippleDisplay": "none",
+  "ctaTransition": "0s | arrow 0s | heat 0s",
+  "ctaAnimations": 0,
+  "nameAnimations": 0,
+  "tetherOverlay": false
+}

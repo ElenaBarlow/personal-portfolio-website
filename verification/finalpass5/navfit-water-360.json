@@ -1,0 +1,33 @@
+{
+  "innerWidth": 360,
+  "mobileMenu": true,
+  "fontSize": "27px",
+  "fontFamily": "fontWater",
+  "padding": "16px",
+  "itemHeights": [
+    60,
+    60,
+    60,
+    60,
+    60
+  ],
+  "itemWidths": [
+    143,
+    147,
+    189,
+    192,
+    185
+  ],
+  "singleLineEach": true,
+  "distinctRowTops": 5,
+  "onOneRow": "column (menu)",
+  "navRows": {
+    "logoTop": 41,
+    "toggleTop": 25,
+    "navTop": 25
+  },
+  "maxRight": 344,
+  "scrollW": 360,
+  "clientW": 360,
+  "horizontalOverflow": false
+}

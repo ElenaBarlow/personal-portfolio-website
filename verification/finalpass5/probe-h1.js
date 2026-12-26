@@ -1,0 +1,1 @@
+(() => { const r = document.querySelector('.name-h1').getBoundingClientRect(); const s = document.querySelector('.section-heading').getBoundingClientRect(); return { h1: [r.left, r.top, r.width, r.height], sec: [s.left, s.top, s.width, s.height], vh: innerHeight }; })()

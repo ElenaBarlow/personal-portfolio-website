@@ -1,0 +1,33 @@
+{
+  "innerWidth": 390,
+  "mobileMenu": true,
+  "fontSize": "27px",
+  "fontFamily": "myFont",
+  "padding": "16px",
+  "itemHeights": [
+    52,
+    52,
+    52,
+    52,
+    52
+  ],
+  "itemWidths": [
+    124,
+    112,
+    155,
+    159,
+    150
+  ],
+  "singleLineEach": true,
+  "distinctRowTops": 5,
+  "onOneRow": "column (menu)",
+  "navRows": {
+    "logoTop": 36,
+    "toggleTop": 25,
+    "navTop": 25
+  },
+  "maxRight": 374,
+  "scrollW": 390,
+  "clientW": 390,
+  "horizontalOverflow": false
+}

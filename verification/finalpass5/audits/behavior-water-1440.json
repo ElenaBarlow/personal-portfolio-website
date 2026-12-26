@@ -1,0 +1,68 @@
+{
+  "theme": "water",
+  "width": 1440,
+  "reduced": false,
+  "mouse": {
+    "startY": 0,
+    "yAt60ms": 129,
+    "overlayEarly": {
+      "present": true,
+      "pe": "none",
+      "z": "900",
+      "children": 11
+    },
+    "overlayMid": {
+      "present": true,
+      "pe": "none",
+      "z": "900",
+      "children": 11
+    },
+    "hitBeneathCord": "material-orb material-fx",
+    "finalY": 1769,
+    "overlayAfter": {
+      "present": false
+    },
+    "hash": "#skills",
+    "sectionTop": 0
+  },
+  "lifetimeMs": 862,
+  "cancelByWheel": {
+    "before": {
+      "present": true,
+      "pe": "none",
+      "z": "900",
+      "children": 11
+    },
+    "after": {
+      "present": false
+    }
+  },
+  "cancelByClick": {
+    "before": {
+      "present": true,
+      "pe": "none",
+      "z": "900",
+      "children": 11
+    },
+    "after": {
+      "present": false
+    }
+  },
+  "keyboard": {
+    "overlayEarly": {
+      "present": true,
+      "pe": "none",
+      "z": "900",
+      "children": 11
+    },
+    "hash": "#about",
+    "finalY": 141,
+    "activeIsNav": "nav-item"
+  },
+  "scrollTopBtn": {
+    "present": true,
+    "hitIsButton": true,
+    "z": "999"
+  },
+  "stickyNavNote": "relative"
+}

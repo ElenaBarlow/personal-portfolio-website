@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import './Navbar.css';
 import fireLogo from '../../img/personal-logo-fire.png';
 import waterLogo from '../../img/personal-logo-water.png';
 import LitText from '../LitText/LitText';
+import { headingFor, playTether } from './tether';
 
 const NAV_ITEMS = ['about', 'skills', 'projects', 'services', 'contact'];
 
@@ -94,11 +96,21 @@ function ThemeToggleShell() {
 function Navbar({ onSetTheme, isFireTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const cancelTether = useRef(null);
+
+  useEffect(() => () => cancelTether.current?.(), []);
+
   const handleNavLinkClick = (e, targetId) => {
     e.preventDefault();
     const targetElement = document.getElementById(targetId);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
+      const origin = e.currentTarget.getBoundingClientRect();
+      flushSync(() => setMenuOpen(false));
+      targetElement.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      if (window.location.hash !== `#${targetId}`) window.history.pushState(null, '', `#${targetId}`);
+      cancelTether.current?.();
+      cancelTether.current = reduced ? null : playTether({ from: origin, target: headingFor(targetId), isFire: isFireTheme });
     }
     setMenuOpen(false);
   };

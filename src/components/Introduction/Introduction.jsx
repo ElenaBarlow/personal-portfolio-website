@@ -29,30 +29,46 @@ function PopupFigure({ isFireTheme }) {
   );
 }
 
-// Covers the slowest theme: the water wave on the last letter plus its stagger.
-const NAME_BURST_MS = 2400;
+// Covers the slowest theme: the longest ash fleck on the last letter plus its stagger.
+const NAME_BURST_MS = 2800;
 
-// Ash and embers: mostly dim, a few bright. Offsets are in em of the letter size.
+// Light ash: dull greys and browns, a couple slightly warm. Travel is in em of the letter size.
+// px/py: where it peaks, fx: where it ends sideways, drop: how far it arcs back down.
 const FLECKS = [
-  { left: 22, top: 62, dx: -0.55, wx: 0.22, dy: -1.5, rot: 140, size: 0.09, delay: 60, dur: 1250, tone: 'dim' },
-  { left: 70, top: 46, dx: 0.7, wx: -0.25, dy: -1.7, rot: -190, size: 0.14, delay: 140, dur: 1400, tone: 'hot' },
-  { left: 46, top: 76, dx: 0.2, wx: -0.3, dy: -1.2, rot: 90, size: 0.065, delay: 220, dur: 1100, tone: 'dim' },
-  { left: 30, top: 36, dx: -0.9, wx: -0.1, dy: -1.9, rot: -120, size: 0.17, delay: 100, dur: 1500, tone: 'mid' },
-  { left: 80, top: 70, dx: 0.95, wx: 0.35, dy: -1.35, rot: 210, size: 0.08, delay: 300, dur: 1200, tone: 'dim' },
+  { left: 24, top: 66, w: 4, h: 3, shape: 0, color: '#8a8078', px: -0.18, py: -0.7, fx: -0.5, drop: 0.35, rot: 150, delay: 40, dur: 1500, op: 0.95 },
+  { left: 68, top: 48, w: 3, h: 2, shape: 1, color: '#a39a91', px: 0.22, py: -0.95, fx: 0.62, drop: 0.28, rot: -120, delay: 170, dur: 1350, op: 0.9 },
+  { left: 46, top: 78, w: 2, h: 2, shape: 2, color: '#6c625b', px: -0.05, py: -0.55, fx: 0.18, drop: 0.4, rot: 90, delay: 300, dur: 1200, op: 0.95 },
+  { left: 32, top: 38, w: 3, h: 2.5, shape: 3, color: '#93684a', px: -0.3, py: -1.1, fx: -0.85, drop: 0.45, rot: -180, delay: 90, dur: 1550, op: 0.85 },
+  { left: 80, top: 70, w: 2, h: 3, shape: 1, color: '#776d66', px: 0.12, py: -0.6, fx: 0.55, drop: 0.5, rot: 60, delay: 460, dur: 1300, op: 0.9 },
+  { left: 56, top: 30, w: 1.5, h: 1.5, shape: 0, color: '#a8704a', px: 0.28, py: -1.25, fx: 0.9, drop: 0.3, rot: 170, delay: 600, dur: 1250, op: 0.8 },
+  { left: 14, top: 56, w: 3.5, h: 2, shape: 2, color: '#857a72', px: -0.24, py: -0.8, fx: -0.4, drop: 0.55, rot: -70, delay: 240, dur: 1450, op: 0.9 },
+];
+
+const SHAPES = [
+  'polygon(10% 30%, 55% 0, 100% 40%, 70% 100%, 20% 85%)',
+  'polygon(0 20%, 60% 5%, 95% 55%, 45% 100%, 15% 70%)',
+  'polygon(25% 0, 100% 25%, 80% 90%, 30% 100%, 0 50%)',
+  'polygon(0 40%, 40% 0, 90% 15%, 100% 70%, 50% 100%)',
 ];
 
 function fleckStyle(fleck, index) {
-  const flip = index % 2 ? -0.8 : 1;
-  const lift = 1 + (index % 3) * 0.12;
+  const flip = index % 2 ? -0.85 : 1;
+  const lift = 1 + (index % 3) * 0.1;
+  const em = (value) => `${value.toFixed(2)}em`;
   return {
     left: `${fleck.left}%`,
     top: `${fleck.top}%`,
-    '--sz': `${fleck.size}em`,
-    '--fx': `${(fleck.dx * flip).toFixed(2)}em`,
-    '--wx': `${(fleck.wx * flip).toFixed(2)}em`,
-    '--fy': `${(fleck.dy * lift).toFixed(2)}em`,
-    '--rot': `${fleck.rot}deg`,
-    '--fdelay': `${fleck.delay}ms`,
+    '--w': `${fleck.w}px`,
+    '--h': `${fleck.h}px`,
+    '--c': fleck.color,
+    '--clip': SHAPES[(fleck.shape + index) % SHAPES.length],
+    '--fo': fleck.op,
+    '--px': em(fleck.px * flip),
+    '--py': em(fleck.py * lift),
+    '--fx': em(fleck.fx * flip),
+    '--drop': em(fleck.drop),
+    '--rot': `${Math.round(fleck.rot * (index % 2 ? -1 : 1))}deg`,
+    '--fdelay': `${fleck.delay + (index % 4) * 35}ms`,
     '--fdur': `${fleck.dur}ms`,
   };
 }
@@ -80,7 +96,7 @@ function HeroName() {
         <span key={index} className="name-li" aria-hidden="true" style={{ '--i': index }}>
           <span className="name-glyph">{letter}</span>
           {FLECKS.map((fleck, flickIndex) => (
-            <span key={flickIndex} className={`name-fleck name-fleck--${fleck.tone}`} style={fleckStyle(fleck, index + flickIndex)} />
+            <span key={flickIndex} className="name-fleck" style={fleckStyle(fleck, index + flickIndex)} />
           ))}
         </span>
       ))}
@@ -220,7 +236,27 @@ function Introduction({ isFireTheme}) {
             </h3>
           </section>
           <div id="pop-textcontainer">
-          <p className='about-me-popup'> <a className='material-link' href='#popup1' ref={popupLinkRef} onClick={togglePopup}>Interested to know more about me?</a></p>
+          <div className="about-cta-wrap">
+            <button type="button" className="about-cta" ref={popupLinkRef} aria-haspopup="dialog" onClick={togglePopup}>
+              <span className="about-cta__heat" aria-hidden="true" />
+              <span className="about-cta__label">Interested to know more about me?</span>
+              <span className="about-cta__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M5 9.5c2.4 1 4.9 4.1 7 6.6 2.1-2.5 4.6-5.6 7-6.6M12 16.4V4.5" /></svg>
+              </span>
+              <span className="about-cta__run about-cta__run--fire" aria-hidden="true">
+                <svg className="about-cta__flame" viewBox="0 0 22 28" focusable="false">
+                  <path className="about-cta__flame-outer" d="M11 1c1 5 6 7 7.5 12 1.2 4-.4 8.600-3.500 11-1.200 1-2.600 1.600-4 1.600S8.200 25 7 24c-3.200-2.400-5-7-3.700-11 .8-2.400 2.500-3.800 3.500-6 .6 1.600 1.200 2.800 2.400 3.200C9 8.500 10 5 11 1Z" />
+                  <path className="about-cta__flame-core" d="M11 13c1.600 2.200 3.800 3.600 3.800 7 0 2.800-1.700 4.600-3.800 4.600S7.200 22.800 7.200 20c0-3.400 2.800-4.800 3.800-7Z" />
+                </svg>
+              </span>
+              <span className="about-cta__run about-cta__run--water" aria-hidden="true">
+                <svg className="about-cta__wave about-cta__wave--back" viewBox="0 0 80 12" preserveAspectRatio="none" focusable="false"><path d="M0 6Q5 1 10 6T20 6T30 6T40 6T50 6T60 6T70 6T80 6V12H0Z" /></svg>
+                <svg className="about-cta__wave about-cta__wave--front" viewBox="0 0 80 12" preserveAspectRatio="none" focusable="false"><path d="M0 7Q5 3 10 7T20 7T30 7T40 7T50 7T60 7T70 7T80 7V12H0Z" /></svg>
+              </span>
+              <span className="about-cta__ripple" aria-hidden="true" />
+              <span className="about-cta__ripple about-cta__ripple--late" aria-hidden="true" />
+            </button>
+          </div>
           </div>
           {isPopupOpen && createPortal(
             <div className="overlay" onClick={togglePopup}>

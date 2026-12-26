@@ -1,0 +1,110 @@
+{
+  "theme": "water",
+  "width": 1440,
+  "reduced": false,
+  "rest": {
+    "ul": [
+      316.1,
+      651,
+      164.3,
+      82
+    ],
+    "row": [
+      25,
+      651,
+      1401,
+      82
+    ],
+    "h2": [
+      25,
+      753,
+      1401,
+      59
+    ],
+    "panel": [
+      25,
+      847,
+      1050,
+      415.3
+    ],
+    "sw": 1426,
+    "sh": 8927
+  },
+  "mid": {
+    "ul": [
+      316.1,
+      651,
+      164.3,
+      82
+    ],
+    "row": [
+      25,
+      651,
+      1401,
+      82
+    ],
+    "h2": [
+      25,
+      753,
+      1401,
+      59
+    ],
+    "panel": [
+      25,
+      847,
+      1050,
+      415.3
+    ],
+    "sw": 1426,
+    "sh": 8927
+  },
+  "after": {
+    "ul": [
+      316.1,
+      651,
+      164.3,
+      82
+    ],
+    "row": [
+      25,
+      651,
+      1401,
+      82
+    ],
+    "h2": [
+      25,
+      753,
+      1401,
+      59
+    ],
+    "panel": [
+      25,
+      847,
+      1050,
+      415.3
+    ],
+    "sw": 1426,
+    "sh": 8927
+  },
+  "layoutUnchangedMid": true,
+  "layoutUnchangedAfter": true,
+  "info": {
+    "running": 5,
+    "animNames": [
+      "hero-letter-in",
+      "name-wave"
+    ],
+    "keyframeProps": [
+      "transform",
+      "opacity"
+    ],
+    "filters": 0,
+    "fleckCount": 35,
+    "perLetter": 7,
+    "fleckDisplay": "none",
+    "burstClass": "name-ul name-ul--burst",
+    "srText": "Elena",
+    "liAriaHidden": true
+  },
+  "end": "name-ul  | running=0"
+}

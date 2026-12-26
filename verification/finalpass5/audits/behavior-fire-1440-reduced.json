@@ -1,0 +1,53 @@
+{
+  "theme": "fire",
+  "width": 1440,
+  "reduced": true,
+  "mouse": {
+    "startY": 0,
+    "yAt60ms": 1769,
+    "overlayEarly": {
+      "present": false
+    },
+    "overlayMid": {
+      "present": false
+    },
+    "hitBeneathCord": "lit__ch lit-part",
+    "finalY": 1769,
+    "overlayAfter": {
+      "present": false
+    },
+    "hash": "#skills",
+    "sectionTop": 0
+  },
+  "lifetimeMs": 0,
+  "cancelByWheel": {
+    "before": {
+      "present": false
+    },
+    "after": {
+      "present": false
+    }
+  },
+  "cancelByClick": {
+    "before": {
+      "present": false
+    },
+    "after": {
+      "present": false
+    }
+  },
+  "keyboard": {
+    "overlayEarly": {
+      "present": false
+    },
+    "hash": "#about",
+    "finalY": 141,
+    "activeIsNav": "nav-item"
+  },
+  "scrollTopBtn": {
+    "present": true,
+    "hitIsButton": true,
+    "z": "999"
+  },
+  "stickyNavNote": "relative"
+}

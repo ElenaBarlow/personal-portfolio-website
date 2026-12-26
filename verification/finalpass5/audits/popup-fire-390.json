@@ -1,0 +1,77 @@
+{
+  "theme": "fire",
+  "width": 390,
+  "open": true,
+  "initial": {
+    "scrollTop": 0,
+    "scrollHeight": 1242,
+    "clientHeight": 633,
+    "max": 609,
+    "scrollbarWidth": "none",
+    "barPx": 0,
+    "accordionW": 274.8,
+    "contentW": 274.8,
+    "lastBottomGap": -588.2,
+    "lastVisible": false
+  },
+  "afterWheel": {
+    "scrollTop": 608,
+    "scrollHeight": 1242,
+    "clientHeight": 633,
+    "max": 609,
+    "scrollbarWidth": "none",
+    "barPx": 0,
+    "accordionW": 274.8,
+    "contentW": 274.8,
+    "lastBottomGap": 19.8,
+    "lastVisible": true
+  },
+  "afterPageDown": {
+    "scrollTop": 608,
+    "scrollHeight": 1242,
+    "clientHeight": 633,
+    "max": 609,
+    "scrollbarWidth": "none",
+    "barPx": 0,
+    "accordionW": 274.8,
+    "contentW": 274.8,
+    "lastBottomGap": 19.8,
+    "lastVisible": true
+  },
+  "afterEnd": {
+    "scrollTop": 608,
+    "scrollHeight": 1242,
+    "clientHeight": 633,
+    "max": 609,
+    "scrollbarWidth": "none",
+    "barPx": 0,
+    "accordionW": 274.8,
+    "contentW": 274.8,
+    "lastBottomGap": 19.8,
+    "lastVisible": true
+  },
+  "afterTabToLast": {
+    "focusLabel": "What's my general life goals?",
+    "inView": true,
+    "scrollTop": 609
+  },
+  "expandShift": {
+    "accordionWBefore": 274.8,
+    "accordionWAfter": 274.8,
+    "scrollHeightBefore": 1242,
+    "scrollHeightAfter": 5413,
+    "barPxAfter": 0
+  },
+  "expandedEnd": {
+    "scrollTop": 4780,
+    "scrollHeight": 5413,
+    "clientHeight": 633,
+    "max": 4780,
+    "scrollbarWidth": "none",
+    "barPx": 0,
+    "accordionW": 274.8,
+    "contentW": 274.8,
+    "lastBottomGap": 20,
+    "lastVisible": true
+  }
+}

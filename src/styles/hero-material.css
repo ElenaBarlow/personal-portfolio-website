@@ -53,17 +53,13 @@
 .name-fleck {
   position: absolute;
   display: none;
-  width: var(--sz, 0.08em);
-  height: var(--sz, 0.08em);
-  border-radius: 60% 40% 55% 45%;
-  background: #8f3a12;
+  width: var(--w, 3px);
+  height: var(--h, 2px);
+  background: var(--c, #6f655e);
+  clip-path: var(--clip, polygon(10% 30%, 55% 0, 100% 40%, 70% 100%, 20% 85%));
   opacity: 0;
   pointer-events: none;
 }
-
-.name-fleck--dim { --fo: 0.45; background: #b8561c; }
-.name-fleck--mid { --fo: 0.7; background: #ff9f2e; }
-.name-fleck--hot { --fo: 0.95; background: #fff0b8; }
 
 .theme-root[data-theme="fire"] .name-fleck {
   display: block;
@@ -74,26 +70,29 @@
 }
 
 .theme-root[data-theme="fire"] .name-ul--burst .name-fleck {
-  animation: name-ember var(--fdur, 1.2s) ease-out calc(var(--i) * 90ms + var(--fdelay, 100ms)) both;
+  animation: name-ash var(--fdur, 1.3s) cubic-bezier(0.3, 0.1, 0.4, 1) calc(var(--i) * 90ms + var(--fdelay, 100ms)) both;
 }
 
 .theme-root[data-theme="water"] .name-ul--burst .name-glyph {
   animation: name-wave 1.7s ease-in-out calc(var(--i) * 150ms) both;
 }
 
+/* The letter is gone by 30% while the ash keeps travelling, then it reforms at the end. */
 @keyframes name-burn {
   0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-  14% { opacity: 0.9; transform: translate3d(0, -0.05em, 0) scale(1.02, 0.98); }
-  38% { opacity: 0; transform: translate3d(0.12em, -0.5em, 0) skewX(-8deg) scale(0.82, 1.12); }
-  62% { opacity: 0; transform: translate3d(0, 0.12em, 0) scale(0.96); }
+  10% { opacity: 0.82; transform: translate3d(0.01em, -0.03em, 0) scale(1, 1.01); }
+  30% { opacity: 0; transform: translate3d(0.05em, -0.2em, 0) scale(0.94, 1.06); }
+  70% { opacity: 0; transform: translate3d(0, 0.06em, 0) scale(0.98); }
   100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
-@keyframes name-ember {
-  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-  12% { opacity: var(--fo, 0.5); }
-  45% { opacity: calc(var(--fo, 0.5) * 0.8); transform: translate3d(var(--wx), calc(var(--fy) * 0.45), 0) rotate(calc(var(--rot) * 0.5)) scale(0.85); }
-  100% { opacity: 0; transform: translate3d(var(--fx), var(--fy), 0) rotate(var(--rot)) scale(0.35); }
+/* Lift, drift sideways while tumbling, then arc back down a little as it fades. */
+@keyframes name-ash {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg); }
+  10% { opacity: var(--fo, 0.7); }
+  38% { opacity: var(--fo, 0.7); transform: translate3d(var(--px), var(--py), 0) rotate(calc(var(--rot) * 0.4)); }
+  70% { opacity: calc(var(--fo, 0.7) * 0.7); transform: translate3d(calc(var(--px) + (var(--fx) - var(--px)) * 0.7), calc(var(--py) + var(--drop) * 0.35), 0) rotate(calc(var(--rot) * 0.8)); }
+  100% { opacity: 0; transform: translate3d(var(--fx), calc(var(--py) + var(--drop)), 0) rotate(var(--rot)); }
 }
 
 @keyframes name-wave {
@@ -764,4 +763,281 @@
 html.theme-root body .App *:not(.nav-item):not(.section-heading):not(.lit-part),
 html.theme-root body > .overlay .popup * {
   font-family: var(--font-body);
+}
+
+/* Popup: scrolling stays, the bar is hidden. Content width no longer changes when the bar would have appeared. */
+.theme-root .popup .content,
+.theme-root .popup main,
+.theme-root .popup {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.theme-root .popup .content::-webkit-scrollbar,
+.theme-root .popup main::-webkit-scrollbar,
+.theme-root .popup::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* "Interested to know more about me?": a pull tab, not a sentence. */
+.about-cta-wrap {
+  display: flex;
+  margin-top: 2.4rem;
+}
+
+.theme-root .about-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  box-sizing: border-box;
+  width: min(100%, 52rem);
+  min-height: 6.6rem;
+  padding: 1.2rem 1.4rem 1.4rem 2.2rem;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: left;
+  letter-spacing: -0.01em;
+  background: var(--fx-surface-fill);
+  border: 0.2rem solid var(--edge-strong);
+  border-bottom: 0.7rem solid var(--edge-strong);
+  border-radius: 1.8rem 0.6rem 1.8rem 0.6rem;
+  box-shadow: var(--surface-shadow);
+  cursor: pointer;
+  transition: transform var(--motion-fast) ease, border-color var(--motion-medium) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-root[data-theme="fire"] .about-cta { border-bottom-color: var(--fire-orange); }
+
+.theme-root .about-cta:hover,
+.theme-root .about-cta:focus-visible {
+  transform: translateY(-0.2rem);
+}
+
+.theme-root[data-theme="fire"] .about-cta:hover,
+.theme-root[data-theme="fire"] .about-cta:focus-visible {
+  border-color: var(--fire-amber);
+}
+
+.theme-root[data-theme="water"] .about-cta:hover,
+.theme-root[data-theme="water"] .about-cta:focus-visible {
+  border-color: var(--accent-strong);
+}
+
+.theme-root .about-cta:active { transform: translateY(0.1rem); }
+
+.theme-root .about-cta:focus-visible {
+  outline: 0.3rem solid var(--focus);
+  outline-offset: 0.35rem;
+}
+
+.about-cta__label {
+  position: relative;
+  z-index: 2;
+}
+
+.about-cta__arrow {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50% 46% 52% 48%;
+  transition: transform var(--motion-medium) ease;
+}
+
+.theme-root[data-theme="fire"] .about-cta__arrow { background: var(--accent-strong); }
+.theme-root[data-theme="water"] .about-cta__arrow { background: var(--accent); }
+
+.about-cta__arrow svg {
+  width: 2.4rem;
+  height: 2.4rem;
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-root[data-theme="fire"] .about-cta__arrow svg { stroke: var(--text-inverse); }
+.theme-root[data-theme="water"] .about-cta__arrow svg { stroke: #effbff; }
+
+.theme-root .about-cta:hover .about-cta__arrow,
+.theme-root .about-cta:focus-visible .about-cta__arrow {
+  transform: translateY(0.3rem);
+}
+
+.about-cta__heat {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity var(--motion-medium) ease;
+  pointer-events: none;
+}
+
+.theme-root[data-theme="fire"] .about-cta__heat {
+  background: linear-gradient(0deg, rgba(255, 122, 31, 0.5), rgba(179, 38, 13, 0.2) 45%, transparent 78%);
+}
+
+.theme-root[data-theme="water"] .about-cta__heat {
+  background: linear-gradient(0deg, rgba(95, 190, 220, 0.5), rgba(95, 190, 220, 0.14) 50%, transparent 80%);
+}
+
+.theme-root .about-cta:hover .about-cta__heat,
+.theme-root .about-cta:focus-visible .about-cta__heat {
+  opacity: 1;
+}
+
+.about-cta__run {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: none;
+  height: 3.8rem;
+  pointer-events: none;
+}
+
+.theme-root[data-theme="fire"] .about-cta__run--fire,
+.theme-root[data-theme="water"] .about-cta__run--water {
+  display: block;
+}
+
+.about-cta__flame {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2.8rem;
+  height: 3.6rem;
+  overflow: visible;
+  opacity: 0;
+  transform-origin: 50% 100%;
+}
+
+.about-cta__flame-outer { fill: #ff7a1f; stroke: #5a1408; stroke-width: 1; stroke-linejoin: round; }
+.about-cta__flame-core { fill: #ffd166; }
+
+.theme-root .about-cta:hover .about-cta__flame,
+.theme-root .about-cta:focus-visible .about-cta__flame {
+  animation: cta-flame-run 2.2s ease-in-out infinite;
+}
+
+@keyframes cta-flame-run {
+  0% { opacity: 0; transform: translate3d(0, 0.2rem, 0) scale(0.7); }
+  8% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  30% { transform: translate3d(calc((100cqw + 0.8rem) * 0.3), 0, 0) scale(1.05, 0.94); }
+  55% { transform: translate3d(calc((100cqw + 0.8rem) * 0.55), 0, 0) scale(0.95, 1.08); }
+  92% { opacity: 1; transform: translate3d(calc(100cqw + 0.8rem), 0, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(calc(100cqw + 0.8rem), 0.2rem, 0) scale(0.7); }
+}
+
+.about-cta__wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 1.4rem;
+  opacity: 0;
+  transition: opacity var(--motion-medium) ease;
+}
+
+.about-cta__wave--back path { fill: rgba(63, 180, 210, 0.55); }
+.about-cta__wave--front path { fill: #0084aa; }
+.about-cta__wave--front { height: 1rem; }
+
+.theme-root .about-cta:hover .about-cta__wave,
+.theme-root .about-cta:focus-visible .about-cta__wave {
+  opacity: 1;
+  animation: cta-wave 2.6s linear infinite;
+}
+
+.theme-root .about-cta:hover .about-cta__wave--back,
+.theme-root .about-cta:focus-visible .about-cta__wave--back {
+  animation-duration: 4s;
+  animation-direction: reverse;
+}
+
+@keyframes cta-wave {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.about-cta__ripple {
+  position: absolute;
+  top: 50%;
+  right: 1.4rem;
+  z-index: 1;
+  display: none;
+  width: 4rem;
+  height: 4rem;
+  margin-top: -2rem;
+  border: 0.2rem solid var(--accent-strong);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.theme-root[data-theme="water"] .about-cta__ripple { display: block; }
+
+.theme-root .about-cta:hover .about-cta__ripple,
+.theme-root .about-cta:focus-visible .about-cta__ripple {
+  animation: cta-ripple 1.9s ease-out infinite;
+}
+
+.theme-root .about-cta:hover .about-cta__ripple--late,
+.theme-root .about-cta:focus-visible .about-cta__ripple--late {
+  animation-delay: 0.95s;
+}
+
+@keyframes cta-ripple {
+  0% { opacity: 0.75; transform: scale(0.7); }
+  100% { opacity: 0; transform: scale(2.1); }
+}
+
+@media (max-width: 430px) {
+  .theme-root .about-cta {
+    min-height: 6.2rem;
+    padding: 1.1rem 1.2rem 1.3rem 1.8rem;
+    font-size: 1.65rem;
+  }
+
+  .about-cta__arrow {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-root .about-cta,
+  .about-cta__arrow,
+  .about-cta__heat,
+  .about-cta__wave {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .theme-root .about-cta:hover,
+  .theme-root .about-cta:focus-visible,
+  .theme-root .about-cta:hover .about-cta__arrow,
+  .theme-root .about-cta:focus-visible .about-cta__arrow {
+    transform: none;
+  }
+
+  .about-cta__run,
+  .about-cta__ripple {
+    display: none !important;
+  }
 }

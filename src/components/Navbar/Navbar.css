@@ -442,3 +442,23 @@
   color: var(--accent-strong);
 }
 
+
+/* Nav label scale. Wide screens: sized so five links still fit on one row beside the logo and toggle. */
+.theme-root .nav-item {
+  font-size: clamp(2rem, 1.7vw, 2.4rem);
+  padding-inline: clamp(0.8rem, 1.1vw, 1.6rem);
+}
+
+@media (max-width: 1212px) {
+  .theme-root .nav-item {
+    font-size: 2.6rem;
+    padding-inline: 1.6rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 430px) {
+  .theme-root .nav-item {
+    font-size: 2.7rem;
+  }
+}
