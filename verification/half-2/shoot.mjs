@@ -14,6 +14,7 @@ const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'shoot-'));
 fs.mkdirSync(outDir, { recursive: true });
 const chrome = spawn(chromePath, [`--remote-debugging-port=${port}`, `--user-data-dir=${userDir}`, '--headless=new', '--no-first-run', '--autoplay-policy=no-user-gesture-required', '--force-device-scale-factor=1', 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const shotSleep = +(process.env.SHOT_SLEEP || 2200);
 
 async function endpoint() {
   for (let i = 0; i < 80; i++) {
@@ -62,7 +63,7 @@ try {
       const pt = await evalJs(`(()=>{const el=document.querySelector(${JSON.stringify(process.env.HOVER)});if(!el)return null;const r=el.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()`);
       if (pt) { await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: pt.x, y: pt.y }); }
     }
-    await sleep(2200);
+    await sleep(shotSleep);
     const shot = await send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(outDir, `${name}-${theme}-${width}.png`), Buffer.from(shot.result.data, 'base64'));
     console.log('saved', name, y);

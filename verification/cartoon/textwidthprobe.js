@@ -1,0 +1,1 @@
+[...document.querySelectorAll('.name-h2')].map((el)=>{const range=document.createRange();range.selectNodeContents(el);const r=range.getBoundingClientRect();return {text:el.textContent,font:getComputedStyle(el).fontSize,block:el.getBoundingClientRect().toJSON(),textRect:r.toJSON()}})

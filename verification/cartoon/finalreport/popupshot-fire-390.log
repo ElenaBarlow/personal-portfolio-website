@@ -1,0 +1,52 @@
+saved popup 0
+PAGE ERRORS: [
+  'Warning: The tag <%s> is unrecognized in this browser. If you meant to render a React component, start its name with an uppercase letter.%s quote \n' +
+    '    at quote\n' +
+    '    at main\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at Introduction (http://localhost:5173/src/components/Introduction/Introduction.jsx?t=1798257544599:146:25)\n' +
+    '    at div\n' +
+    '    at App (http://localhost:5173/src/App.jsx?t=1798259336593:71:41)',
+  'Warning: validateDOMNesting(...): %s cannot appear as a descendant of <%s>.%s <ul> p \n' +
+    '    at ul\n' +
+    '    at div\n' +
+    '    at p\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at AccordionItem (http://localhost:5173/src/components/Introduction/Introduction.jsx?t=1798257544599:188:28)\n' +
+    '    at div\n' +
+    '    at main\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at Introduction (http://localhost:5173/src/components/Introduction/Introduction.jsx?t=1798257544599:146:25)\n' +
+    '    at div\n' +
+    '    at App (http://localhost:5173/src/App.jsx?t=1798259336593:71:41)',
+  'Warning: validateDOMNesting(...): %s cannot appear as a descendant of <%s>.%s <div> p \n' +
+    '    at div\n' +
+    '    at p\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at AccordionItem (http://localhost:5173/src/components/Introduction/Introduction.jsx?t=1798257544599:188:28)\n' +
+    '    at div\n' +
+    '    at main\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at div\n' +
+    '    at Introduction (http://localhost:5173/src/components/Introduction/Introduction.jsx?t=1798257544599:146:25)\n' +
+    '    at div\n' +
+    '    at App (http://localhost:5173/src/App.jsx?t=1798259336593:71:41)'
+]

@@ -284,3 +284,20 @@
     width: 15rem;
   }
 }
+
+/* Restored display faces for short navigation labels. */
+.theme-root .nav-item {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.055em;
+}
+
+.theme-root[data-theme="fire"] .nav-item:hover,
+.theme-root[data-theme="fire"] .nav-item:focus-visible {
+  color: var(--fire-amber);
+}
+
+.theme-root[data-theme="water"] .nav-item:hover,
+.theme-root[data-theme="water"] .nav-item:focus-visible {
+  color: var(--accent-strong);
+}

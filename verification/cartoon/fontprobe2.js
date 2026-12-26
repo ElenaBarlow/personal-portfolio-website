@@ -1,0 +1,1 @@
+[...document.querySelectorAll('.name-h1,.name-h2,.nav-item,.popup-quote,.card-title,.service-card-title,.download-cv-link__label')].slice(0,20).map(el=>({cls:el.className,text:el.textContent.trim().slice(0,40),font:getComputedStyle(el).fontFamily,size:getComputedStyle(el).fontSize,rect:el.getBoundingClientRect().toJSON(),color:getComputedStyle(el).color}))

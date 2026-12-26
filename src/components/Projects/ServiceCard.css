@@ -57,3 +57,19 @@
     min-height: 24rem;
   }
 }
+
+.theme-root .service-card-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.theme-root .service-card {
+  padding: calc(var(--frame-band) + 2.6rem);
+}
+
+@media (max-width: 430px) {
+  .theme-root .service-card {
+    padding: calc(var(--frame-band) + 2.6rem);
+  }
+}

@@ -1,0 +1,1 @@
+(()=>[...document.querySelectorAll('.social-material')].map(el=>({label:el.getAttribute('aria-label'),rect:el.getBoundingClientRect().toJSON(),gapUp:getComputedStyle(el.parentElement).gap,parent:el.parentElement.className})))()

@@ -1,0 +1,133 @@
+{
+  "theme": "fire",
+  "width": 1440,
+  "panel": {
+    "left": 418,
+    "top": 111.296875,
+    "right": 1022,
+    "bottom": 732.6875,
+    "width": 604,
+    "height": 621.390625
+  },
+  "popup": {
+    "left": 370,
+    "top": 63.296875,
+    "right": 1070,
+    "bottom": 780.6875,
+    "width": 700,
+    "height": 717.390625
+  },
+  "close": {
+    "rect": {
+      "left": 964,
+      "top": 121.296875,
+      "right": 1012,
+      "bottom": 169.296875,
+      "width": 48,
+      "height": 48
+    },
+    "width": 48,
+    "height": 48,
+    "fontSize": "30px",
+    "outlineColor": "rgb(255, 179, 71)"
+  },
+  "figure": {
+    "present": true,
+    "rect": {
+      "left": 655,
+      "top": -451.703125,
+      "right": 775,
+      "bottom": -331.703125,
+      "width": 120,
+      "height": 120
+    },
+    "ariaHidden": "true",
+    "classes": "popup-figure popup-figure--fire",
+    "fireParts": true,
+    "waterParts": false,
+    "animations": 6
+  },
+  "emoji": false,
+  "positions": [
+    {
+      "scrollTop": 0,
+      "panel": {
+        "left": 418,
+        "top": 111.296875,
+        "right": 1022,
+        "bottom": 732.6875,
+        "width": 604,
+        "height": 621.390625
+      },
+      "accordion": {
+        "left": 418,
+        "top": 355.671875,
+        "right": 1012,
+        "bottom": 1299.53125,
+        "width": 594,
+        "height": 943.859375
+      },
+      "rightClearance": 10,
+      "bottomClearance": -566.84375,
+      "maxItemRight": 1000,
+      "minItemRightClearance": 22,
+      "visibleBottomExceeds": false,
+      "visibleRightExceeds": false,
+      "visibleLeftExceeds": false
+    },
+    {
+      "scrollTop": 284,
+      "panel": {
+        "left": 418,
+        "top": 111.296875,
+        "right": 1022,
+        "bottom": 732.6875,
+        "width": 604,
+        "height": 621.390625
+      },
+      "accordion": {
+        "left": 418,
+        "top": 71.671875,
+        "right": 1012,
+        "bottom": 1015.53125,
+        "width": 594,
+        "height": 943.859375
+      },
+      "rightClearance": 10,
+      "bottomClearance": -282.84375,
+      "maxItemRight": 1000,
+      "minItemRightClearance": 22,
+      "visibleBottomExceeds": true,
+      "visibleRightExceeds": false,
+      "visibleLeftExceeds": false
+    },
+    {
+      "scrollTop": 567,
+      "panel": {
+        "left": 418,
+        "top": 111.296875,
+        "right": 1022,
+        "bottom": 732.6875,
+        "width": 604,
+        "height": 621.390625
+      },
+      "accordion": {
+        "left": 418,
+        "top": -211.328125,
+        "right": 1012,
+        "bottom": 732.53125,
+        "width": 594,
+        "height": 943.859375
+      },
+      "rightClearance": 10,
+      "bottomClearance": 0.15625,
+      "maxItemRight": 1000,
+      "minItemRightClearance": 22,
+      "visibleBottomExceeds": false,
+      "visibleRightExceeds": false,
+      "visibleLeftExceeds": false
+    }
+  ],
+  "contentScrollHeight": 1188,
+  "contentClientHeight": 621
+}

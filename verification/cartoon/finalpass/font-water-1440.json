@@ -1,0 +1,107 @@
+[
+  {
+    "sel": ".nav-item",
+    "text": "About",
+    "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+    "size": "19px",
+    "weight": "400",
+    "color": "rgb(6, 43, 61)",
+    "rect": {
+      "width": 109.109375,
+      "height": 50,
+      "left": 456.640625,
+      "right": 565.75
+    },
+    "visible": true
+  },
+  {
+    "sel": ".name-h1",
+    "text": "Hello, I'm",
+    "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+    "size": "60px",
+    "weight": "400",
+    "color": "rgb(6, 43, 61)",
+    "rect": {
+      "width": 396.421875,
+      "height": 78,
+      "left": 25,
+      "right": 421.421875
+    },
+    "visible": true
+  },
+  {
+    "sel": ".name-h2",
+    "text": "Frontend/Email Web Developer",
+    "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+    "size": "43px",
+    "weight": "400",
+    "color": "rgb(0, 111, 145)",
+    "rect": {
+      "width": 1415,
+      "height": 56,
+      "left": 25,
+      "right": 1440
+    },
+    "visible": true
+  },
+  {
+    "sel": ".popup-quote",
+    "text": "“Code with purpose, create with pas",
+    "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+    "size": "32px",
+    "weight": "400",
+    "color": "rgb(0, 111, 145)",
+    "rect": {
+      "width": 592.25927734375,
+      "height": 129.18284606933594,
+      "left": 418.8849792480469,
+      "right": 1011.1442565917969
+    },
+    "visible": true
+  },
+  {
+    "sel": ".project-card .card-title",
+    "text": "Project 1",
+    "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+    "size": "20px",
+    "weight": "400",
+    "color": "rgb(6, 43, 61)",
+    "rect": {
+      "width": 214,
+      "height": 27,
+      "left": 163,
+      "right": 377
+    },
+    "visible": true
+  },
+  {
+    "sel": ".service-card-title",
+    "text": "Responsive Web Design and Developme",
+    "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+    "size": "23px",
+    "weight": "400",
+    "color": "rgb(6, 43, 61)",
+    "rect": {
+      "width": 230,
+      "height": 110.375,
+      "left": 225,
+      "right": 455
+    },
+    "visible": true
+  },
+  {
+    "sel": ".download-cv-link__label",
+    "text": "Download CV",
+    "font": "fontWater, fontIntro, \"Segoe UI\", sans-serif",
+    "size": "18px",
+    "weight": "400",
+    "color": "rgb(239, 251, 255)",
+    "rect": {
+      "width": 167.609375,
+      "height": 21.59375,
+      "left": 636.1875,
+      "right": 803.796875
+    },
+    "visible": true
+  }
+]

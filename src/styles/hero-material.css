@@ -374,3 +374,245 @@
     transition: none;
   }
 }
+
+/* Popup inner panel: one inset shared by the close control, figure and accordion. */
+.theme-root .popup.material-surface {
+  padding: 0;
+  overflow: hidden;
+}
+
+.theme-root .popup .cartoon-frame {
+  z-index: 2;
+}
+
+.theme-root .popup-inner-panel {
+  position: absolute;
+  inset: calc(var(--frame-band) + 0.9rem);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.theme-root .popup .close.material-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 4;
+  width: 4.8rem;
+  height: 4.8rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  color: var(--accent);
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.theme-root .popup .close.material-button:focus-visible {
+  outline: 0.3rem solid var(--focus);
+  outline-color: var(--focus);
+  outline-offset: 0.25rem;
+}
+
+.theme-root .popup .content,
+.theme-root .popup main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.theme-root .popup main {
+  display: block;
+}
+
+.theme-root .popup-figure {
+  position: relative;
+  z-index: 1;
+  width: 12rem;
+  height: 12rem;
+  margin: 0.4rem auto 1.4rem;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.theme-root .popup-figure .fire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.theme-root .popup-figure .water-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30rem;
+  height: 30rem;
+  margin: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+  transform-origin: center;
+}
+
+.theme-root .popup-quote {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 auto 2rem;
+  padding: 0 0.4rem;
+}
+
+.theme-root .popup .accordion {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0.4rem 0.4rem 0;
+}
+
+.theme-root .popup .accordion .accordion-item {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin-right: 0;
+  overflow: hidden;
+}
+
+.theme-root .popup .accordion .accordion-item .accordion-item-header {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin-right: 0;
+}
+
+@media (max-width: 430px) {
+  .theme-root .popup.material-surface {
+    padding: 0;
+  }
+
+  .theme-root .popup-inner-panel {
+    inset: calc(var(--frame-band) + 0.8rem);
+  }
+
+  .theme-root .popup .close.material-button {
+    width: 4.8rem;
+    height: 4.8rem;
+  }
+
+  .theme-root .popup-figure {
+    width: 11rem;
+    height: 11rem;
+    margin-bottom: 1rem;
+  }
+
+  .theme-root .popup-figure .water-wrapper {
+    transform: translate(-50%, -50%) scale(0.37);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-root .popup-figure {
+    display: none;
+  }
+
+  .theme-root .popup-figure *,
+  .theme-root .popup-figure *::before,
+  .theme-root .popup-figure *::after {
+    animation: none !important;
+  }
+}
+
+.theme-root .popup.material-surface {
+  height: min(85vh, 82rem);
+}
+
+.theme-root .popup .content {
+  max-height: none;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.theme-root .popup main {
+  height: auto;
+  overflow: visible;
+}
+
+/* Restored display faces for short headings and labels only. */
+.theme-root .name-h1,
+.theme-root .name-h2,
+.theme-root .popup-quote,
+.theme-root .download-cv-link__label {
+  font-family: var(--font-display);
+}
+
+.theme-root .name-h1,
+.theme-root .name-h2 {
+  font-weight: 400;
+  letter-spacing: 0.045em;
+}
+
+.theme-root .popup-quote {
+  font-weight: 400;
+  letter-spacing: 0.035em;
+}
+
+.theme-root .download-cv-link__label {
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.theme-root .introduction-description-container {
+  padding: calc(var(--frame-band) + 2.6rem);
+}
+
+.theme-root #intro-profile-pic.material-orb {
+  padding: calc(var(--frame-band) + 1.6rem);
+}
+
+.theme-root .popup-inner-panel {
+  inset: calc(var(--frame-band) + 2rem);
+}
+
+@media (max-width: 430px) {
+  .theme-root .introduction-description-container {
+    padding: calc(var(--frame-band) + 2.6rem);
+  }
+
+  .theme-root .popup-inner-panel {
+    inset: calc(var(--frame-band) + 2rem);
+  }
+}
+
+.theme-root .popup .accordion {
+  padding-right: 1.2rem;
+}
+
+@media (max-width: 430px) {
+  .theme-root .name-h2 {
+    font-size: 2rem;
+  }
+}
+
+
+@media (max-width: 685px) {
+  .theme-root .name-h2 {
+    font-size: clamp(1.8rem, 4.7vw, 3rem);
+  }
+
+  .theme-root[data-theme="water"] .name-h2 {
+    font-size: clamp(1.6rem, 4.1vw, 3rem);
+  }
+}
+
+.theme-root .accordion .accordion-item .accordion-item-description-wrapper .accordion-item-description .accordion-item-description-rich {
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 1.55rem;
+  line-height: 1.55;
+}

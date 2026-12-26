@@ -12,6 +12,41 @@ import ScrollButton from './components/ScrollButton/ScrollButton';
 import ScrollAnimation from './components/ScrollAnimation';
 import { observeMaterialMotion } from './utils/materialMotion';
 
+
+const ambientShapes = Array.from({ length: 22 }, (_, index) => ({
+  id: index,
+  left: 4 + ((index * 37) % 91),
+  top: 3 + ((index * 29) % 94),
+  size: 0.7 + (index % 4) * 0.22,
+  opacity: 0.1 + (index % 5) * 0.03,
+  duration: 12 + (index % 7) * 1.9,
+  delay: -(index * 1.37),
+  drift: (index % 2 === 0 ? 1 : -1) * (1.2 + (index % 5) * 0.5),
+}));
+
+function AmbientBackground({ isFireTheme }) {
+  return (
+    <div className={`ambient-background ambient-background--${isFireTheme ? 'fire' : 'water'}`} aria-hidden="true">
+      {ambientShapes.map((shape) => (
+        <span
+          key={shape.id}
+          className="ambient-shape"
+          style={{
+            left: `${shape.left}%`,
+            top: `${shape.top}%`,
+            width: `${shape.size}rem`,
+            height: `${shape.size}rem`,
+            opacity: shape.opacity,
+            animationDuration: `${shape.duration}s`,
+            animationDelay: `${shape.delay}s`,
+            '--ambient-x': `${shape.drift}vw`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 const Divider = () => <div className="section-divider" aria-hidden="true"><CartoonFrame variant="divider" /></div>;
 
 function App() {
@@ -58,6 +93,7 @@ function App() {
         <LoadingSkeleton isFireTheme={isFireTheme} />
       ) : (
         <>
+          <AmbientBackground isFireTheme={isFireTheme} />
           <ScrollButton />
           <Navbar onToggleTheme={handleToggleTheme} onSetTheme={handleSetTheme} isFireTheme={isFireTheme} />
           <Introduction isFireTheme={isFireTheme} />

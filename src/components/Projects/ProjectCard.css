@@ -77,3 +77,13 @@
     min-height: 35rem;
   }
 }
+
+.theme-root .project-card .card-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.theme-root .project-card.card {
+  padding: calc(var(--frame-band) + 2.6rem);
+}

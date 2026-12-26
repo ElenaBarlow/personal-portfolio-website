@@ -311,3 +311,20 @@
   .cartoon-frame__hot-core,
   .cartoon-frame__core { transition: none !important; }
 }
+
+/* Hover thickening is a fixed inner-edge stroke, not a width-dependent inward scale. */
+.material-fx:hover .cartoon-frame--fire .cartoon-frame__grow,
+.material-fx:focus-within .cartoon-frame--fire .cartoon-frame__grow,
+.section-divider:hover .cartoon-frame--fire .cartoon-frame__grow,
+.material-fx:hover .cartoon-frame--water .cartoon-frame__grow,
+.material-fx:focus-within .cartoon-frame--water .cartoon-frame__grow,
+.section-divider:hover .cartoon-frame--water .cartoon-frame__grow,
+.cartoon-frame__hot-core {
+  transform: none;
+}
+
+.material-fx:hover .cartoon-frame__core,
+.material-fx:focus-within .cartoon-frame__core,
+.section-divider:hover .cartoon-frame__core {
+  stroke-width: 6;
+}

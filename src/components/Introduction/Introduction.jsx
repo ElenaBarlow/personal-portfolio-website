@@ -5,6 +5,29 @@ import '../../PopupWater.scss';
 import CartoonFrame from '../../fx/CartoonFrame';
 
 
+function PopupFigure({ isFireTheme }) {
+  return (
+    <div className={`popup-figure popup-figure--${isFireTheme ? 'fire' : 'water'}`} aria-hidden="true">
+      {isFireTheme ? (
+        <div className="fire">
+          <div className="fire-center"><div className="main-fire" /><div className="particle-fire" /></div>
+          <div className="fire-right"><div className="main-fire" /><div className="particle-fire" /></div>
+          <div className="fire-left"><div className="main-fire" /><div className="particle-fire" /></div>
+          <div className="fire-bottom"><div className="main-fire" /></div>
+        </div>
+      ) : (
+        <div className="water-wrapper">
+          <div className="water-droplet">
+            <ul className="eye"><li className="eye-li" /><li className="eye-li" /></ul>
+            <div className="mouth" />
+          </div>
+          <ul className="water-ripple"><li /><li /><li /><li /><li /><li /></ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Introduction({ isFireTheme}) {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
@@ -91,7 +114,7 @@ function Introduction({ isFireTheme}) {
         <div className="accordion-item-description-wrapper" id={descriptionId}>
           <div className="accordion-item-description">
             <hr />
-            <p>{description}</p>
+            {typeof description === 'string' ? <p>{description}</p> : <div className="accordion-item-description-rich">{description}</div>}
           </div>
         </div>
       </div>
@@ -156,12 +179,14 @@ function Introduction({ isFireTheme}) {
                 onClick={(e) => e.stopPropagation()}
               >
             <CartoonFrame />
+            <div className="popup-inner-panel">
             <button className='close material-button material-button--quiet' type="button" aria-label="Close about popup" ref={closeButtonRef} onClick={togglePopup}>&times;</button>
 
 		<div className="content material-scrollbar">
     <main>
 
-      <quote className='popup-quote'> “Code with purpose, create with passion and make an impact!” </quote>
+      <PopupFigure isFireTheme={isFireTheme} />
+      <blockquote className='popup-quote'> “Code with purpose, create with passion and make an impact!” </blockquote>
                   <div className="accordion">
                     <AccordionItem title="How old am I?" description="I'm 26 years old. Like a modern website - I'm adaptive, responsive and scaling to whatever life throws at me." />               
                     <AccordionItem title="Where do I live?" description="I live in the beautiful, vibrant seaside city of Alexandria in Egypt (they call it the mother of the world haha) where I got married. I consider it my second home after my hometown of Brighton in England." />
@@ -193,10 +218,9 @@ function Introduction({ isFireTheme}) {
                     <AccordionItem title="What's my general life goals?" description="My goals are to move to a country that satisfies my needs and aligns with my personal morals, build a family with strong bonds, gain financial independence by building my own business and spend every day doing things that help me achieve my aspirations and make my life more enjoyable." />
         
                   </div>
-
-                  <span className='popup-emoji'>{isFireTheme ? '🔥' : '🌊'} </span>
                 </main>
 		</div>
+            </div>
 	</div>
 </div> 
 )}

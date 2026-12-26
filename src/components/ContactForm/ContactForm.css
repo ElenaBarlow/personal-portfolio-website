@@ -1191,3 +1191,20 @@ align-self: center;
   border: 0.1rem solid var(--edge-soft);
   background: var(--fx-surface-fill);
 }
+
+/* Tighten the social cluster; the cartoon edge consumes most of the legacy 8px visual gap. */
+.contact-component-container .social-container,
+.contact-component-container .social-container .up,
+.contact-component-container .social-container .down {
+  gap: 0.8em;
+}
+
+.theme-root .contact-form-material.form-container {
+  padding: calc(var(--frame-band) + 2.6rem);
+}
+
+@media (max-width: 430px) {
+  .theme-root .contact-form-material.form-container {
+    padding: calc(var(--frame-band) + 2.6rem);
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "containerGap": "8px",
+  "rowGap": "8px",
+  "rows": [
+    [
+      {
+        "cls": "card1 social-material material-surface material-fx elemental-action material-motion--paused",
+        "rect": {
+          "left": 101,
+          "right": 191,
+          "top": 11997.0625,
+          "bottom": 12087.0625,
+          "width": 90,
+          "height": 90
+        },
+        "bg": "linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(222, 243, 250, 0.93) 52%, rgba(246, 253, 255, 0.95))",
+        "icon": "rgb(0, 132, 170)",
+        "anim": 0
+      },
+      {
+        "cls": "card2 social-material material-surface material-fx elemental-action material-motion--paused",
+        "rect": {
+          "left": 199,
+          "right": 289,
+          "top": 11997.0625,
+          "bottom": 12087.0625,
+          "width": 90,
+          "height": 90
+        },
+        "bg": "linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(222, 243, 250, 0.93) 52%, rgba(246, 253, 255, 0.95))",
+        "icon": "rgb(0, 132, 170)",
+        "anim": 0
+      }
+    ],
+    [
+      {
+        "cls": "card3 social-material material-surface material-fx elemental-action material-motion--paused",
+        "rect": {
+          "left": 101,
+          "right": 191,
+          "top": 12095.0625,
+          "bottom": 12185.0625,
+          "width": 90,
+          "height": 90
+        },
+        "bg": "linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(222, 243, 250, 0.93) 52%, rgba(246, 253, 255, 0.95))",
+        "icon": "rgb(0, 132, 170)",
+        "anim": 0
+      },
+      {
+        "cls": "card4 social-material material-surface material-fx elemental-action material-motion--paused",
+        "rect": {
+          "left": 199,
+          "right": 289,
+          "top": 12095.0625,
+          "bottom": 12185.0625,
+          "width": 90,
+          "height": 90
+        },
+        "bg": "linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(222, 243, 250, 0.93) 52%, rgba(246, 253, 255, 0.95))",
+        "icon": "rgb(0, 132, 170)",
+        "anim": 0
+      }
+    ]
+  ],
+  "horizontalGap": 8,
+  "verticalGap": 8
+}

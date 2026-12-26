@@ -1,0 +1,68 @@
+{
+  "containerGap": "8px",
+  "rowGap": "8px",
+  "rows": [
+    [
+      {
+        "cls": "card1 social-material material-surface material-fx elemental-action material-motion--paused",
+        "rect": {
+          "left": 619,
+          "right": 709,
+          "top": 8352.453125,
+          "bottom": 8442.453125,
+          "width": 90,
+          "height": 90
+        },
+        "bg": "linear-gradient(145deg, rgba(40, 14, 7, 0.96), rgba(16, 6, 4, 0.97) 58%, rgba(30, 9, 5, 0.96))",
+        "icon": "rgb(255, 159, 46)",
+        "anim": 0
+      },
+      {
+        "cls": "card2 social-material material-surface material-fx elemental-action material-motion--paused",
+        "rect": {
+          "left": 717,
+          "right": 807,
+          "top": 8352.453125,
+          "bottom": 8442.453125,
+          "width": 90,
+          "height": 90
+        },
+        "bg": "linear-gradient(145deg, rgba(40, 14, 7, 0.96), rgba(16, 6, 4, 0.97) 58%, rgba(30, 9, 5, 0.96))",
+        "icon": "rgb(255, 159, 46)",
+        "anim": 0
+      }
+    ],
+    [
+      {
+        "cls": "card3 social-material material-surface material-fx elemental-action material-motion--paused",
+        "rect": {
+          "left": 619,
+          "right": 709,
+          "top": 8450.453125,
+          "bottom": 8540.453125,
+          "width": 90,
+          "height": 90
+        },
+        "bg": "linear-gradient(145deg, rgba(40, 14, 7, 0.96), rgba(16, 6, 4, 0.97) 58%, rgba(30, 9, 5, 0.96))",
+        "icon": "rgb(255, 159, 46)",
+        "anim": 0
+      },
+      {
+        "cls": "card4 social-material material-surface material-fx elemental-action material-motion--paused",
+        "rect": {
+          "left": 717,
+          "right": 807,
+          "top": 8450.453125,
+          "bottom": 8540.453125,
+          "width": 90,
+          "height": 90
+        },
+        "bg": "linear-gradient(145deg, rgba(40, 14, 7, 0.96), rgba(16, 6, 4, 0.97) 58%, rgba(30, 9, 5, 0.96))",
+        "icon": "rgb(255, 159, 46)",
+        "anim": 0
+      }
+    ]
+  ],
+  "horizontalGap": 8,
+  "verticalGap": 8
+}
