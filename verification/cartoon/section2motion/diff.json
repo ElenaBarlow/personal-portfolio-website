@@ -1,0 +1,20 @@
+{
+  "fire": {
+    "meanDiff": 2.13,
+    "pixelsChangedGt3Pct": 6.82,
+    "pixelsChangedGt12Pct": 4.42,
+    "size": [
+      1440,
+      1000
+    ]
+  },
+  "water": {
+    "meanDiff": 1.929,
+    "pixelsChangedGt3Pct": 6.44,
+    "pixelsChangedGt12Pct": 4.26,
+    "size": [
+      1440,
+      1000
+    ]
+  }
+}

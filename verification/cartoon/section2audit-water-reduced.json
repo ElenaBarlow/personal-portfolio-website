@@ -1,0 +1,86 @@
+{
+  "theme": "water",
+  "frameCount": 44,
+  "allThreeLayers": true,
+  "layerCountSet": [
+    3
+  ],
+  "hotLayerCountSet": [
+    0
+  ],
+  "firstProject": {
+    "crests": 22,
+    "ripples": 4,
+    "droplets": 3,
+    "highlightLayers": 2,
+    "crestDelays": [
+      "0s",
+      "0.1s",
+      "0.2s",
+      "0.3s",
+      "0.4s",
+      "0.5s",
+      "0.6s",
+      "0.7s",
+      "0.8s",
+      "0.9s"
+    ],
+    "crestBobs": [
+      "2.0px",
+      "2.8px",
+      "3.6px",
+      "2.0px",
+      "2.8px",
+      "3.6px",
+      "2.0px",
+      "2.8px",
+      "3.6px",
+      "2.0px"
+    ]
+  },
+  "totals": {
+    "crests": 666,
+    "ripples": 172,
+    "droplets": 132,
+    "highlightLayers": 88
+  },
+  "runningCartoonAnimations": 0,
+  "runningNames": [],
+  "nonOk": [],
+  "pausedHosts": 41,
+  "minStandardMargin": 13.199999999999989,
+  "dividerMargins": [
+    {
+      "fi": 3,
+      "variant": "divider",
+      "minX": -0.9,
+      "minY": 8.4,
+      "rightGap": -1,
+      "bottomGap": 8.3
+    },
+    {
+      "fi": 22,
+      "variant": "divider",
+      "minX": -1.6,
+      "minY": 8.2,
+      "rightGap": -1.1000000000000227,
+      "bottomGap": 8.5
+    },
+    {
+      "fi": 31,
+      "variant": "divider",
+      "minX": -1.4,
+      "minY": 8.5,
+      "rightGap": -0.7000000000000455,
+      "bottomGap": 8.2
+    },
+    {
+      "fi": 38,
+      "variant": "divider",
+      "minX": -1.2,
+      "minY": 8.3,
+      "rightGap": -0.6000000000000227,
+      "bottomGap": 8.3
+    }
+  ]
+}

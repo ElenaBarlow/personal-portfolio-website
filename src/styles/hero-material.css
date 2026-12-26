@@ -312,7 +312,7 @@
 
 .theme-root .introduction-description-container {
     --frame-band: 2.2rem;
-    padding: calc(var(--frame-band) + 0.5rem) calc(var(--frame-band) + 0.3rem);
+    padding: calc(var(--frame-band) + 0.5rem) calc(var(--frame-band) + 0.6rem);
   }
 
   .theme-root .introduction-description-h3 {

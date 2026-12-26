@@ -311,7 +311,7 @@
 .material-fx::before {
   content: "";
   position: absolute;
-  inset: var(--frame-band);
+  inset: calc(var(--frame-band) + 0.4rem);
   z-index: 0;
   border-radius: inherit;
   background: var(--fx-surface-fill);

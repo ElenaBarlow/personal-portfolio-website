@@ -113,7 +113,7 @@ function edgeCommands(length, type, amplitude, seed, map, energy = 1) {
     const r3 = noise(seed, index * 6 + 3);
     const r4 = noise(seed, index * 6 + 4);
     const r5 = noise(seed, index * 6 + 5);
-    const width = type === 'fire' ? (11 + r1 * 29) / energy : 24 + r1 * 31;
+    const width = type === 'fire' ? (11 + r1 * 29) / energy : 42 + r1 * 38;
     const end = Math.min(length, position + width);
     const span = Math.max(2, end - position);
     const valley = amplitude * (0.03 + r2 * 0.13);
@@ -135,6 +135,7 @@ function edgeCommands(length, type, amplitude, seed, map, energy = 1) {
         `Q${mapped([position + span * 0.39, peak])} ${mapped([position + span * 0.52, peak])}` +
         `Q${mapped([position + span * 0.66, peak * 0.94])} ${mapped([position + span * 0.77, shoulderB])}` +
         `Q${mapped([position + span * 0.9, valley])} ${mapped([end, valley])}`;
+      features.push({ position: position + span * 0.52, valley, peak, span, index });
     }
 
     position = end;
@@ -163,30 +164,87 @@ function edgeFlickerTransform(edge) {
   return { angle: 270, inward: [1, 0] };
 }
 
-function irregularRectDetails(width, height, type, amplitude, seed, energy = 1) {
-  const base = amplitude + 2.5;
+function normalizeRadii(radii, width, height, base) {
+  const fallback = [[0, 0], [0, 0], [0, 0], [0, 0]];
+  const source = Array.isArray(radii) && radii.length === 4 ? radii : fallback;
+  const effective = source.map(([rx, ry]) => [
+    Math.max(rx || 0, base),
+    Math.max(ry || 0, base),
+  ]);
+  const [tl, tr, br, bl] = effective;
+  const scale = Math.min(
+    1,
+    width / Math.max(1, tl[0] + tr[0]),
+    width / Math.max(1, bl[0] + br[0]),
+    height / Math.max(1, tl[1] + bl[1]),
+    height / Math.max(1, tr[1] + br[1])
+  );
+  return effective.map(([rx, ry]) => [rx * scale, ry * scale]);
+}
+
+function segmentMapper(edge, width, height, base, radii) {
+  const [tl, tr, br, bl] = radii;
+  if (edge === 'top') {
+    const startX = tl[0];
+    return ([u, out]) => [startX + u, base - out];
+  }
+  if (edge === 'right') {
+    const startY = tr[1];
+    return ([u, out]) => [width - base + out, startY + u];
+  }
+  if (edge === 'bottom') {
+    const startX = width - br[0];
+    return ([u, out]) => [startX - u, height - base + out];
+  }
+  const startY = height - bl[1];
+  return ([u, out]) => [base - out, startY - u];
+}
+
+function cornerControl(corner, width, height, base) {
+  if (corner === 'tr') return [width - base, base];
+  if (corner === 'br') return [width - base, height - base];
+  if (corner === 'bl') return [base, height - base];
+  return [base, base];
+}
+
+function cornerCommand(corner, width, height, base, start) {
+  const control = cornerControl(corner, width, height, base);
+  return `Q${fmt(control[0])} ${fmt(control[1])} ${fmt(start[0])} ${fmt(start[1])}`;
+}
+
+function irregularRectDetails(width, height, type, amplitude, seed, energy = 1, hostRadii = null) {
+  const requestedBase = amplitude + 12;
+  const base = Math.min(requestedBase, Math.max(5, Math.min(width, height) * 0.4));
+  const radii = normalizeRadii(hostRadii, width, height, base);
+  const [tl, tr, br, bl] = radii;
   const edges = [
-    ['top', width, seed],
-    ['right', height, seed + 3],
-    ['bottom', width, seed + 7],
-    ['left', height, seed + 11],
+    { edge: 'top', length: Math.max(2, width - tl[0] - tr[0]), seed, corner: 'tl' },
+    { edge: 'right', length: Math.max(2, height - tr[1] - br[1]), seed: seed + 3, corner: 'tr' },
+    { edge: 'bottom', length: Math.max(2, width - br[0] - bl[0]), seed: seed + 7, corner: 'br' },
+    { edge: 'left', length: Math.max(2, height - bl[1] - tl[1]), seed: seed + 11, corner: 'bl' },
   ];
   const flickerCandidates = [];
+  const crestCandidates = [];
   let path = '';
+  let firstStart = null;
 
-  edges.forEach(([edge, length, edgeSeed], edgeIndex) => {
-    const mapper = edgeMapper(edge, width, height, base);
-    const part = edgeCommands(length, type, amplitude, edgeSeed, mapper, energy);
+  edges.forEach((spec, edgeIndex) => {
+    const mapper = segmentMapper(spec.edge, width, height, base, radii);
+    const part = edgeCommands(spec.length, type, amplitude, spec.seed, mapper, energy);
     const start = mapper(part.start);
-    if (edgeIndex === 0) path = `M${fmt(start[0])} ${fmt(start[1])}`;
-    else path += `L${fmt(start[0])} ${fmt(start[1])}`;
+    if (edgeIndex === 0) {
+      path = `M${fmt(start[0])} ${fmt(start[1])}`;
+      firstStart = start;
+    } else {
+      path += cornerCommand(spec.corner, width, height, base, start);
+    }
     path += part.commands;
 
-    if (type === 'fire') {
-      const { angle, inward } = edgeFlickerTransform(edge);
-      part.features.forEach((feature) => {
-        const peakPoint = mapper([feature.position, feature.peak]);
-        const valleyPoint = mapper([feature.position, feature.valley]);
+    part.features.forEach((feature) => {
+      const peakPoint = mapper([feature.position, feature.peak]);
+      const valleyPoint = mapper([feature.position, feature.valley]);
+      if (type === 'fire') {
+        const { angle, inward } = edgeFlickerTransform(spec.edge);
         const strength = Math.max(3, feature.peak - feature.valley);
         const size = clamp(strength * 0.52 + feature.span * 0.05, 5, 13);
         flickerCandidates.push({
@@ -196,15 +254,112 @@ function irregularRectDetails(width, height, type, amplitude, seed, energy = 1) 
           size,
           strength,
         });
-      });
-    }
+      } else {
+        crestCandidates.push({
+          x: peakPoint[0],
+          y: peakPoint[1],
+          edge: spec.edge,
+          strength: feature.peak,
+          order: crestCandidates.length,
+          size: clamp(feature.span * 0.24, 5, 11),
+        });
+      }
+    });
   });
 
-  return { path: `${path}Z`, flickers: type === 'fire' ? finishFlickers(flickerCandidates, seed) : [] };
+  if (firstStart) path += cornerCommand('tl', width, height, base, firstStart);
+
+  return {
+    path: `${path}Z`,
+    flickers: type === 'fire' ? finishFlickers(flickerCandidates, seed) : [],
+    crests: type === 'water' ? crestCandidates : [],
+    bleed: base,
+  };
 }
 
 function irregularRectPath(width, height, type, amplitude, seed, energy = 1) {
   return irregularRectDetails(width, height, type, amplitude, seed, energy).path;
+}
+
+function fitInnerRadii(hostRadii, width, height, inset) {
+  const fallback = [[0, 0], [0, 0], [0, 0], [0, 0]];
+  const source = Array.isArray(hostRadii) && hostRadii.length === 4 ? hostRadii : fallback;
+  const radii = source.map(([rx, ry]) => [
+    rx > 0 ? Math.max(2, rx - inset) : 0,
+    ry > 0 ? Math.max(2, ry - inset) : 0,
+  ]);
+  const [tl, tr, br, bl] = radii;
+  const scale = Math.min(
+    1,
+    width / Math.max(1, tl[0] + tr[0]),
+    width / Math.max(1, bl[0] + br[0]),
+    height / Math.max(1, tl[1] + bl[1]),
+    height / Math.max(1, tr[1] + br[1])
+  );
+  return radii.map(([rx, ry]) => [rx * scale, ry * scale]);
+}
+
+function inwardSegmentMapper(edge, x, y, width, height, radii) {
+  const [tl, tr, br, bl] = radii;
+  if (edge === 'top') {
+    const startX = x + tl[0];
+    return ([u, out]) => [startX + u, y + out];
+  }
+  if (edge === 'right') {
+    const startY = y + tr[1];
+    return ([u, out]) => [x + width - out, startY + u];
+  }
+  if (edge === 'bottom') {
+    const startX = x + width - br[0];
+    return ([u, out]) => [startX - u, y + height - out];
+  }
+  const startY = y + height - bl[1];
+  return ([u, out]) => [x + out, startY - u];
+}
+
+function inwardCornerControl(corner, x, y, width, height) {
+  if (corner === 'tr') return [x + width, y];
+  if (corner === 'br') return [x + width, y + height];
+  if (corner === 'bl') return [x, y + height];
+  return [x, y];
+}
+
+function inwardCornerCommand(corner, x, y, width, height, start) {
+  const control = inwardCornerControl(corner, x, y, width, height);
+  return `Q${fmt(control[0])} ${fmt(control[1])} ${fmt(start[0])} ${fmt(start[1])}`;
+}
+
+function irregularInnerRectPath(width, height, inset, type, amplitude, seed, hostRadii = null) {
+  const x = inset;
+  const y = inset;
+  const innerWidth = Math.max(4, width - inset * 2);
+  const innerHeight = Math.max(4, height - inset * 2);
+  const radii = fitInnerRadii(hostRadii, innerWidth, innerHeight, inset);
+  const [tl, tr, br, bl] = radii;
+  const edges = [
+    { edge: 'top', length: Math.max(2, innerWidth - tl[0] - tr[0]), seed: seed + 31, corner: 'tl' },
+    { edge: 'right', length: Math.max(2, innerHeight - tr[1] - br[1]), seed: seed + 37, corner: 'tr' },
+    { edge: 'bottom', length: Math.max(2, innerWidth - br[0] - bl[0]), seed: seed + 41, corner: 'br' },
+    { edge: 'left', length: Math.max(2, innerHeight - bl[1] - tl[1]), seed: seed + 43, corner: 'bl' },
+  ];
+  let path = '';
+  let firstStart = null;
+
+  edges.forEach((spec, edgeIndex) => {
+    const mapper = inwardSegmentMapper(spec.edge, x, y, innerWidth, innerHeight, radii);
+    const part = edgeCommands(spec.length, type, amplitude, spec.seed, mapper, 1);
+    const start = mapper(part.start);
+    if (edgeIndex === 0) {
+      path = `M${fmt(start[0])} ${fmt(start[1])}`;
+      firstStart = start;
+    } else {
+      path += inwardCornerCommand(spec.corner, x, y, innerWidth, innerHeight, start);
+    }
+    path += part.commands;
+  });
+
+  if (firstStart) path += inwardCornerCommand('tl', x, y, innerWidth, innerHeight, firstStart);
+  return `${path}Z`;
 }
 
 function dividerFlickers(width, height, amplitude, seed) {
@@ -233,8 +388,9 @@ function dividerFlickers(width, height, amplitude, seed) {
 function orbFlickers(width, height, amplitude, seed) {
   const cx = width / 2;
   const cy = height / 2;
-  const rx = width / 2 - amplitude - 2.5;
-  const ry = height / 2 - amplitude - 2.5;
+  const reserve = Math.min(amplitude + 12, Math.min(width, height) * 0.32);
+  const rx = width / 2 - reserve;
+  const ry = height / 2 - reserve;
   const candidates = [];
   for (let index = 0; index < 9; index += 1) {
     const angle = (index / 9) * Math.PI * 2 + noise(seed, index + 160) * 0.28;
@@ -262,23 +418,47 @@ function dropletPath(cx, cy, radius) {
 }
 
 function waterDroplets(width, height, band, seed) {
-  const drops = [];
-  const positions = [0.14, 0.36, 0.62, 0.86];
-  positions.forEach((fraction, index) => {
-    const r = 2.2 + noise(seed, index + 30) * 1.5;
-    drops.push({
+  const positions = [0.24, 0.52, 0.78];
+  return positions.map((fraction, index) => {
+    const r = 1.8 + noise(seed, index + 30) * 0.8;
+    return {
       d: dropletPath(width * fraction, Math.max(r * 1.8, band * 0.18), r),
       index,
-    });
+    };
   });
-  [0.25, 0.72].forEach((fraction, index) => {
-    const r = 2 + noise(seed, index + 45) * 1.3;
-    drops.push({
-      d: dropletPath(width * fraction, height - Math.max(r * 1.8, band * 0.18), r),
-      index: index + 4,
+}
+
+function waterRipples(width, height, band, variant = 'frame') {
+  if (variant === 'divider') {
+    return [0.24, 0.5, 0.76].map((fraction, index) => ({
+      cx: width * fraction,
+      cy: height * 0.52,
+      rx: height * 0.25,
+      ry: height * 0.085,
+      index,
+    }));
+  }
+  if (variant === 'orb') {
+    const cx = width / 2;
+    const cy = height / 2;
+    return [0.12, 0.38, 0.64, 0.88].map((fraction, index) => {
+      const angle = fraction * Math.PI * 2;
+      return {
+        cx: cx + Math.cos(angle) * (width / 2 - band * 0.52),
+        cy: cy + Math.sin(angle) * (height / 2 - band * 0.52),
+        rx: band * 0.28,
+        ry: band * 0.11,
+        index,
+      };
     });
-  });
-  return drops;
+  }
+  const inset = band + 6;
+  return [
+    { cx: width * 0.52, cy: inset + 1.5, rx: band * 0.42, ry: band * 0.13, index: 0 },
+    { cx: width - inset - 1.5, cy: height * 0.5, rx: band * 0.13, ry: band * 0.42, index: 1 },
+    { cx: width * 0.46, cy: height - inset - 1.5, rx: band * 0.42, ry: band * 0.13, index: 2 },
+    { cx: inset + 1.5, cy: height * 0.54, rx: band * 0.13, ry: band * 0.42, index: 3 },
+  ];
 }
 
 function waterHighlights(width, height, band) {
@@ -307,8 +487,9 @@ function ellipsePath(cx, cy, rx, ry) {
 function irregularEllipsePath(width, height, type, amplitude, seed, energy = 1) {
   const cx = width / 2;
   const cy = height / 2;
-  const baseRx = width / 2 - amplitude - 2.5;
-  const baseRy = height / 2 - amplitude - 2.5;
+  const reserve = Math.min(amplitude + 12, Math.min(width, height) * 0.32);
+  const baseRx = width / 2 - reserve;
+  const baseRy = height / 2 - reserve;
   const points = [];
   const tau = Math.PI * 2;
   let angle = 0;
@@ -374,7 +555,7 @@ function irregularEllipsePath(width, height, type, amplitude, seed, energy = 1) 
 function orbWaterDetails(width, height, band, seed) {
   const cx = width / 2;
   const cy = height / 2;
-  const droplets = [0.08, 0.22, 0.78, 0.92].map((fraction, index) => {
+  const droplets = [0.12, 0.48, 0.82].map((fraction, index) => {
     const angle = fraction * Math.PI * 2;
     const r = 2.4 + noise(seed, index + 70) * 1.5;
     return {
@@ -389,7 +570,7 @@ function orbWaterDetails(width, height, band, seed) {
   return { droplets, highlights };
 }
 
-export function buildFrameGeometry({ width, height, type, seed = 1, bandOverride = 0, radius = 0, variant = 'frame', energy = 1 }) {
+export function buildFrameGeometry({ width, height, type, seed = 1, bandOverride = 0, radius = 0, radii = null, variant = 'frame', energy = 1 }) {
   if (!width || !height || width < 8 || height < 8) return null;
 
   if (variant === 'orb') {
@@ -403,12 +584,13 @@ export function buildFrameGeometry({ width, height, type, seed = 1, bandOverride
       highlights: details.highlights,
       droplets: details.droplets,
       flickers: type === 'fire' ? orbFlickers(width, height, amplitude, seed) : [],
+      ripples: type === 'water' ? waterRipples(width, height, band, 'orb') : [],
     };
   }
 
   if (variant === 'divider') {
-    const amplitude = clamp(height * (type === 'fire' ? 0.34 : 0.28), 6, 14);
-    const base = amplitude + 2;
+    const amplitude = clamp(height * (type === 'fire' ? 0.34 : 0.28), 4, 6);
+    const base = Math.min(amplitude + 8, height * 0.42);
     const top = contour(width, type, amplitude, seed).map(([u, out]) => [u, base - out]);
     const bottom = contour(width, type, amplitude, seed + 9).map(([u, out]) => [width - u, height - base + out]);
     const points = [...top, ...bottom.slice(1)];
@@ -422,24 +604,30 @@ export function buildFrameGeometry({ width, height, type, seed = 1, bandOverride
       ] : [],
       droplets: type === 'water' ? waterDroplets(width, height, height, seed).slice(0, 4) : [],
       flickers: type === 'fire' ? dividerFlickers(width, height, amplitude, seed) : [],
+      ripples: type === 'water' ? waterRipples(width, height, height, 'divider') : [],
     };
   }
 
   const naturalBand = clamp(Math.min(width, height) * 0.1, 20, 40);
   const band = clamp(bandOverride || naturalBand, 20, 40);
   const amplitude = band * (type === 'fire' ? 0.52 * energy : 0.43);
-  const innerWidth = Math.max(4, width - band * 2);
-  const innerHeight = Math.max(4, height - band * 2);
-  const innerRadius = Math.max(2, Math.min(radius || band * 0.5, innerWidth / 2, innerHeight / 2));
+  const panelOverlap = 4;
+  const innerInset = band + panelOverlap;
+  const innerWidth = Math.max(4, width - innerInset * 2);
+  const innerHeight = Math.max(4, height - innerInset * 2);
+  const innerAmplitude = clamp(band * (type === 'fire' ? 0.18 : 0.15), 3, 7);
 
-  const rect = irregularRectDetails(width, height, type, amplitude, seed, energy);
+  const rect = irregularRectDetails(width, height, type, amplitude, seed, energy, radii);
 
   return {
     band,
     outer: rect.path,
-    inner: roundedRectPath(band, band, innerWidth, innerHeight, innerRadius),
+    inner: irregularInnerRectPath(width, height, innerInset, type, innerAmplitude, seed, radii),
     highlights: type === 'water' ? waterHighlights(width, height, band) : [],
     droplets: type === 'water' ? waterDroplets(width, height, band, seed) : [],
     flickers: rect.flickers,
+    crests: rect.crests,
+    ripples: type === 'water' ? waterRipples(width, height, band, 'frame') : [],
+    bleed: rect.bleed,
   };
 }

@@ -41,14 +41,34 @@ function cssSize(value, fallback) {
   return Number.isFinite(numeric) ? numeric : fallback;
 }
 
-function radiusFromStyle(style, width, height) {
-  const first = style.borderTopLeftRadius.split(' ')[0] || '0px';
-  if (first.endsWith('%')) return (parseFloat(first) / 100) * Math.min(width, height);
-  return cssSize(first, 0);
+function radiusComponent(value, width, height) {
+  const raw = (value || '0px').trim().split(' ');
+  const horizontal = raw[0] || '0px';
+  const vertical = raw[1] || horizontal;
+  const read = (part, basis) => (part.endsWith('%') ? (parseFloat(part) / 100) * basis : cssSize(part, 0));
+  return [read(horizontal, width), read(vertical, height)];
+}
+
+function cornerRadiiFromStyle(style, width, height) {
+  const radii = [
+    style.borderTopLeftRadius,
+    style.borderTopRightRadius,
+    style.borderBottomRightRadius,
+    style.borderBottomLeftRadius,
+  ].map((value) => radiusComponent(value, width, height));
+  const [tl, tr, br, bl] = radii;
+  const scale = Math.min(
+    1,
+    width / Math.max(1, tl[0] + tr[0]),
+    width / Math.max(1, bl[0] + br[0]),
+    height / Math.max(1, tl[1] + bl[1]),
+    height / Math.max(1, tr[1] + br[1])
+  );
+  return radii.map(([rx, ry]) => [rx * scale, ry * scale]);
 }
 
 function useParentSize(ref) {
-  const [measure, setMeasure] = useState({ width: 0, height: 0, band: 0, radius: 0 });
+  const [measure, setMeasure] = useState({ width: 0, height: 0, band: 0, radius: 0, radii: null });
 
   useEffect(() => {
     const frame = ref.current;
@@ -61,12 +81,15 @@ function useParentSize(ref) {
       const width = Math.round(rect.width * 10) / 10;
       const height = Math.round(rect.height * 10) / 10;
       const band = cssSize(style.getPropertyValue('--frame-band'), 0);
-      const radius = radiusFromStyle(style, width, height);
-      setMeasure((current) => (
-        Math.abs(current.width - width) > 0.5 || Math.abs(current.height - height) > 0.5 || current.band !== band || current.radius !== radius
-          ? { width, height, band, radius }
-          : current
-      ));
+      const radii = cornerRadiiFromStyle(style, width, height);
+      const radius = radii[0][0];
+      const radiiKey = radii.flat().map((value) => Math.round(value * 10) / 10).join(',');
+      setMeasure((current) => {
+        const currentKey = current.radii?.flat().map((value) => Math.round(value * 10) / 10).join(',');
+        return Math.abs(current.width - width) > 0.5 || Math.abs(current.height - height) > 0.5 || current.band !== band || currentKey !== radiiKey
+          ? { width, height, band, radius, radii }
+          : current;
+      });
     };
 
     update();
@@ -121,6 +144,23 @@ function FrameLayer({ className, style, ...props }) {
   );
 }
 
+function FireHotCore({ id, geometry, width, height }) {
+  if (!geometry) return null;
+  return (
+    <div className="cartoon-frame__hot-core" aria-hidden="true">
+      <FrameSvg
+        id={`${id}-hot`}
+        type="fire"
+        layerKey="hover-core"
+        geometry={geometry}
+        width={width}
+        height={height}
+        stops={[[0, '#fff3d6'], [0.48, '#ffb347'], [1, '#ff5a12']]}
+      />
+    </div>
+  );
+}
+
 function CoreOverlay({ type, geometry, width, height }) {
   if (!geometry?.inner) return null;
   return (
@@ -154,6 +194,79 @@ function FireFlickers({ geometry, width, height }) {
   );
 }
 
+function WaterHighlightLayer({ geometry, id, width, height, suffix, className = '', shift = null }) {
+  const maskId = `${id}-water-highlights-${suffix}-mask`;
+  return (
+    <div className={`cartoon-frame__highlights ${className}`} aria-hidden="true">
+      <svg className="cartoon-frame__svg" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
+        <defs>
+          <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
+            <path d={geometry.outer} fill="#fff" />
+            {geometry.inner && <path d={geometry.inner} fill="#000" />}
+          </mask>
+        </defs>
+        <g mask={`url(#${maskId})`}>
+          <g transform={shift ? `translate(${shift[0]} ${shift[1]})` : undefined}>
+            {geometry.highlights.map((d, index) => <path key={index} d={d} />)}
+          </g>
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+function WaterCrests({ geometry, width, height }) {
+  if (!geometry?.crests?.length) return null;
+  const angles = { top: 0, right: 90, bottom: 180, left: 270 };
+  return (
+    <div className="cartoon-frame__crests" aria-hidden="true">
+      <svg className="cartoon-frame__svg" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
+        {geometry.crests.map((crest) => (
+          <g key={`${crest.edge}-${crest.order}`} transform={`translate(${crest.x} ${crest.y})`}>
+            <g
+              className="cartoon-frame__crest-bob"
+              style={{
+                animationDelay: `${(crest.order * 0.1).toFixed(2)}s`,
+                animationDuration: `${(2.7 + (crest.order % 4) * 0.18).toFixed(2)}s`,
+                '--crest-bob': `${(2 + (crest.order % 3) * 0.8).toFixed(1)}px`,
+              }}
+            >
+              <g transform={`rotate(${angles[crest.edge] ?? 0}) scale(${crest.size})`}>
+                <path d="M-1 0.35Q-0.55 -0.45 0 -0.72Q0.55 -0.45 1 0.35Q0.45 0.18 0 0.22Q-0.45 0.18 -1 0.35Z" />
+              </g>
+            </g>
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+function WaterRipples({ geometry, width, height }) {
+  if (!geometry?.ripples?.length) return null;
+  const delays = [0, 0.6, 1.2, 1.8];
+  return (
+    <div className="cartoon-frame__ripples" aria-hidden="true">
+      <svg className="cartoon-frame__svg" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
+        {geometry.ripples.slice(0, 4).map((ripple, index) => (
+          <ellipse
+            key={ripple.index}
+            className="cartoon-frame__ripple"
+            cx={ripple.cx}
+            cy={ripple.cy}
+            rx={ripple.rx}
+            ry={ripple.ry}
+            style={{
+              animationDelay: `${delays[index % delays.length]}s`,
+              animationDuration: `${(3 + (index % 2) * 0.4).toFixed(1)}s`,
+            }}
+          />
+        ))}
+      </svg>
+    </div>
+  );
+}
+
 function WaterDetails({ geometry, id, width, height }) {
   return (
     <>
@@ -166,20 +279,13 @@ function WaterDetails({ geometry, id, width, height }) {
       </div>
 
       {geometry.highlights.length > 0 && (
-        <div className="cartoon-frame__highlights" aria-hidden="true">
-          <svg className="cartoon-frame__svg" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
-            <defs>
-              <mask id={`${id}-water-highlights-mask`} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
-                <path d={geometry.outer} fill="#fff" />
-                {geometry.inner && <path d={geometry.inner} fill="#000" />}
-              </mask>
-            </defs>
-            <g mask={`url(#${id}-water-highlights-mask)`}>
-              {geometry.highlights.map((d, index) => <path key={index} d={d} />)}
-            </g>
-          </svg>
-        </div>
+        <>
+          <WaterHighlightLayer geometry={geometry} id={id} width={width} height={height} suffix="primary" />
+          <WaterHighlightLayer geometry={geometry} id={id} width={width} height={height} suffix="secondary" className="cartoon-frame__highlights--secondary" shift={[18, 4]} />
+        </>
       )}
+      <WaterRipples geometry={geometry} width={width} height={height} />
+      <WaterCrests geometry={geometry} width={width} height={height} />
     </>
   );
 }
@@ -214,8 +320,9 @@ function ThemeArt({ type, geometries, id, width, height }) {
         );
       })}
 
+      {isFire && <FireHotCore id={id} geometry={geometries[2]} width={width} height={height} />}
       {isFire && <FireFlickers geometry={geometries[0]} width={width} height={height} />}
-      {!isFire && <WaterDetails geometry={geometries[2]} id={id} width={width} height={height} />}
+      {!isFire && <WaterDetails geometry={geometries[0]} id={id} width={width} height={height} />}
       <CoreOverlay type={type} geometry={geometries[0]} width={width} height={height} />
     </>
   );

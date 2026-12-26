@@ -793,7 +793,7 @@ align-self: center;
 .social-material.card2::before,
 .social-material.card3::before,
 .social-material.card4::before {
-  inset: var(--frame-band);
+  inset: calc(var(--frame-band) + 0.4rem);
   border: 0;
   border-radius: inherit;
   background: var(--fx-surface-fill);
@@ -853,7 +853,7 @@ align-self: center;
   .contact-form-material.form-container {
     --frame-band: 2.4rem;
     width: min(90rem, calc(100% - 2.4rem));
-    padding: calc(var(--frame-band) + 0.7rem) calc(var(--frame-band) + 0.4rem);
+    padding: calc(var(--frame-band) + 0.7rem) calc(var(--frame-band) + 0.6rem);
   }
 
   .contact-form-material .form .material-input {

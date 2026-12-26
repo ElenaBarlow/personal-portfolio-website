@@ -35,7 +35,7 @@
 .skill-logo-name-flex {
   --frame-band: 2rem;
   width: 18rem;
-  padding: calc(var(--frame-band) + 0.5rem) calc(var(--frame-band) + 0.1rem) calc(var(--frame-band) + 0.2rem);
+  padding: calc(var(--frame-band) + 0.5rem) calc(var(--frame-band) + 0.6rem) calc(var(--frame-band) + 0.6rem);
 }
 
 .skill-logo-name-flex.responsive {
@@ -77,8 +77,8 @@
 @media (max-width: 700px) {
   .skill-logo-name-flex {
     width: 15rem;
-    padding-right: calc(var(--frame-band) - 0.2rem);
-    padding-left: calc(var(--frame-band) - 0.2rem);
+    padding-right: calc(var(--frame-band) + 0.6rem);
+    padding-left: calc(var(--frame-band) + 0.6rem);
   }
 
   .skill-name,
