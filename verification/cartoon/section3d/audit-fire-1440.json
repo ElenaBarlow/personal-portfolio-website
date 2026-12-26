@@ -1,0 +1,168 @@
+{
+  "theme": "fire",
+  "width": 1440,
+  "integrity": {
+    "clientWidth": 1426,
+    "scrollWidth": 1426,
+    "scrollHeight": 8439
+  },
+  "topBefore": {
+    "contactPaused": true,
+    "elementalRunning": 0
+  },
+  "contactPausedAfterScroll": false,
+  "elementalRunningCount": 2,
+  "elementalAnimationNames": [
+    "elemental-fire-motion"
+  ],
+  "elementalNonCompositor": [],
+  "contactRunningCount": 14,
+  "contactNonCompositor": [],
+  "send": {
+    "rect": {
+      "x": 307,
+      "y": 520.97,
+      "width": 561.53,
+      "height": 47
+    },
+    "color": "rgb(16, 4, 1)",
+    "background": "linear-gradient(145deg, rgb(179, 38, 13), rgb(255, 122, 31))",
+    "borderColor": "rgb(179, 38, 13)",
+    "label": {
+      "text": "Send",
+      "rect": {
+        "x": 568.52,
+        "y": 533.97,
+        "width": 38.5,
+        "height": 21
+      },
+      "fontSize": "16px",
+      "fontFamily": "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "zIndex": "2"
+    },
+    "motion": {
+      "animations": [
+        {
+          "name": "elemental-fire-motion",
+          "playState": "running",
+          "duration": 3800
+        }
+      ],
+      "opacity": "0.249442",
+      "pointerEvents": "none"
+    }
+  },
+  "reset": {
+    "rect": {
+      "x": 878.53,
+      "y": 520.97,
+      "width": 240.47,
+      "height": 47
+    },
+    "color": "rgb(16, 4, 1)",
+    "background": "linear-gradient(145deg, rgb(179, 38, 13), rgb(255, 122, 31))",
+    "borderColor": "rgb(179, 38, 13)",
+    "label": {
+      "text": "Reset",
+      "rect": {
+        "x": 977.64,
+        "y": 533.97,
+        "width": 42.23,
+        "height": 21
+      },
+      "fontSize": "16px",
+      "fontFamily": "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "zIndex": "2"
+    },
+    "motion": {
+      "animations": [
+        {
+          "name": "elemental-fire-motion",
+          "playState": "running",
+          "duration": 3800
+        }
+      ],
+      "opacity": "0.249442",
+      "pointerEvents": "none"
+    }
+  },
+  "socialCount": 4,
+  "socials": [
+    {
+      "label": "GitHub",
+      "rect": {
+        "x": 619,
+        "y": 712.97,
+        "width": 90,
+        "height": 90
+      },
+      "color": "rgb(255, 159, 46)",
+      "interiorBackground": "linear-gradient(145deg, rgba(40, 14, 7, 0.96), rgba(16, 6, 4, 0.97) 58%, rgba(30, 9, 5, 0.96))",
+      "iconColor": "rgb(255, 159, 46)",
+      "iconRect": {
+        "x": 649,
+        "y": 742.97,
+        "width": 30,
+        "height": 30
+      },
+      "motion": []
+    },
+    {
+      "label": "LinkedIn",
+      "rect": {
+        "x": 717,
+        "y": 712.97,
+        "width": 90,
+        "height": 90
+      },
+      "color": "rgb(255, 159, 46)",
+      "interiorBackground": "linear-gradient(145deg, rgba(40, 14, 7, 0.96), rgba(16, 6, 4, 0.97) 58%, rgba(30, 9, 5, 0.96))",
+      "iconColor": "rgb(255, 159, 46)",
+      "iconRect": {
+        "x": 747,
+        "y": 742.97,
+        "width": 30,
+        "height": 30
+      },
+      "motion": []
+    },
+    {
+      "label": "Email",
+      "rect": {
+        "x": 619,
+        "y": 810.97,
+        "width": 90,
+        "height": 90
+      },
+      "color": "rgb(255, 159, 46)",
+      "interiorBackground": "linear-gradient(145deg, rgba(40, 14, 7, 0.96), rgba(16, 6, 4, 0.97) 58%, rgba(30, 9, 5, 0.96))",
+      "iconColor": "rgb(255, 159, 46)",
+      "iconRect": {
+        "x": 649,
+        "y": 840.97,
+        "width": 30,
+        "height": 30
+      },
+      "motion": []
+    },
+    {
+      "label": "WhatsApp",
+      "rect": {
+        "x": 717,
+        "y": 810.97,
+        "width": 90,
+        "height": 90
+      },
+      "color": "rgb(255, 159, 46)",
+      "interiorBackground": "linear-gradient(145deg, rgba(40, 14, 7, 0.96), rgba(16, 6, 4, 0.97) 58%, rgba(30, 9, 5, 0.96))",
+      "iconColor": "rgb(255, 159, 46)",
+      "iconRect": {
+        "x": 747,
+        "y": 840.97,
+        "width": 30,
+        "height": 30
+      },
+      "motion": []
+    }
+  ]
+}

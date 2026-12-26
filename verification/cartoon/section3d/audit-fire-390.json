@@ -1,0 +1,168 @@
+{
+  "theme": "fire",
+  "width": 390,
+  "integrity": {
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 11716
+  },
+  "topBefore": {
+    "contactPaused": true,
+    "elementalRunning": 0
+  },
+  "contactPausedAfterScroll": false,
+  "elementalRunningCount": 2,
+  "elementalAnimationNames": [
+    "elemental-fire-motion"
+  ],
+  "elementalNonCompositor": [],
+  "contactRunningCount": 14,
+  "contactNonCompositor": [],
+  "send": {
+    "rect": {
+      "x": 50,
+      "y": 487.17,
+      "width": 196.38,
+      "height": 47
+    },
+    "color": "rgb(16, 4, 1)",
+    "background": "linear-gradient(145deg, rgb(179, 38, 13), rgb(255, 122, 31))",
+    "borderColor": "rgb(179, 38, 13)",
+    "label": {
+      "text": "Send",
+      "rect": {
+        "x": 128.94,
+        "y": 500.17,
+        "width": 38.5,
+        "height": 21
+      },
+      "fontSize": "16px",
+      "fontFamily": "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "zIndex": "2"
+    },
+    "motion": {
+      "animations": [
+        {
+          "name": "elemental-fire-motion",
+          "playState": "running",
+          "duration": 3800
+        }
+      ],
+      "opacity": "0.272338",
+      "pointerEvents": "none"
+    }
+  },
+  "reset": {
+    "rect": {
+      "x": 256.38,
+      "y": 487.17,
+      "width": 83.63,
+      "height": 47
+    },
+    "color": "rgb(16, 4, 1)",
+    "background": "linear-gradient(145deg, rgb(179, 38, 13), rgb(255, 122, 31))",
+    "borderColor": "rgb(179, 38, 13)",
+    "label": {
+      "text": "Reset",
+      "rect": {
+        "x": 277.06,
+        "y": 500.17,
+        "width": 42.23,
+        "height": 21
+      },
+      "fontSize": "16px",
+      "fontFamily": "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "zIndex": "2"
+    },
+    "motion": {
+      "animations": [
+        {
+          "name": "elemental-fire-motion",
+          "playState": "running",
+          "duration": 3800
+        }
+      ],
+      "opacity": "0.272338",
+      "pointerEvents": "none"
+    }
+  },
+  "socialCount": 4,
+  "socials": [
+    {
+      "label": "GitHub",
+      "rect": {
+        "x": 101,
+        "y": 665.17,
+        "width": 90,
+        "height": 90
+      },
+      "color": "rgb(255, 159, 46)",
+      "interiorBackground": "linear-gradient(145deg, rgba(40, 14, 7, 0.96), rgba(16, 6, 4, 0.97) 58%, rgba(30, 9, 5, 0.96))",
+      "iconColor": "rgb(255, 159, 46)",
+      "iconRect": {
+        "x": 131,
+        "y": 695.17,
+        "width": 30,
+        "height": 30
+      },
+      "motion": []
+    },
+    {
+      "label": "LinkedIn",
+      "rect": {
+        "x": 199,
+        "y": 665.17,
+        "width": 90,
+        "height": 90
+      },
+      "color": "rgb(255, 159, 46)",
+      "interiorBackground": "linear-gradient(145deg, rgba(40, 14, 7, 0.96), rgba(16, 6, 4, 0.97) 58%, rgba(30, 9, 5, 0.96))",
+      "iconColor": "rgb(255, 159, 46)",
+      "iconRect": {
+        "x": 229,
+        "y": 695.17,
+        "width": 30,
+        "height": 30
+      },
+      "motion": []
+    },
+    {
+      "label": "Email",
+      "rect": {
+        "x": 101,
+        "y": 763.17,
+        "width": 90,
+        "height": 90
+      },
+      "color": "rgb(255, 159, 46)",
+      "interiorBackground": "linear-gradient(145deg, rgba(40, 14, 7, 0.96), rgba(16, 6, 4, 0.97) 58%, rgba(30, 9, 5, 0.96))",
+      "iconColor": "rgb(255, 159, 46)",
+      "iconRect": {
+        "x": 131,
+        "y": 793.17,
+        "width": 30,
+        "height": 30
+      },
+      "motion": []
+    },
+    {
+      "label": "WhatsApp",
+      "rect": {
+        "x": 199,
+        "y": 763.17,
+        "width": 90,
+        "height": 90
+      },
+      "color": "rgb(255, 159, 46)",
+      "interiorBackground": "linear-gradient(145deg, rgba(40, 14, 7, 0.96), rgba(16, 6, 4, 0.97) 58%, rgba(30, 9, 5, 0.96))",
+      "iconColor": "rgb(255, 159, 46)",
+      "iconRect": {
+        "x": 229,
+        "y": 793.17,
+        "width": 30,
+        "height": 30
+      },
+      "motion": []
+    }
+  ]
+}

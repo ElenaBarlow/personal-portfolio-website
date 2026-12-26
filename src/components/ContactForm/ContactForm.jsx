@@ -176,24 +176,20 @@ function ContactForm({isFireTheme}) {
   <div className="up">
     <button type="button" aria-label="GitHub" className="card1 social-material material-surface material-fx elemental-action" data-fx="surface" data-fx-bloom="8">
       <CartoonFrame />
-      <span className="elemental-motion" aria-hidden="true" />
       <FontAwesomeIcon icon={faGithub} className='github'/>
     </button>
     <button type="button" aria-label="LinkedIn" className="card2 social-material material-surface material-fx elemental-action" data-fx="surface" data-fx-bloom="8">
       <CartoonFrame />
-      <span className="elemental-motion" aria-hidden="true" />
       <FontAwesomeIcon icon={faLinkedin} className='linkedin' />
     </button>
   </div>
   <div className="down">
     <button type="button" aria-label="Email" className="card3 social-material material-surface material-fx elemental-action" data-fx="surface" data-fx-bloom="8">
       <CartoonFrame />
-      <span className="elemental-motion" aria-hidden="true" />
       <FontAwesomeIcon icon={faEnvelope} className='social-envelope'/>
     </button>
     <button type="button" aria-label="WhatsApp" className="card4 social-material material-surface material-fx elemental-action" data-fx="surface" data-fx-bloom="8">
       <CartoonFrame />
-      <span className="elemental-motion" aria-hidden="true" />
       <FontAwesomeIcon icon={faWhatsapp} className='whatsapp' />
     </button>
   </div>

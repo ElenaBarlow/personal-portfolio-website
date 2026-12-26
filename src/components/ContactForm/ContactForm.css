@@ -1150,3 +1150,44 @@ align-self: center;
 .contact-component-container .social-material.elemental-action:focus-visible {
   outline-color: var(--focus) !important;
 }
+
+/* Section 3d: social tiles stay quiet; only Send/Reset carry the internal elemental motion. */
+.contact-component-container .social-material.elemental-action {
+  color: var(--accent-strong);
+}
+
+.contact-component-container .social-material.elemental-action::before {
+  border: 0.1rem solid var(--edge-soft);
+  background: var(--fx-surface-fill);
+  box-shadow: none;
+}
+
+.theme-root[data-theme="fire"] .contact-component-container .social-material.elemental-action:hover,
+.theme-root[data-theme="fire"] .contact-component-container .social-material.elemental-action:focus-visible {
+  color: var(--fire-amber);
+  background-color: transparent;
+}
+
+.theme-root[data-theme="fire"] .contact-component-container .social-material.elemental-action:hover::before,
+.theme-root[data-theme="fire"] .contact-component-container .social-material.elemental-action:focus-visible::before {
+  border-color: var(--fire-orange);
+  background: var(--fx-surface-fill);
+}
+
+.theme-root[data-theme="water"] .contact-component-container .social-material.elemental-action:hover,
+.theme-root[data-theme="water"] .contact-component-container .social-material.elemental-action:focus-visible {
+  color: color-mix(in srgb, var(--accent-strong), var(--water-light) 22%);
+  background-color: transparent;
+}
+
+.theme-root[data-theme="water"] .contact-component-container .social-material.elemental-action:hover::before,
+.theme-root[data-theme="water"] .contact-component-container .social-material.elemental-action:focus-visible::before {
+  border-color: var(--accent-strong);
+  background: var(--fx-surface-fill);
+}
+
+.theme-root[data-theme="fire"] .contact-component-container .social-material.elemental-action::before,
+.theme-root[data-theme="water"] .contact-component-container .social-material.elemental-action::before {
+  border: 0.1rem solid var(--edge-soft);
+  background: var(--fx-surface-fill);
+}
