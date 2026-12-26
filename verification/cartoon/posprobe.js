@@ -1,0 +1,1 @@
+(()=>({h:document.documentElement.scrollHeight,social:document.querySelector(".social-container").getBoundingClientRect().top+scrollY,contact:document.querySelector("#contact").getBoundingClientRect().top+scrollY}))()

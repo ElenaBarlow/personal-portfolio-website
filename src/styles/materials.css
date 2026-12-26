@@ -17,15 +17,6 @@
   box-shadow: var(--surface-shadow);
 }
 
-.material-edge {
-  border-color: transparent;
-  background: var(--surface-fill) padding-box, var(--surface-edge-gradient) border-box;
-}
-
-.material-glow {
-  box-shadow: var(--glow-shadow);
-}
-
 .material-surface::before {
   content: "";
   position: absolute;
@@ -37,7 +28,7 @@
   pointer-events: none;
 }
 
-.material-surface > * {
+.material-surface > *:not(.cartoon-frame) {
   position: relative;
   z-index: 1;
 }
@@ -310,34 +301,23 @@
 }
 
 .material-fx {
-  border: var(--fx-edge) solid transparent;
-  background: none;
-  box-shadow: inset 0 0 0 0.1rem var(--edge-strong), var(--surface-shadow);
+  --frame-band: 2.4rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
 }
 
-.material-fx::after {
+.material-fx::before {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: -1;
+  inset: var(--frame-band);
+  z-index: 0;
   border-radius: inherit;
   background: var(--fx-surface-fill);
-  opacity: var(--fx-cover, 1);
-  transition: opacity var(--motion-medium) ease;
   pointer-events: none;
 }
 
-.material-fx[data-fx="surface"] {
-  --fx-cover: 0.96;
-}
-
-.material-fx[data-fx="surface"]:hover,
-.material-fx[data-fx="surface"]:focus-within {
-  --fx-cover: 0.92;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .material-fx::after {
-    transition: none;
-  }
+.material-fx::after {
+  content: none;
 }

@@ -1,0 +1,1 @@
+(() => document.getAnimations().map((a) => ({name:a.animationName||a.transitionProperty,state:a.playState,cls:(a.effect?.target?.className?.baseVal||a.effect?.target?.className||a.effect?.target?.tagName||'').toString(),props:(a.effect?.getKeyframes?.()||[]).flatMap(k=>Object.keys(k))})).filter(a=>a.cls.includes('cartoon')))()

@@ -47,6 +47,7 @@ try {
   if (process.env.REDUCED) await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   await send('Page.navigate', { url });
   await sleep(4500);
+  await evalJs(`Promise.race([Promise.all([document.fonts.ready, ...[...document.images].map((img) => img.complete ? 1 : new Promise((resolve) => { img.onload = img.onerror = resolve; }))]), new Promise((resolve) => setTimeout(resolve, 3000))])`);
   if (process.env.INJECT_CSS) await evalJs(`(()=>{const s=document.createElement('style');s.textContent=${JSON.stringify(process.env.INJECT_CSS)};document.head.appendChild(s);return 1})()`);
   if (process.env.CLICK) await evalJs(`document.querySelector(${JSON.stringify(process.env.CLICK)}).click(); 0`);
   if (process.env.FOCUS) await evalJs(`document.querySelector(${JSON.stringify(process.env.FOCUS)}).focus(); 0`);

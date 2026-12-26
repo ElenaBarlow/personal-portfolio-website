@@ -4,7 +4,8 @@
   box-sizing: border-box;
   width: 33rem;
   min-height: 39.5rem;
-  padding: 2rem;
+  --frame-band: 3.2rem;
+  padding: calc(var(--frame-band) + 0.7rem) calc(var(--frame-band) + 0.4rem);
   color: var(--text-primary);
   font-family: var(--font-body);
 }

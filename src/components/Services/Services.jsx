@@ -111,7 +111,7 @@ useEffect(() => {
 
   return (
     <div className='services-component-container' id='services'>
-      <h1 className="services-h1 section-heading">Services</h1>
+      <h1 className="services-h1 section-heading" data-text="Services">Services</h1>
 
       <h2 className="services-h2">Frontend/Backend Development</h2>
       <div className="slider">

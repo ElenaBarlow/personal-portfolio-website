@@ -7,9 +7,9 @@
 
 .theme-root #about .name-ul .name-li {
   color: var(--accent);
-  font-family: var(--font-body);
-  font-weight: 850;
-  letter-spacing: -0.04em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.04em;
   opacity: 0;
   animation: hero-letter-in 700ms ease-out forwards;
   filter: none;
@@ -55,12 +55,12 @@
 
 .theme-root[data-theme="fire"] .name-h1,
 .theme-root[data-theme="fire"] .name-ul .name-li {
-  text-shadow: 0 0 1.2rem rgba(255, 116, 28, 0.45), 0 0 3.6rem rgba(168, 47, 10, 0.28);
+  text-shadow: none;
 }
 
 .theme-root[data-theme="water"] .name-h1,
 .theme-root[data-theme="water"] .name-ul .name-li {
-  text-shadow: 0 0.15rem 0 rgba(255, 255, 255, 0.72), 0 0 1.6rem rgba(99, 196, 224, 0.24);
+  text-shadow: none;
 }
 
 .theme-root .name-h2 {
@@ -79,25 +79,35 @@
 }
 
 .theme-root[data-theme="fire"] .name-h2 {
-  text-shadow: 0 0 1rem rgba(255, 125, 31, 0.5), 0 0 3rem rgba(190, 54, 10, 0.3);
+  text-shadow: none;
 }
 
 .theme-root[data-theme="water"] .name-h2 {
-  text-shadow: 0 0.15rem 0 rgba(255, 255, 255, 0.76), 0 0 1.8rem rgba(93, 190, 220, 0.25);
+  text-shadow: none;
 }
 
 .theme-root #intro-profile-pic.material-orb {
-  border: 0.7rem solid transparent;
-  border-radius: var(--radius-orb);
-  background-clip: padding-box;
-  box-shadow: inset 0 0 0 0.1rem var(--edge-strong), var(--orb-shadow);
+  border: 0;
+  border-radius: 50%;
+  padding: var(--frame-band);
+  background-clip: content-box;
+  background-origin: content-box;
+  box-shadow: none;
   mix-blend-mode: normal;
   animation: none;
+  --frame-band: 2.4rem;
+}
+
+
+.theme-root #intro-profile-pic.material-orb::before,
+.theme-root #intro-profile-pic.material-orb::after {
+  content: none;
 }
 
 .theme-root .introduction-description-container {
   width: min(100%, 105rem);
-  padding: 2.4rem 2.8rem;
+  --frame-band: 3.2rem;
+  padding: calc(var(--frame-band) + 0.8rem) calc(var(--frame-band) + 1rem);
   margin-top: 1.5rem;
 }
 
@@ -155,7 +165,6 @@
 }
 
 .theme-root .overlay {
-  backdrop-filter: blur(0.5rem);
 }
 
 .theme-root[data-theme="fire"] .overlay {
@@ -169,8 +178,11 @@
 .theme-root .popup.material-surface {
   width: min(88vw, 78rem);
   max-height: 85vh;
-  padding: 2.4rem;
-  overflow-y: auto;
+  --frame-band: 2.8rem;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--frame-band) + 0.7rem);
+  overflow: hidden;
   color: var(--text-primary);
   font-family: var(--font-body);
 }
@@ -178,7 +190,10 @@
 .theme-root .popup .content,
 .theme-root .popup main {
   width: 100%;
-  padding: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0 0.8rem 0 0;
+  overflow-y: auto;
 }
 
 .theme-root .popup-quote {
@@ -211,6 +226,7 @@
 }
 
 .theme-root .accordion .accordion-item {
+  --frame-band: 2rem;
   margin-bottom: 1.6rem;
   color: var(--text-primary);
   box-shadow: none;
@@ -275,14 +291,28 @@
 }
 
 @media (max-width: 685px) {
-  .theme-root .introduction-description-container {
-    padding: 2rem;
+  
+.theme-root #intro-profile-pic.material-orb::before,
+.theme-root #intro-profile-pic.material-orb::after {
+  content: none;
+}
+
+.theme-root .introduction-description-container {
+    --frame-band: 2.6rem;
+    padding: calc(var(--frame-band) + 0.6rem) calc(var(--frame-band) + 0.5rem);
   }
 }
 
 @media (max-width: 430px) {
-  .theme-root .introduction-description-container {
-    padding: 1.7rem;
+  
+.theme-root #intro-profile-pic.material-orb::before,
+.theme-root #intro-profile-pic.material-orb::after {
+  content: none;
+}
+
+.theme-root .introduction-description-container {
+    --frame-band: 2.2rem;
+    padding: calc(var(--frame-band) + 0.5rem) calc(var(--frame-band) + 0.3rem);
   }
 
   .theme-root .introduction-description-h3 {
@@ -301,8 +331,9 @@
   }
 
   .theme-root .popup.material-surface {
+    --frame-band: 2.2rem;
     width: 92vw;
-    padding: 1.6rem;
+    padding: calc(var(--frame-band) + 0.5rem);
   }
 
   .theme-root .popup-quote {

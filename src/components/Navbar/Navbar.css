@@ -1,3 +1,15 @@
+@font-face {
+  font-family: myFont;
+  src: url(FIRESTARTER.TTF);
+  font-display: swap;
+}
+
+@font-face {
+  font-family: fontWater;
+  src: url(AquinoDemo-511lj.ttf);
+  font-display: swap;
+}
+
 .site-header {
   padding: 2.5rem 0 0;
   margin-bottom: 2.4rem;
@@ -18,12 +30,6 @@
   justify-content: space-between;
   width: 100%;
   padding-bottom: 2rem;
-}
-
-.header-seam {
-  height: 0.5rem;
-  margin: 0 1.6rem;
-  border-radius: 0.25rem;
 }
 
 .nav-logo {
@@ -69,15 +75,6 @@
   outline-offset: 0.2rem;
 }
 
-.nav-item__seam {
-  position: absolute;
-  right: 1.4rem;
-  bottom: 0.6rem;
-  left: 1.4rem;
-  height: 0.5rem;
-  border-radius: 0.25rem;
-}
-
 .hamburger-toggle {
   display: none;
   flex-direction: column;
@@ -111,13 +108,13 @@
 }
 
 .theme-toggle {
+  --frame-band: 2rem;
   display: flex;
   gap: 0.2rem;
-  width: 12.4rem;
-  height: 5.6rem;
-  padding: 0.3rem;
-  border-radius: 3rem;
-  --fx-cover: 1;
+  width: 14rem;
+  height: 7.2rem;
+  padding: var(--frame-band);
+  border-radius: 3.6rem;
 }
 
 .theme-toggle__half {
@@ -155,50 +152,16 @@
   z-index: 2;
 }
 
-.theme-toggle__fx {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-}
-
 .theme-toggle__icon {
   position: relative;
   z-index: 2;
   transition: transform var(--motion-medium) ease;
 }
 
-.theme-toggle__half--fire::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    radial-gradient(circle at 50% 112%, rgba(255, 122, 31, 0.95), rgba(179, 38, 13, 0.55) 45%, transparent 72%),
-    radial-gradient(circle at 50% 100%, rgba(255, 243, 214, 0.75), transparent 38%);
-  opacity: 0;
-  transition: opacity var(--motion-medium) ease;
-}
-
-.theme-toggle__half--fire:hover::before,
-.theme-toggle__half--fire:focus-visible::before {
-  opacity: 1;
-  animation: toggle-flicker 1.1s ease-in-out infinite alternate;
-}
-
 .theme-toggle__half--fire:hover .theme-toggle__icon,
 .theme-toggle__half--fire:focus-visible .theme-toggle__icon {
   color: #fff3d6;
   transform: translateY(-0.2rem) scale(1.16);
-}
-
-@keyframes toggle-flicker {
-  from {
-    opacity: 0.72;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 .theme-toggle__ripple {
@@ -294,8 +257,8 @@
   }
 
   .theme-toggle {
-    width: 11rem;
-    height: 5rem;
+    width: 13rem;
+    height: 6.8rem;
   }
 }
 
@@ -310,8 +273,8 @@
   }
 
   .theme-toggle {
-    width: 9.6rem;
-    height: 4.6rem;
+    width: 12rem;
+    height: 6.4rem;
     font-size: 1.8rem;
   }
 }

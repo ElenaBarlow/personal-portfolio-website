@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import LoadingSkeleton from './components/LoadingSkeleton/LoadingSkeleton';
-import FxLayer from './fx/FxLayer';
+import CartoonFrame from './fx/CartoonFrame';
 import Navbar from './components/Navbar/Navbar';
 import Introduction from './components/Introduction/Introduction';
 import Skills from './components/Skills/Skills';
@@ -12,7 +12,7 @@ import ScrollButton from './components/ScrollButton/ScrollButton';
 import ScrollAnimation from './components/ScrollAnimation';
 import { observeMaterialMotion } from './utils/materialMotion';
 
-const Divider = () => <div className="section-divider" data-fx="surface" aria-hidden="true" />;
+const Divider = () => <div className="section-divider" aria-hidden="true"><CartoonFrame variant="divider" /></div>;
 
 function App() {
   const [isFireTheme, setIsFireTheme] = useState(() => {
@@ -59,7 +59,6 @@ function App() {
       ) : (
         <>
           <ScrollButton />
-          <FxLayer theme={isFireTheme ? 'fire' : 'water'} />
           <Navbar onToggleTheme={handleToggleTheme} onSetTheme={handleSetTheme} isFireTheme={isFireTheme} />
           <Introduction isFireTheme={isFireTheme} />
           <Divider />

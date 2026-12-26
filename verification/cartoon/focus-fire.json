@@ -1,0 +1,10 @@
+{
+  "tag": "BUTTON",
+  "className": "theme-toggle__half theme-toggle__half--fire",
+  "label": "Fire theme",
+  "text": "",
+  "focusVisible": true,
+  "outlineWidth": "3px",
+  "outlineStyle": "solid",
+  "outlineColor": "rgb(255, 209, 102)"
+}

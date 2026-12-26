@@ -1,9 +1,11 @@
 import React from 'react';
 import './ProjectCard.css';
 import './ServiceCard.css';
+import CartoonFrame from '../../fx/CartoonFrame';
 
 const ProjectCard = ({ image, title, body }) => (
   <div className="card project-card material-surface material-fx" data-fx="edge">
+    <CartoonFrame />
     <div className="card-image material-media" style={{ backgroundImage: `url(${image})` }}></div>
     <p className="card-title">{title}</p>
     <p className="card-body">{body}</p>
@@ -22,6 +24,7 @@ const ProjectCard = ({ image, title, body }) => (
 
 const ServiceCard = ({ title, body }) => (
   <article className="service-card material-surface material-fx" data-fx="surface">
+    <CartoonFrame />
     <h3 className="service-card-title">{title}</h3>
     <p className="service-card-body">{body}</p>
   </article>

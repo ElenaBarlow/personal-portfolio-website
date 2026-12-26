@@ -13,7 +13,7 @@ function Projects() {
  
     return (
       <div className='projects-component-container' id='projects'> 
-          <h1 className="projects-h1 section-heading">Projects</h1>
+          <h1 className="projects-h1 section-heading" data-text="Projects">Projects</h1>
           <div className='cards-flex-container'>
             <ProjectCard
                 image="path/to/image2.jpg"

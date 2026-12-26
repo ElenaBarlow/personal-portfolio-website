@@ -1,0 +1,171 @@
+.cartoon-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.cartoon-frame__grow,
+.cartoon-frame__layer,
+.cartoon-frame__droplets,
+.cartoon-frame__highlights {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: center;
+}
+
+.cartoon-frame__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.cartoon-frame__droplet {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cartoon-frame__grow {
+  transition: transform var(--motion-medium) ease;
+}
+
+.cartoon-frame__layer--fire-back { animation: fire-frame-back 11s ease-in-out infinite alternate; }
+.cartoon-frame__layer--fire-front { animation: fire-frame-front 7.5s ease-in-out infinite alternate; }
+
+.cartoon-frame__layer--fire-hover {
+  opacity: 0;
+  transition: opacity var(--motion-medium) ease;
+  animation: fire-frame-hover 5.8s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+.cartoon-frame__layer--water-back { animation: water-frame-back 12.5s ease-in-out infinite alternate; }
+.cartoon-frame__layer--water-front { animation: water-frame-front 9s ease-in-out infinite alternate; }
+
+.cartoon-frame__highlights {
+  animation: water-highlight-travel 5.8s ease-in-out infinite alternate;
+  fill: none;
+  stroke: #effbff;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  opacity: 0.78;
+}
+
+.cartoon-frame__outline {
+  fill: none;
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+}
+.cartoon-frame__outline--fire { stroke: rgba(69, 13, 4, 0.72); }
+.cartoon-frame__outline--water { stroke: rgba(0, 78, 104, 0.55); }
+
+.cartoon-frame__core {
+  fill: none;
+  stroke-width: 3.2;
+  opacity: 0.68;
+  transition: opacity var(--motion-medium) ease;
+}
+.cartoon-frame__core--fire { stroke: #fff3d6; }
+.cartoon-frame__core--water {
+  stroke: #effbff;
+  stroke-width: 2.4;
+  opacity: 0.76;
+}
+
+.cartoon-frame__droplet {
+  fill: #d9f6ff;
+  stroke: #007a9c;
+  stroke-width: 0.7;
+}
+
+@keyframes fire-frame-back {
+  from { transform: translate(0, 2px) scale(1.018, 1.012); }
+  to { transform: translate(0, -4px) scale(1.034, 1.038); }
+}
+@keyframes fire-frame-front {
+  from { transform: translate(0, 1px) scale(1.006, 1.004); }
+  to { transform: translate(0, -3px) scale(1.018, 1.026); }
+}
+@keyframes fire-frame-hover {
+  from { transform: translate(-2px, 1px) scale(1.018, 1.025); }
+  to { transform: translate(2px, -5px) scale(1.04, 1.065); }
+}
+@keyframes water-frame-back {
+  from { transform: translate(0, -2px) scale(1.012, 1.018); }
+  to { transform: translate(0, 3px) scale(1.03, 1.01); }
+}
+@keyframes water-frame-front {
+  from { transform: translate(0, 2px) scale(1.004, 1.008); }
+  to { transform: translate(0, -2px) scale(1.016, 1.018); }
+}
+@keyframes water-highlight-travel {
+  from { transform: translate(-12px, 0); }
+  to { transform: translate(12px, 0); }
+}
+@keyframes water-droplet-fall {
+  from { transform: translate(0, 0); }
+  to { transform: translate(0, 20px); }
+}
+
+.material-fx:hover .cartoon-frame--fire .cartoon-frame__grow,
+.material-fx:focus-within .cartoon-frame--fire .cartoon-frame__grow,
+.section-divider:hover .cartoon-frame--fire .cartoon-frame__grow {
+  transform: scale(1.025, 1.055);
+}
+.material-fx:hover .cartoon-frame--water .cartoon-frame__grow,
+.material-fx:focus-within .cartoon-frame--water .cartoon-frame__grow,
+.section-divider:hover .cartoon-frame--water .cartoon-frame__grow {
+  transform: scale(1.025, 1.04);
+}
+
+.material-fx:hover .cartoon-frame__layer--fire-back,
+.material-fx:focus-within .cartoon-frame__layer--fire-back { animation-duration: 5.5s; }
+.material-fx:hover .cartoon-frame__layer--fire-hover,
+.material-fx:focus-within .cartoon-frame__layer--fire-hover,
+.section-divider:hover .cartoon-frame__layer--fire-hover {
+  opacity: 0.58;
+  animation-duration: 3.1s;
+  animation-play-state: running;
+}
+.material-fx:hover .cartoon-frame__layer--fire-front,
+.material-fx:focus-within .cartoon-frame__layer--fire-front { animation-duration: 3.8s; }
+.material-fx:hover .cartoon-frame__layer--water-back,
+.material-fx:focus-within .cartoon-frame__layer--water-back { animation-duration: 6.5s; }
+.material-fx:hover .cartoon-frame__layer--water-front,
+.material-fx:focus-within .cartoon-frame__layer--water-front { animation-duration: 4.4s; }
+.material-fx:hover .cartoon-frame__highlights,
+.material-fx:focus-within .cartoon-frame__highlights { animation-duration: 2.7s; }
+.material-fx:hover .cartoon-frame__core--fire,
+.material-fx:focus-within .cartoon-frame__core--fire { opacity: 1; }
+
+.material-fx:hover .cartoon-frame__droplet,
+.material-fx:focus-within .cartoon-frame__droplet,
+.section-divider:hover .cartoon-frame__droplet { animation: water-droplet-fall 1.25s linear infinite; }
+.material-fx:hover .cartoon-frame__droplet--1,
+.material-fx:focus-within .cartoon-frame__droplet--1,
+.section-divider:hover .cartoon-frame__droplet--1 { animation-delay: 0.28s; }
+.material-fx:hover .cartoon-frame__droplet--2,
+.material-fx:focus-within .cartoon-frame__droplet--2,
+.section-divider:hover .cartoon-frame__droplet--2 { animation-delay: 0.56s; }
+
+.material-motion--paused .cartoon-frame__layer,
+.material-motion--paused .cartoon-frame__highlights,
+.material-motion--paused .cartoon-frame__droplet {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartoon-frame__layer,
+  .cartoon-frame__highlights,
+  .cartoon-frame__droplet {
+    animation: none !important;
+  }
+  .cartoon-frame__layer--fire-hover { opacity: 0.34; }
+  .cartoon-frame__grow,
+  .cartoon-frame__core { transition: none !important; }
+}

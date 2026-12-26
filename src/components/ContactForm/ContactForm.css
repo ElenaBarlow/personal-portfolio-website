@@ -615,21 +615,19 @@ align-self: center;
 
 .contact-h1.contact-heading-material {
   color: var(--accent);
-  font-family: var(--font-body);
-  font-weight: 850;
-  letter-spacing: -0.035em;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.025em;
   text-shadow: none;
   animation: none;
 }
 
-.theme-root[data-theme="fire"] .contact-heading-material {
-  text-shadow: 0 0 1.1rem rgba(255, 113, 31, 0.34), 0 0 3rem rgba(255, 68, 12, 0.18);
-}
 
 .contact-form-material.form-container {
   box-sizing: border-box;
   width: min(90rem, calc(100% - 4rem));
-  padding: clamp(2.4rem, 5vw, 4.5rem);
+  --frame-band: 3.6rem;
+  padding: calc(var(--frame-band) + 0.9rem) calc(var(--frame-band) + 0.8rem);
   clip-path: none;
   border-left-width: var(--fx-edge);
   border-left-color: transparent;
@@ -795,12 +793,12 @@ align-self: center;
 .social-material.card2::before,
 .social-material.card3::before,
 .social-material.card4::before {
-  inset: 0;
+  inset: var(--frame-band);
   border: 0;
   border-radius: inherit;
-  background: var(--surface-texture);
+  background: var(--fx-surface-fill);
   box-shadow: none;
-  opacity: var(--surface-texture-opacity);
+  opacity: 1;
   animation: none;
 }
 
@@ -853,8 +851,9 @@ align-self: center;
 
 @media (max-width: 430px) {
   .contact-form-material.form-container {
+    --frame-band: 2.4rem;
     width: min(90rem, calc(100% - 2.4rem));
-    padding: 2rem;
+    padding: calc(var(--frame-band) + 0.7rem) calc(var(--frame-band) + 0.4rem);
   }
 
   .contact-form-material .form .material-input {

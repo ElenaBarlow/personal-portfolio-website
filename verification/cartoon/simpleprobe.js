@@ -1,0 +1,1 @@
+(() => ({a:1, theme:document.documentElement.dataset.theme}))()

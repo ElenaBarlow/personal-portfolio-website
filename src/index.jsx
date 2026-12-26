@@ -4,6 +4,7 @@ import App from './App';
 import './styles/tokens.css';
 import './styles/materials.css';
 import './styles/hero-material.css';
+import './styles/cartoon-frame.css';
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));

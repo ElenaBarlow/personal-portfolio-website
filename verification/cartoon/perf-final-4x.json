@@ -1,0 +1,67 @@
+{
+  "label": "cartoon-final",
+  "cpuRate": 4,
+  "runs": 3,
+  "results": {
+    "desktop-fire": {
+      "fps": 59.9,
+      "p95FrameMs": 16.8,
+      "longTasks": 3,
+      "tbt": 125,
+      "idleFps": 60,
+      "idleP95FrameMs": 16.8,
+      "canvases": 0,
+      "videos": 0,
+      "allFps": [
+        58.1,
+        59.9,
+        59.9
+      ]
+    },
+    "desktop-water": {
+      "fps": 58.7,
+      "p95FrameMs": 16.8,
+      "longTasks": 3,
+      "tbt": 163,
+      "idleFps": 60.1,
+      "idleP95FrameMs": 16.8,
+      "canvases": 0,
+      "videos": 0,
+      "allFps": [
+        59.7,
+        58.1,
+        58.7
+      ]
+    },
+    "mobile-fire": {
+      "fps": 59.9,
+      "p95FrameMs": 16.8,
+      "longTasks": 3,
+      "tbt": 129,
+      "idleFps": 59.8,
+      "idleP95FrameMs": 16.8,
+      "canvases": 0,
+      "videos": 0,
+      "allFps": [
+        59.9,
+        60.1,
+        59.9
+      ]
+    },
+    "mobile-water": {
+      "fps": 59.3,
+      "p95FrameMs": 16.8,
+      "longTasks": 3,
+      "tbt": 121,
+      "idleFps": 60.1,
+      "idleP95FrameMs": 16.8,
+      "canvases": 0,
+      "videos": 0,
+      "allFps": [
+        57.5,
+        59.9,
+        59.3
+      ]
+    }
+  }
+}
