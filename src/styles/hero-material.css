@@ -7,7 +7,7 @@
 
 .theme-root #about .name-ul .name-li {
   color: var(--accent);
-  font-family: var(--font-body);
+   font-family: var(--font-body);
   font-weight: 400;
   letter-spacing: 0.04em;
   opacity: 0;
