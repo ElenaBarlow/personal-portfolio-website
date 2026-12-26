@@ -1,0 +1,331 @@
+{
+  "frameCount": 44,
+  "firstLayerCount": 3,
+  "firstVariantMasks": [
+    "M0 15.3Q7.4 14.7 13.9 11.6Q18.1 8.7 24.1 8.7Q30.6 9.2 35.7 11.1Q41.8 14.7 46.4 14.7Q52.8 1",
+    "M0 15.3Q4.6 14.2 8.6 11Q11.2 8.6 15 8.6Q19 9 22.2 11.5Q25.9 14.2 28.8 14.2Q35.1 14.4 40.7 ",
+    "M0 15.3Q8.5 15.4 16 12.4Q20.7 5.8 27.7 5.8Q35.1 6.5 40.9 11.6Q47.9 15.4 53.2 15.4Q59.6 15."
+  ],
+  "masksDiffer": true,
+  "firstFlickerCount": 0,
+  "firstFlickerDelays": [],
+  "runningCartoonAnimations": 21,
+  "animations": [
+    {
+      "name": "frame-crossfade-a",
+      "playState": "running",
+      "props": [
+        "opacity"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-0 cartoon-frame__layer--water",
+      "duration": 2600
+    },
+    {
+      "name": "frame-drift-a",
+      "playState": "running",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-0 cartoon-frame__layer--water",
+      "duration": 5000
+    },
+    {
+      "name": "frame-crossfade-b",
+      "playState": "running",
+      "props": [
+        "opacity"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-1 cartoon-frame__layer--water",
+      "duration": 3400
+    },
+    {
+      "name": "frame-drift-b",
+      "playState": "running",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-1 cartoon-frame__layer--water",
+      "duration": 6000
+    },
+    {
+      "name": "frame-crossfade-c",
+      "playState": "running",
+      "props": [
+        "opacity"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-2 cartoon-frame__layer--water",
+      "duration": 4100
+    },
+    {
+      "name": "frame-drift-c",
+      "playState": "running",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-2 cartoon-frame__layer--water",
+      "duration": 7000
+    },
+    {
+      "name": "water-highlight-travel",
+      "playState": "running",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__highlights",
+      "duration": 5800
+    },
+    {
+      "name": "frame-crossfade-a",
+      "playState": "running",
+      "props": [
+        "opacity"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-0 cartoon-frame__layer--water",
+      "duration": 2600
+    },
+    {
+      "name": "frame-drift-a",
+      "playState": "running",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-0 cartoon-frame__layer--water",
+      "duration": 5000
+    },
+    {
+      "name": "frame-crossfade-b",
+      "playState": "running",
+      "props": [
+        "opacity"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-1 cartoon-frame__layer--water",
+      "duration": 3400
+    },
+    {
+      "name": "frame-drift-b",
+      "playState": "running",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-1 cartoon-frame__layer--water",
+      "duration": 6000
+    },
+    {
+      "name": "frame-crossfade-c",
+      "playState": "running",
+      "props": [
+        "opacity"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-2 cartoon-frame__layer--water",
+      "duration": 4100
+    },
+    {
+      "name": "frame-drift-c",
+      "playState": "running",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-2 cartoon-frame__layer--water",
+      "duration": 7000
+    },
+    {
+      "name": "water-highlight-travel",
+      "playState": "running",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__highlights",
+      "duration": 5800
+    },
+    {
+      "name": "frame-crossfade-a",
+      "playState": "running",
+      "props": [
+        "opacity"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-0 cartoon-frame__layer--water",
+      "duration": 2600
+    },
+    {
+      "name": "frame-drift-a",
+      "playState": "running",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-0 cartoon-frame__layer--water",
+      "duration": 5000
+    },
+    {
+      "name": "frame-crossfade-b",
+      "playState": "running",
+      "props": [
+        "opacity"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-1 cartoon-frame__layer--water",
+      "duration": 3400
+    },
+    {
+      "name": "frame-drift-b",
+      "playState": "running",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-1 cartoon-frame__layer--water",
+      "duration": 6000
+    },
+    {
+      "name": "frame-crossfade-c",
+      "playState": "running",
+      "props": [
+        "opacity"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-2 cartoon-frame__layer--water",
+      "duration": 4100
+    },
+    {
+      "name": "frame-drift-c",
+      "playState": "running",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-2 cartoon-frame__layer--water",
+      "duration": 7000
+    },
+    {
+      "name": "water-highlight-travel",
+      "playState": "running",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__highlights",
+      "duration": 5800
+    },
+    {
+      "name": "frame-crossfade-a",
+      "playState": "paused",
+      "props": [
+        "opacity"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-0 cartoon-frame__layer--water",
+      "duration": 2600
+    },
+    {
+      "name": "frame-drift-a",
+      "playState": "paused",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-0 cartoon-frame__layer--water",
+      "duration": 5000
+    },
+    {
+      "name": "frame-crossfade-b",
+      "playState": "paused",
+      "props": [
+        "opacity"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-1 cartoon-frame__layer--water",
+      "duration": 3400
+    },
+    {
+      "name": "frame-drift-b",
+      "playState": "paused",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-1 cartoon-frame__layer--water",
+      "duration": 6000
+    },
+    {
+      "name": "frame-crossfade-c",
+      "playState": "paused",
+      "props": [
+        "opacity"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-2 cartoon-frame__layer--water",
+      "duration": 4100
+    },
+    {
+      "name": "frame-drift-c",
+      "playState": "paused",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-2 cartoon-frame__layer--water",
+      "duration": 7000
+    },
+    {
+      "name": "water-highlight-travel",
+      "playState": "paused",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__highlights",
+      "duration": 5800
+    },
+    {
+      "name": "frame-crossfade-a",
+      "playState": "paused",
+      "props": [
+        "opacity"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-0 cartoon-frame__layer--water",
+      "duration": 2600
+    },
+    {
+      "name": "frame-drift-a",
+      "playState": "paused",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-0 cartoon-frame__layer--water",
+      "duration": 5000
+    },
+    {
+      "name": "frame-crossfade-b",
+      "playState": "paused",
+      "props": [
+        "opacity"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-1 cartoon-frame__layer--water",
+      "duration": 3400
+    },
+    {
+      "name": "frame-drift-b",
+      "playState": "paused",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-1 cartoon-frame__layer--water",
+      "duration": 6000
+    },
+    {
+      "name": "frame-crossfade-c",
+      "playState": "paused",
+      "props": [
+        "opacity"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-2 cartoon-frame__layer--water",
+      "duration": 4100
+    },
+    {
+      "name": "frame-drift-c",
+      "playState": "paused",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__layer cartoon-frame__layer--variant-2 cartoon-frame__layer--water",
+      "duration": 7000
+    },
+    {
+      "name": "water-highlight-travel",
+      "playState": "paused",
+      "props": [
+        "transform"
+      ],
+      "el": "cartoon-frame__highlights",
+      "duration": 5800
+    }
+  ],
+  "pausedHosts": 41
+}

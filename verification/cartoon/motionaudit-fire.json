@@ -1,0 +1,22 @@
+{
+  "frameCount": 44,
+  "allThreeLayers": true,
+  "layerCountSet": [
+    3
+  ],
+  "flickerCounts": [
+    6
+  ],
+  "runningCartoonAnimations": 36,
+  "runningNames": [
+    "frame-crossfade-a",
+    "frame-drift-a",
+    "frame-crossfade-b",
+    "frame-drift-b",
+    "frame-crossfade-c",
+    "frame-drift-c",
+    "fire-tongue-flicker"
+  ],
+  "nonOk": [],
+  "pausedHosts": 41
+}

@@ -102,6 +102,7 @@ function edgeCommands(length, type, amplitude, seed, map, energy = 1) {
   const point = (x, y) => `${fmt(x)} ${fmt(y)}`;
   const mapped = ([x, y]) => point(...map([x, y]));
   const start = [0, amplitude * 0.07];
+  const features = [];
   let commands = '';
   let position = 0;
   let index = 0;
@@ -124,6 +125,7 @@ function edgeCommands(length, type, amplitude, seed, map, energy = 1) {
       const firstControl = [position + span * (0.12 + r5 * 0.12), valley * 0.7];
       const secondControl = [peakAt + span * (0.13 + r2 * 0.12), peak * (0.72 + r3 * 0.14)];
       commands += `Q${mapped(firstControl)} ${mapped([peakAt, peak])}Q${mapped(secondControl)} ${mapped([end, valley])}`;
+      features.push({ position: peakAt, valley, peak, span, index });
     } else {
       const peak = amplitude * (0.5 + r4 * 0.38);
       const shoulderA = amplitude * (0.24 + r2 * 0.15);
@@ -139,10 +141,29 @@ function edgeCommands(length, type, amplitude, seed, map, energy = 1) {
     index += 1;
   }
 
-  return { start, commands, end: [length, amplitude * 0.07] };
+  return { start, commands, end: [length, amplitude * 0.07], features };
 }
 
-function irregularRectPath(width, height, type, amplitude, seed, energy = 1) {
+function finishFlickers(candidates, seed, count = 6) {
+  return candidates
+    .sort((a, b) => b.strength - a.strength)
+    .slice(0, count)
+    .map((feature, index) => ({
+      ...feature,
+      delay: 1.4 + noise(seed, index + 91) * 1,
+      duration: 1.4 + noise(seed, index + 121) * 1,
+      index,
+    }));
+}
+
+function edgeFlickerTransform(edge) {
+  if (edge === 'top') return { angle: 0, inward: [0, 1] };
+  if (edge === 'right') return { angle: 90, inward: [-1, 0] };
+  if (edge === 'bottom') return { angle: 180, inward: [0, -1] };
+  return { angle: 270, inward: [1, 0] };
+}
+
+function irregularRectDetails(width, height, type, amplitude, seed, energy = 1) {
   const base = amplitude + 2.5;
   const edges = [
     ['top', width, seed],
@@ -150,6 +171,7 @@ function irregularRectPath(width, height, type, amplitude, seed, energy = 1) {
     ['bottom', width, seed + 7],
     ['left', height, seed + 11],
   ];
+  const flickerCandidates = [];
   let path = '';
 
   edges.forEach(([edge, length, edgeSeed], edgeIndex) => {
@@ -159,9 +181,74 @@ function irregularRectPath(width, height, type, amplitude, seed, energy = 1) {
     if (edgeIndex === 0) path = `M${fmt(start[0])} ${fmt(start[1])}`;
     else path += `L${fmt(start[0])} ${fmt(start[1])}`;
     path += part.commands;
+
+    if (type === 'fire') {
+      const { angle, inward } = edgeFlickerTransform(edge);
+      part.features.forEach((feature) => {
+        const peakPoint = mapper([feature.position, feature.peak]);
+        const valleyPoint = mapper([feature.position, feature.valley]);
+        const strength = Math.max(3, feature.peak - feature.valley);
+        const size = clamp(strength * 0.52 + feature.span * 0.05, 5, 13);
+        flickerCandidates.push({
+          x: (peakPoint[0] + valleyPoint[0]) / 2 + inward[0] * size * 0.56,
+          y: (peakPoint[1] + valleyPoint[1]) / 2 + inward[1] * size * 0.56,
+          angle,
+          size,
+          strength,
+        });
+      });
+    }
   });
 
-  return `${path}Z`;
+  return { path: `${path}Z`, flickers: type === 'fire' ? finishFlickers(flickerCandidates, seed) : [] };
+}
+
+function irregularRectPath(width, height, type, amplitude, seed, energy = 1) {
+  return irregularRectDetails(width, height, type, amplitude, seed, energy).path;
+}
+
+function dividerFlickers(width, height, amplitude, seed) {
+  const base = amplitude + 2;
+  const candidates = [];
+  const collect = (points, edge, edgeSeed) => {
+    for (let index = 1; index < points.length - 1; index += 1) {
+      const [u, out] = points[index];
+      if (out <= points[index - 1][1] || out < points[index + 1][1]) continue;
+      const strength = Math.max(3, out - Math.min(points[index - 1][1], points[index + 1][1]));
+      const size = clamp(strength * 0.58, 5, 12);
+      candidates.push({
+        x: edge === 'top' ? u : width - u,
+        y: edge === 'top' ? base - out + size * 0.28 : height - base + out - size * 0.28,
+        angle: edge === 'top' ? 0 : 180,
+        size,
+        strength: strength + noise(edgeSeed, index) * 0.01,
+      });
+    }
+  };
+  collect(contour(width, 'fire', amplitude, seed), 'top', seed);
+  collect(contour(width, 'fire', amplitude, seed + 9), 'bottom', seed + 9);
+  return finishFlickers(candidates, seed);
+}
+
+function orbFlickers(width, height, amplitude, seed) {
+  const cx = width / 2;
+  const cy = height / 2;
+  const rx = width / 2 - amplitude - 2.5;
+  const ry = height / 2 - amplitude - 2.5;
+  const candidates = [];
+  for (let index = 0; index < 9; index += 1) {
+    const angle = (index / 9) * Math.PI * 2 + noise(seed, index + 160) * 0.28;
+    const outward = amplitude * (0.48 + noise(seed, index + 170) * 0.32);
+    const size = clamp(outward * 0.58, 5, 12);
+    candidates.push({
+      x: cx + Math.cos(angle) * (rx + outward * 0.58),
+      y: cy + Math.sin(angle) * (ry + outward * 0.58),
+      angle: (angle * 180) / Math.PI + 90,
+      size,
+      strength: outward,
+    });
+  }
+  return finishFlickers(candidates, seed);
 }
 
 function dropletPath(cx, cy, radius) {
@@ -315,6 +402,7 @@ export function buildFrameGeometry({ width, height, type, seed = 1, bandOverride
       inner: ellipsePath(width / 2, height / 2, Math.max(4, width / 2 - band), Math.max(4, height / 2 - band)),
       highlights: details.highlights,
       droplets: details.droplets,
+      flickers: type === 'fire' ? orbFlickers(width, height, amplitude, seed) : [],
     };
   }
 
@@ -333,6 +421,7 @@ export function buildFrameGeometry({ width, height, type, seed = 1, bandOverride
         `M${fmt(width * 0.58)} ${fmt(height * 0.56)}q${fmt(width * 0.06)} ${fmt(-height * 0.15)} ${fmt(width * 0.13)} 0`,
       ] : [],
       droplets: type === 'water' ? waterDroplets(width, height, height, seed).slice(0, 4) : [],
+      flickers: type === 'fire' ? dividerFlickers(width, height, amplitude, seed) : [],
     };
   }
 
@@ -343,11 +432,14 @@ export function buildFrameGeometry({ width, height, type, seed = 1, bandOverride
   const innerHeight = Math.max(4, height - band * 2);
   const innerRadius = Math.max(2, Math.min(radius || band * 0.5, innerWidth / 2, innerHeight / 2));
 
+  const rect = irregularRectDetails(width, height, type, amplitude, seed, energy);
+
   return {
     band,
-    outer: irregularRectPath(width, height, type, amplitude, seed, energy),
+    outer: rect.path,
     inner: roundedRectPath(band, band, innerWidth, innerHeight, innerRadius),
     highlights: type === 'water' ? waterHighlights(width, height, band) : [],
     droplets: type === 'water' ? waterDroplets(width, height, band, seed) : [],
+    flickers: rect.flickers,
   };
 }

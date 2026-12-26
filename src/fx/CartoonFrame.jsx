@@ -92,7 +92,7 @@ function Gradient({ id, width, height, stops }) {
   );
 }
 
-function FrameSvg({ id, type, geometry, width, height, stops, layerKey, children, outline = false }) {
+function FrameSvg({ id, type, geometry, width, height, stops, layerKey, outline = false }) {
   const maskId = `${id}-${type}-${layerKey}-mask`;
   const gradientId = `${id}-${type}-${layerKey}-gradient`;
 
@@ -107,56 +107,65 @@ function FrameSvg({ id, type, geometry, width, height, stops, layerKey, children
       </defs>
       <g mask={`url(#${maskId})`}>
         <rect width={width} height={height} fill={`url(#${gradientId})`} />
-        {children}
       </g>
       {outline && <path d={geometry.outer} className={`cartoon-frame__outline cartoon-frame__outline--${type}`} />}
     </svg>
   );
 }
 
-function FrameLayer({ className, ...props }) {
+function FrameLayer({ className, style, ...props }) {
   return (
-    <div className={`cartoon-frame__layer ${className}`}>
+    <div className={`cartoon-frame__layer ${className}`} style={style}>
       <FrameSvg {...props} />
     </div>
   );
 }
 
-function ThemeArt({ type, geometry, hoverGeometry, id, width, height }) {
-  if (!geometry) return null;
-  const isFire = type === 'fire';
-  const backStops = isFire
-    ? [[0, '#ff7a1f'], [0.56, '#b3260d'], [1, '#5a1408']]
-    : [[0, '#3fb4d2'], [0.58, '#007a9c'], [1, '#004e68']];
-  const frontStops = isFire
-    ? [[0, '#ffb347'], [0.52, '#ff7a1f'], [1, '#8f1d08']]
-    : [[0, '#d9f6ff'], [0.5, '#3fb4d2'], [1, '#007a9c']];
-  const hoverStops = [[0, '#fff3d6'], [0.48, '#ffb347'], [1, '#c3260c']];
-  const shared = { id, type, width, height };
+function CoreOverlay({ type, geometry, width, height }) {
+  if (!geometry?.inner) return null;
+  return (
+    <div className="cartoon-frame__core-layer" aria-hidden="true">
+      <svg className="cartoon-frame__svg" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
+        <path d={geometry.inner} className={`cartoon-frame__core cartoon-frame__core--${type}`} />
+      </svg>
+    </div>
+  );
+}
 
+function FireFlickers({ geometry, width, height }) {
+  if (!geometry?.flickers?.length) return null;
+  return (
+    <div className="cartoon-frame__flickers" aria-hidden="true">
+      <svg className="cartoon-frame__svg" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
+        {geometry.flickers.map((flicker) => (
+          <g
+            key={flicker.index}
+            transform={`translate(${flicker.x} ${flicker.y}) rotate(${flicker.angle}) scale(${flicker.size})`}
+          >
+            <path
+              className="cartoon-frame__tongue-flicker"
+              d="M0 -1.18C0.25 -0.82 0.54 -0.48 0.44 -0.08L0.28 0.42C0.12 0.58 -0.12 0.58 -0.28 0.42L-0.44 -0.08C-0.54 -0.48 -0.25 -0.82 0 -1.18Z"
+              style={{ animationDelay: `${-flicker.delay}s`, animationDuration: `${flicker.duration}s` }}
+            />
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+function WaterDetails({ geometry, id, width, height }) {
   return (
     <>
-      <FrameLayer className={`cartoon-frame__layer--${type}-back`} layerKey="back" geometry={geometry} stops={backStops} {...shared} />
+      <div className="cartoon-frame__droplets" aria-hidden="true">
+        <svg className="cartoon-frame__svg" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
+          {geometry.droplets.map((drop) => (
+            <path key={drop.index} d={drop.d} className={`cartoon-frame__droplet cartoon-frame__droplet--${drop.index % 3}`} />
+          ))}
+        </svg>
+      </div>
 
-      {isFire && hoverGeometry && (
-        <FrameLayer className="cartoon-frame__layer--fire-hover" layerKey="hover" geometry={hoverGeometry} stops={hoverStops} {...shared} />
-      )}
-
-      {!isFire && (
-        <div className="cartoon-frame__droplets" aria-hidden="true">
-          <svg className="cartoon-frame__svg" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
-            {geometry.droplets.map((drop) => (
-              <path key={drop.index} d={drop.d} className={`cartoon-frame__droplet cartoon-frame__droplet--${drop.index % 3}`} />
-            ))}
-          </svg>
-        </div>
-      )}
-
-      <FrameLayer className={`cartoon-frame__layer--${type}-front`} layerKey="front" geometry={geometry} stops={frontStops} outline {...shared}>
-        {geometry.inner && <path d={geometry.inner} className={`cartoon-frame__core cartoon-frame__core--${type}`} />}
-      </FrameLayer>
-
-      {!isFire && geometry.highlights.length > 0 && (
+      {geometry.highlights.length > 0 && (
         <div className="cartoon-frame__highlights" aria-hidden="true">
           <svg className="cartoon-frame__svg" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
             <defs>
@@ -175,6 +184,43 @@ function ThemeArt({ type, geometry, hoverGeometry, id, width, height }) {
   );
 }
 
+function ThemeArt({ type, geometries, id, width, height }) {
+  if (!geometries.length) return null;
+  const isFire = type === 'fire';
+  const stops = isFire
+    ? [[0, '#ffb347'], [0.52, '#ff7a1f'], [1, '#8f1d08']]
+    : [[0, '#d9f6ff'], [0.5, '#3fb4d2'], [1, '#007a9c']];
+  const shared = { id, type, width, height };
+  const phaseBase = (hashText(id) % 97) / 97;
+  const crossfadeDurations = [2.6, 3.4, 4.1];
+  const driftDurations = isFire ? [4.6, 5.6, 6.8] : [5.0, 6.0, 7.0];
+
+  return (
+    <>
+      {geometries.map((geometry, index) => {
+        const crossfadePhase = ((phaseBase + index * 0.29) % 1) * crossfadeDurations[index];
+        const driftPhase = ((phaseBase + 0.17 + index * 0.31) % 1) * driftDurations[index];
+        return (
+          <FrameLayer
+            key={index}
+            className={`cartoon-frame__layer--variant-${index} cartoon-frame__layer--${type}-${index}`}
+            layerKey={`variant-${index}`}
+            geometry={geometry}
+            stops={stops}
+            outline={index === 2}
+            style={{ animationDelay: `${-crossfadePhase}s, ${-driftPhase}s` }}
+            {...shared}
+          />
+        );
+      })}
+
+      {isFire && <FireFlickers geometry={geometries[0]} width={width} height={height} />}
+      {!isFire && <WaterDetails geometry={geometries[2]} id={id} width={width} height={height} />}
+      <CoreOverlay type={type} geometry={geometries[0]} width={width} height={height} />
+    </>
+  );
+}
+
 function CartoonFrame({ variant = 'frame', seed = 0 }) {
   const reactId = useId().replace(/:/g, '');
   const id = `cf${reactId}`;
@@ -183,18 +229,25 @@ function CartoonFrame({ variant = 'frame', seed = 0 }) {
   const frameSeed = hashText(id) + seed;
   const theme = useTheme();
 
-  const geometry = useMemo(() => buildFrameGeometry({ ...measure, type: theme, seed: frameSeed + (theme === 'water' ? 19 : 0), bandOverride: measure.band, variant }), [measure, frameSeed, theme, variant]);
-  const hoverGeometry = useMemo(() => (
-    theme === 'fire'
-      ? buildFrameGeometry({ ...measure, type: theme, seed: frameSeed + 43, bandOverride: measure.band, variant, energy: 1.32 })
-      : null
-  ), [measure, frameSeed, theme, variant]);
+  const geometries = useMemo(() => {
+    if (measure.width <= 8 || measure.height <= 8) return [];
+    const baseSeed = frameSeed + (theme === 'water' ? 19 : 0);
+    return [0, 1, 2]
+      .map((index) => buildFrameGeometry({
+        ...measure,
+        type: theme,
+        seed: baseSeed + index,
+        bandOverride: measure.band,
+        variant,
+      }))
+      .filter(Boolean);
+  }, [measure, frameSeed, theme, variant]);
 
   return (
     <span ref={ref} className={`cartoon-frame cartoon-frame--${variant} cartoon-frame--${theme}`} aria-hidden="true">
-      {measure.width > 8 && measure.height > 8 && (
+      {geometries.length > 0 && (
         <span className="cartoon-frame__grow">
-          <ThemeArt type={theme} geometry={geometry} hoverGeometry={hoverGeometry} id={id} width={measure.width} height={measure.height} />
+          <ThemeArt type={theme} geometries={geometries} id={id} width={measure.width} height={measure.height} />
         </span>
       )}
     </span>
