@@ -142,9 +142,3 @@
   --frame-band: 2rem;
 }
 
-.theme-root .skill-name,
-.theme-root .certificate-name {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0.04em;
-}

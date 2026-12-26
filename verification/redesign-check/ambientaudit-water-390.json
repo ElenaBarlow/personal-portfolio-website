@@ -1,0 +1,172 @@
+{
+  "shapeCount": 40,
+  "layer": {
+    "parent": "App",
+    "position": "fixed",
+    "zIndex": "0",
+    "overflow": "hidden",
+    "pointerEvents": "none",
+    "paused": false,
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844,
+      "top": 0,
+      "right": 390,
+      "bottom": 844,
+      "left": 0
+    }
+  },
+  "size": {
+    "min": 2,
+    "max": 6,
+    "unique": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "duration": {
+    "min": 8,
+    "max": 19.6,
+    "unique": 40
+  },
+  "delay": {
+    "min": -17.58,
+    "max": 0,
+    "unique": 40
+  },
+  "opacity": {
+    "min": 0.25,
+    "max": 0.6,
+    "bySize": {
+      "2": {
+        "count": 8,
+        "min": 0.25,
+        "max": 0.25
+      },
+      "3": {
+        "count": 8,
+        "min": 0.3375,
+        "max": 0.3375
+      },
+      "4": {
+        "count": 8,
+        "min": 0.425,
+        "max": 0.425
+      },
+      "5": {
+        "count": 8,
+        "min": 0.5125,
+        "max": 0.5125
+      },
+      "6": {
+        "count": 8,
+        "min": 0.6,
+        "max": 0.6
+      }
+    }
+  },
+  "playStates": {
+    "running": 40
+  },
+  "animationNames": {
+    "ambient-water-rise": 40
+  },
+  "keyframes": [
+    {
+      "name": "ambient-fire-fall",
+      "props": [
+        "opacity",
+        "transform"
+      ]
+    },
+    {
+      "name": "ambient-water-rise",
+      "props": [
+        "opacity",
+        "transform"
+      ]
+    }
+  ],
+  "before": {
+    "scrollWidth": 390,
+    "scrollHeight": 12289,
+    "clientWidth": 390
+  },
+  "without": {
+    "scrollWidth": 390,
+    "scrollHeight": 12289,
+    "clientWidth": 390
+  },
+  "dimensionsUnchanged": true,
+  "contentCheck": [
+    {
+      "cls": "navbar-nav",
+      "position": "static",
+      "zIndex": "auto"
+    },
+    {
+      "cls": "skill-logo-name-flex material-surface materia",
+      "position": "relative",
+      "zIndex": "auto"
+    },
+    {
+      "cls": "skill-logo-name-flex material-surface materia",
+      "position": "relative",
+      "zIndex": "auto"
+    },
+    {
+      "cls": "skill-logo-name-flex material-surface materia",
+      "position": "relative",
+      "zIndex": "auto"
+    },
+    {
+      "cls": "skill-logo-name-flex material-surface materia",
+      "position": "relative",
+      "zIndex": "auto"
+    },
+    {
+      "cls": "skill-logo-name-flex material-surface materia",
+      "position": "relative",
+      "zIndex": "auto"
+    },
+    {
+      "cls": "skill-logo-name-flex material-surface materia",
+      "position": "relative",
+      "zIndex": "auto"
+    },
+    {
+      "cls": "skill-logo-name-flex responsive material-surf",
+      "position": "relative",
+      "zIndex": "auto"
+    },
+    {
+      "cls": "skill-logo-name-flex material-surface materia",
+      "position": "relative",
+      "zIndex": "auto"
+    },
+    {
+      "cls": "skill-logo-name-flex material-surface materia",
+      "position": "relative",
+      "zIndex": "auto"
+    },
+    {
+      "cls": "skill-logo-name-flex material-surface materia",
+      "position": "relative",
+      "zIndex": "auto"
+    },
+    {
+      "cls": "skill-logo-name-flex hubspot-flex material-su",
+      "position": "relative",
+      "zIndex": "auto"
+    }
+  ],
+  "app": {
+    "isolation": "isolate",
+    "background": "rgb(234, 247, 251)"
+  }
+}

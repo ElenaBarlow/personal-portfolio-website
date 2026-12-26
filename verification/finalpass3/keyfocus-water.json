@@ -1,0 +1,11 @@
+{
+  "i": 5,
+  "cls": "theme-toggle__half theme-toggle__half--fire",
+  "label": "Fire theme",
+  "matches": true,
+  "outline": "3px solid rgb(0, 93, 122)",
+  "style": "solid",
+  "width": "3px",
+  "color": "rgb(0, 93, 122)",
+  "focusVar": "#005d7a"
+}

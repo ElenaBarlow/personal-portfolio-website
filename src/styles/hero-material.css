@@ -7,7 +7,7 @@
 
 .theme-root #about .name-ul .name-li {
   color: var(--accent);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-weight: 400;
   letter-spacing: 0.04em;
   opacity: 0;
@@ -543,14 +543,6 @@
   overflow: visible;
 }
 
-/* Restored display faces for short headings and labels only. */
-.theme-root .name-h1,
-.theme-root .name-h2,
-.theme-root .popup-quote,
-.theme-root .download-cv-link,
-.theme-root .download-cv-link__label {
-  font-family: var(--font-display);
-}
 
 .theme-root .name-h1,
 .theme-root .name-h2 {
@@ -690,10 +682,6 @@
   }
 }
 
-.theme-root .accordion .accordion-item .accordion-item-header,
-.theme-root .accordion .accordion-item .accordion-item-header .accordion-item-header-title {
-  font-family: var(--font-display);
-}
 
 .theme-root .accordion .accordion-item .accordion-item-header .accordion-item-header-title {
   font-weight: 400;
@@ -716,4 +704,9 @@
   .theme-root #intro-profile-pic.material-orb {
     --frame-band: 2rem;
   }
+}
+
+html.theme-root body .App *:not(.nav-item):not(.section-heading),
+html.theme-root body > .overlay .popup * {
+  font-family: var(--font-body);
 }

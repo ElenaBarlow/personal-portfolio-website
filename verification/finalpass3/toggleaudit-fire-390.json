@@ -1,0 +1,108 @@
+{
+  "host": {
+    "rect": {
+      "x": 254,
+      "y": 25,
+      "width": 120,
+      "height": 64,
+      "top": 25,
+      "right": 374,
+      "bottom": 89,
+      "left": 254
+    },
+    "className": "theme-toggle theme-toggle--fire",
+    "position": "relative",
+    "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+    "border": "0px none rgb(255, 244, 230)",
+    "zIndex": "auto"
+  },
+  "shell": {
+    "paths": 6,
+    "rect": {
+      "x": 254,
+      "y": 25,
+      "width": 120,
+      "height": 64,
+      "top": 25,
+      "right": 374,
+      "bottom": 89,
+      "left": 254
+    }
+  },
+  "fire": {
+    "rect": {
+      "x": 258.90264892578125,
+      "y": 32.14125061035156,
+      "width": 47.0540771484375,
+      "height": 47.05406188964844,
+      "top": 32.14125061035156,
+      "right": 305.95672607421875,
+      "bottom": 79.1953125,
+      "left": 258.90264892578125
+    },
+    "opacity": "1",
+    "transform": "matrix(1.06, 0, 0, 1.06, 0, -23.527)",
+    "filter": "saturate(1.15)",
+    "zIndex": "3",
+    "ariaLabel": "Fire theme",
+    "ariaPressed": "true",
+    "iconPaths": 4,
+    "iconRect": {
+      "x": 264.677001953125,
+      "y": 37.91560363769531,
+      "width": 35.488800048828125,
+      "height": 35.488792419433594,
+      "top": 37.91560363769531,
+      "right": 300.1658020019531,
+      "bottom": 73.4043960571289,
+      "left": 264.677001953125
+    },
+    "auraAnimation": "toggle-fire-aura",
+    "auraPlayState": "running"
+  },
+  "water": {
+    "rect": {
+      "x": 325.59454345703125,
+      "y": 37.02421951293945,
+      "width": 39.9515380859375,
+      "height": 39.95156478881836,
+      "top": 37.02421951293945,
+      "right": 365.54608154296875,
+      "bottom": 76.97578430175781,
+      "left": 325.59454345703125
+    },
+    "opacity": "0.62",
+    "transform": "matrix(0.9, 0, 0, 0.9, 0, -22.1953)",
+    "filter": "saturate(0.72)",
+    "zIndex": "2",
+    "ariaLabel": "Water theme",
+    "ariaPressed": "false",
+    "iconPaths": 4,
+    "iconRect": {
+      "x": 332.7292785644531,
+      "y": 44.15896987915039,
+      "width": 25.667999267578125,
+      "height": 25.66799545288086,
+      "top": 44.15896987915039,
+      "right": 358.39727783203125,
+      "bottom": 69.82696533203125,
+      "left": 332.7292785644531
+    },
+    "auraAnimation": "none",
+    "auraPlayState": "running"
+  },
+  "noPillFrame": true,
+  "fixedColors": {
+    "fireOuter": "rgb(232, 80, 16)",
+    "waterDrop": "rgb(50, 188, 228)"
+  },
+  "transitions": {
+    "fire": "transform 0.32s, opacity 0.32s, filter 0.32s",
+    "aura": "opacity 0.32s, transform 0.32s"
+  },
+  "scroll": {
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "scrollHeight": 12303
+  }
+}

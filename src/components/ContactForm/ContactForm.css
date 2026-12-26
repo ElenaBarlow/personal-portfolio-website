@@ -1229,10 +1229,3 @@ align-self: center;
   }
 }
 
-.theme-root .contact-form-material .form-heading,
-.theme-root .contact-form-material .form .button-container .send-button.material-button,
-.theme-root .contact-form-material .form .button-container #reset-btn.reset-button.material-button {
-  font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: 0.04em;
-}

@@ -1,0 +1,18 @@
+{
+  "before": {
+    "theme": "water",
+    "firePressed": "false",
+    "waterPressed": "true"
+  },
+  "after": {
+    "theme": "fire",
+    "hostClass": "theme-toggle theme-toggle--fire",
+    "firePressed": "true",
+    "waterPressed": "false",
+    "fireAura": "none",
+    "waterAura": "none",
+    "fireOpacity": "1",
+    "waterOpacity": "0.62",
+    "transition": "0s"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "method": "WCAG relative luminance. Card and popup text use the worst relevant painted surface-gradient stop, composited over the page background. Gradient button labels show the center stop and the resting endpoint range. Water section headings are very large display text with a two-layer fill/stroke treatment.",
+  "fire": {
+    "nav links": 18.77,
+    "section headings": 11.44,
+    "hero h1 primary parts": 18.77,
+    "hero h1/h2 accent parts": 11.44,
+    "project and service card titles": 16.78,
+    "project and service card bodies": 11.17,
+    "skill and certificate labels": 16.78,
+    "contact form heading": 16.78,
+    "contact input entered text": 16.92,
+    "contact input placeholders": 7.22,
+    "popup quote": 10.23,
+    "accordion titles": 16.78,
+    "accordion descriptions": 11.17,
+    "download/Send/Reset labels center gradient stop": 4.91,
+    "download/Send/Reset labels resting endpoint range": "3.08-7.75"
+  },
+  "water": {
+    "nav links": 13.51,
+    "section headings": "3.93 fill / 8.38 stroke (large text)",
+    "hero h1 primary parts": 13.51,
+    "hero h1/h2 accent parts": 5.21,
+    "project and service card titles": 12.91,
+    "project and service card bodies": 6.11,
+    "skill and certificate labels": 12.91,
+    "contact form heading": 12.91,
+    "contact input entered text": 11.81,
+    "contact input placeholders": 5.88,
+    "popup quote": 4.98,
+    "accordion titles": 12.91,
+    "accordion descriptions": 6.11,
+    "download/Send/Reset labels center gradient stop": 4.66,
+    "download/Send/Reset labels resting endpoint range": "4.08-5.41"
+  },
+  "knownContrastCaveat": "The fire button-label gradient reaches 3.08:1 at its dark red endpoint, and the water button-label gradient reaches 4.08:1 at its lightest blue endpoint. Those endpoint ratios are below 4.5:1 even though the centered label area measures higher. This pre-existing color issue was not hidden or silently redesigned."
+}

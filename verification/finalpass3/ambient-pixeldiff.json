@@ -1,0 +1,28 @@
+{
+  "fire": {
+    "region": [
+      980,
+      135,
+      1400,
+      825
+    ],
+    "changedPixels": 1062,
+    "totalPixels": 289800,
+    "percent": 0.366,
+    "meanMaxChannelDelta": 0.199,
+    "maxDelta": 148
+  },
+  "water": {
+    "region": [
+      980,
+      135,
+      1400,
+      825
+    ],
+    "changedPixels": 1138,
+    "totalPixels": 289800,
+    "percent": 0.393,
+    "meanMaxChannelDelta": 0.184,
+    "maxDelta": 127
+  }
+}

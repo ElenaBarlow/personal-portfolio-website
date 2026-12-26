@@ -15,7 +15,7 @@ export function observeMaterialMotion() {
   });
 
   const scan = () => {
-    document.querySelectorAll('.material-motion, .material-fx, .section-divider, .download-btn-container, .ambient-shape').forEach((element) => {
+    document.querySelectorAll('.material-motion, .material-fx, .section-divider, .download-btn-container, .ambient-background').forEach((element) => {
       if (!elements.has(element)) {
         elements.set(element, false);
         observer.observe(element);

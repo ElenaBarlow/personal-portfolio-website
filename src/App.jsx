@@ -13,16 +13,23 @@ import ScrollAnimation from './components/ScrollAnimation';
 import { observeMaterialMotion } from './utils/materialMotion';
 
 
-const ambientShapes = Array.from({ length: 22 }, (_, index) => ({
-  id: index,
-  left: 4 + ((index * 37) % 91),
-  top: 3 + ((index * 29) % 94),
-  size: 0.7 + (index % 4) * 0.22,
-  opacity: 0.1 + (index % 5) * 0.03,
-  duration: 12 + (index % 7) * 1.9,
-  delay: -(index * 1.37),
-  drift: (index % 2 === 0 ? 1 : -1) * (1.2 + (index % 5) * 0.5),
-}));
+const ambientShapes = Array.from({ length: 40 }, (_, index) => {
+  const size = 2 + ((index * 7) % 5);
+  const duration = 8 + ((index * 37) % 119) / 10;
+  const left = 2 + ((index * 23 + (index % 4) * 9) % 95);
+  const top = 1 + ((index * 31 + (index % 5) * 7) % 96);
+  return {
+    id: index,
+    left,
+    top,
+    size,
+    opacity: 0.25 + ((size - 2) / 4) * 0.35,
+    duration,
+    delay: -(((index * 1.73) + ((index % 6) * 0.41)) % duration),
+    drift: (left < 50 ? 1 : -1) * (1.6 + (index % 5) * 0.7),
+    turn: (index % 2 === 0 ? 1 : -1) * (8 + (index % 7) * 5),
+  };
+});
 
 function AmbientBackground({ isFireTheme }) {
   return (
@@ -34,12 +41,15 @@ function AmbientBackground({ isFireTheme }) {
           style={{
             left: `${shape.left}%`,
             top: `${shape.top}%`,
-            width: `${shape.size}rem`,
-            height: `${shape.size}rem`,
-            opacity: shape.opacity,
+            width: `${shape.size}px`,
+            height: `${shape.size}px`,
             animationDuration: `${shape.duration}s`,
             animationDelay: `${shape.delay}s`,
+            '--ambient-opacity': shape.opacity,
             '--ambient-x': `${shape.drift}vw`,
+            '--ambient-start-y': `calc(${-shape.top}vh + ${shape.size + 1}px)`,
+            '--ambient-end-y': `calc(${100 - shape.top}vh - ${shape.size + 1}px)`,
+            '--ambient-turn': `${shape.turn}deg`,
           }}
         />
       ))}
