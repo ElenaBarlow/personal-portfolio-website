@@ -7,6 +7,7 @@ import { collection, addDoc } from 'firebase/firestore';
 import { db } from '../../Firebase';
 import { ErrorMessage, SuccessMessage } from './MessageComponents';
 import CartoonFrame from '../../fx/CartoonFrame';
+import LitText from '../LitText/LitText';
 import blueheart from '../../img/blue-heart.gif';
 import burningheart from '../../img/burningheart.gif';
 
@@ -103,7 +104,7 @@ function ContactForm({isFireTheme}) {
   return (
     <>
       <div className='contact-component-container' id='contact'>
-        <h1 className="contact-h1 contact-heading-material section-heading" data-text="Contact">Contact</h1>
+        <h1 className="contact-h1 contact-heading-material section-heading" data-text="Contact"><LitText text="Contact" delay={-5.7} /></h1>
 
         <div className="form-container contact-form-material material-surface material-fx" data-fx="edge">
           <CartoonFrame />

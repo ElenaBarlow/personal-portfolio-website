@@ -29,8 +29,33 @@ function PopupFigure({ isFireTheme }) {
   );
 }
 
-// Long enough for the last letter's 1.6s animation plus its stagger.
-const NAME_BURST_MS = 2100;
+// Covers the slowest theme: the water wave on the last letter plus its stagger.
+const NAME_BURST_MS = 2400;
+
+// Ash and embers: mostly dim, a few bright. Offsets are in em of the letter size.
+const FLECKS = [
+  { left: 22, top: 62, dx: -0.55, wx: 0.22, dy: -1.5, rot: 140, size: 0.09, delay: 60, dur: 1250, tone: 'dim' },
+  { left: 70, top: 46, dx: 0.7, wx: -0.25, dy: -1.7, rot: -190, size: 0.14, delay: 140, dur: 1400, tone: 'hot' },
+  { left: 46, top: 76, dx: 0.2, wx: -0.3, dy: -1.2, rot: 90, size: 0.065, delay: 220, dur: 1100, tone: 'dim' },
+  { left: 30, top: 36, dx: -0.9, wx: -0.1, dy: -1.9, rot: -120, size: 0.17, delay: 100, dur: 1500, tone: 'mid' },
+  { left: 80, top: 70, dx: 0.95, wx: 0.35, dy: -1.35, rot: 210, size: 0.08, delay: 300, dur: 1200, tone: 'dim' },
+];
+
+function fleckStyle(fleck, index) {
+  const flip = index % 2 ? -0.8 : 1;
+  const lift = 1 + (index % 3) * 0.12;
+  return {
+    left: `${fleck.left}%`,
+    top: `${fleck.top}%`,
+    '--sz': `${fleck.size}em`,
+    '--fx': `${(fleck.dx * flip).toFixed(2)}em`,
+    '--wx': `${(fleck.wx * flip).toFixed(2)}em`,
+    '--fy': `${(fleck.dy * lift).toFixed(2)}em`,
+    '--rot': `${fleck.rot}deg`,
+    '--fdelay': `${fleck.delay}ms`,
+    '--fdur': `${fleck.dur}ms`,
+  };
+}
 
 function HeroName() {
   const [isBursting, setIsBursting] = useState(false);
@@ -54,9 +79,9 @@ function HeroName() {
       {[...'Elena'].map((letter, index) => (
         <span key={index} className="name-li" aria-hidden="true" style={{ '--i': index }}>
           <span className="name-glyph">{letter}</span>
-          <span className="name-fleck" />
-          <span className="name-fleck" />
-          <span className="name-fleck" />
+          {FLECKS.map((fleck, flickIndex) => (
+            <span key={flickIndex} className={`name-fleck name-fleck--${fleck.tone}`} style={fleckStyle(fleck, index + flickIndex)} />
+          ))}
         </span>
       ))}
     </span>

@@ -14,11 +14,37 @@
   flex: 0 0 auto;
   width: 100%;
   aspect-ratio: 16 / 10;
-  background-size: cover;
-  background-position: center;
+  position: relative;
+  overflow: hidden;
+  container-type: size;
   border-color: var(--edge-soft);
   border-radius: calc(var(--radius-control) + 0.4rem);
   box-shadow: var(--input-shadow);
+}
+
+.project-card .card-image__shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translate3d(0, 0, 0);
+  transition: transform 1200ms ease-in-out;
+  will-change: transform;
+}
+
+/* The shot rides up by its own overflow, so any screenshot height ends with its bottom edge in view. */
+.project-card:hover .card-image__shot,
+.project-card:focus-within .card-image__shot {
+  transform: translate3d(0, min(0px, calc(100cqh - 100%)), 0);
+  transition-duration: 4.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card .card-image__shot,
+  .project-card:hover .card-image__shot,
+  .project-card:focus-within .card-image__shot {
+    transform: none;
+    transition: none;
+  }
 }
 
 .project-card .card-title {

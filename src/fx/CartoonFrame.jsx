@@ -185,7 +185,7 @@ function FireFlickers({ geometry, width, height }) {
             <path
               className="cartoon-frame__tongue-flicker"
               d="M0 -1.18C0.25 -0.82 0.54 -0.48 0.44 -0.08L0.28 0.42C0.12 0.58 -0.12 0.58 -0.28 0.42L-0.44 -0.08C-0.54 -0.48 -0.25 -0.82 0 -1.18Z"
-              style={{ animationDelay: `${-flicker.delay}s`, animationDuration: `${flicker.duration}s` }}
+              style={{ animationDelay: `${-flicker.delay}s`, '--flick-d': `${flicker.duration}s` }}
             />
           </g>
         ))}
@@ -227,7 +227,7 @@ function WaterCrests({ geometry, width, height }) {
               className="cartoon-frame__crest-bob"
               style={{
                 animationDelay: `${(crest.order * 0.1).toFixed(2)}s`,
-                animationDuration: `${(2.7 + (crest.order % 4) * 0.18).toFixed(2)}s`,
+                '--crest-d': `${(2.7 + (crest.order % 4) * 0.18).toFixed(2)}s`,
                 '--crest-bob': `${(2 + (crest.order % 3) * 0.8).toFixed(1)}px`,
               }}
             >
@@ -258,7 +258,7 @@ function WaterRipples({ geometry, width, height }) {
             ry={ripple.ry}
             style={{
               animationDelay: `${delays[index % delays.length]}s`,
-              animationDuration: `${(3 + (index % 2) * 0.4).toFixed(1)}s`,
+              '--ripple-d': `${(3 + (index % 2) * 0.4).toFixed(1)}s`,
             }}
           />
         ))}

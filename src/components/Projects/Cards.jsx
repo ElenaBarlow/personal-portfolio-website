@@ -6,7 +6,9 @@ import CartoonFrame from '../../fx/CartoonFrame';
 const ProjectCard = ({ image, title, body }) => (
   <div className="card project-card material-surface material-fx" data-fx="edge">
     <CartoonFrame />
-    <div className="card-image material-media" style={{ backgroundImage: `url(${image})` }}></div>
+    <div className="card-image material-media">
+      <img className="card-image__shot" src={image} alt="" loading="lazy" decoding="async" />
+    </div>
     <p className="card-title">{title}</p>
     <p className="card-body">{body}</p>
     <div className="card__links">

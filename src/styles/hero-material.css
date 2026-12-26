@@ -52,61 +52,56 @@
 
 .name-fleck {
   position: absolute;
-  left: 20%;
-  top: 55%;
-  width: 0.14em;
-  height: 0.14em;
+  display: none;
+  width: var(--sz, 0.08em);
+  height: var(--sz, 0.08em);
   border-radius: 60% 40% 55% 45%;
-  background: #ffb347;
+  background: #8f3a12;
   opacity: 0;
   pointer-events: none;
 }
 
-.name-fleck:nth-of-type(3) { left: 58%; top: 40%; background: #c98f68; width: 0.1em; height: 0.1em; }
-.name-fleck:nth-of-type(4) { left: 40%; top: 68%; background: #ff7a1f; }
+.name-fleck--dim { --fo: 0.45; background: #b8561c; }
+.name-fleck--mid { --fo: 0.7; background: #ff9f2e; }
+.name-fleck--hot { --fo: 0.95; background: #fff0b8; }
+
+.theme-root[data-theme="fire"] .name-fleck {
+  display: block;
+}
 
 .theme-root[data-theme="fire"] .name-ul--burst .name-glyph {
-  animation: name-burn 1.6s ease-in-out calc(var(--i) * 110ms) both;
+  animation: name-burn 1.6s ease-in-out calc(var(--i) * 90ms) both;
 }
 
 .theme-root[data-theme="fire"] .name-ul--burst .name-fleck {
-  animation: name-ember 1s ease-out calc(var(--i) * 110ms + 160ms) both;
-}
-
-.theme-root[data-theme="fire"] .name-ul--burst .name-fleck:nth-of-type(3) {
-  --fleck-x: 0.32em;
-  animation-delay: calc(var(--i) * 110ms + 260ms);
-}
-
-.theme-root[data-theme="fire"] .name-ul--burst .name-fleck:nth-of-type(4) {
-  --fleck-x: -0.08em;
-  animation-delay: calc(var(--i) * 110ms + 340ms);
+  animation: name-ember var(--fdur, 1.2s) ease-out calc(var(--i) * 90ms + var(--fdelay, 100ms)) both;
 }
 
 .theme-root[data-theme="water"] .name-ul--burst .name-glyph {
-  animation: name-wash 1.6s ease-in-out calc(var(--i) * 110ms) both;
+  animation: name-wave 1.7s ease-in-out calc(var(--i) * 150ms) both;
 }
 
 @keyframes name-burn {
   0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-  18% { opacity: 0.95; transform: translate3d(0, -0.14em, 0) scale(0.96, 1.06); }
-  46% { opacity: 0; transform: translate3d(0.06em, -0.8em, 0) scale(0.35, 1.3); }
-  64% { opacity: 0; transform: translate3d(0, 0.18em, 0) scale(0.92); }
+  14% { opacity: 0.9; transform: translate3d(0, -0.05em, 0) scale(1.02, 0.98); }
+  38% { opacity: 0; transform: translate3d(0.12em, -0.5em, 0) skewX(-8deg) scale(0.82, 1.12); }
+  62% { opacity: 0; transform: translate3d(0, 0.12em, 0) scale(0.96); }
   100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
 @keyframes name-ember {
-  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(1); }
-  15% { opacity: 1; }
-  100% { opacity: 0; transform: translate3d(var(--fleck-x, -0.3em), -1.35em, 0) scale(0.4); }
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  12% { opacity: var(--fo, 0.5); }
+  45% { opacity: calc(var(--fo, 0.5) * 0.8); transform: translate3d(var(--wx), calc(var(--fy) * 0.45), 0) rotate(calc(var(--rot) * 0.5)) scale(0.85); }
+  100% { opacity: 0; transform: translate3d(var(--fx), var(--fy), 0) rotate(var(--rot)) scale(0.35); }
 }
 
-@keyframes name-wash {
+@keyframes name-wave {
   0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
-  13% { opacity: 1; transform: translate3d(0.1em, -0.18em, 0) rotate(12deg); }
-  27% { opacity: 0.85; transform: translate3d(0.28em, 0.16em, 0) rotate(-12deg); }
-  48% { opacity: 0; transform: translate3d(0.62em, -0.06em, 0) rotate(6deg) scale(1.3, 0.6); }
-  64% { opacity: 0; transform: translate3d(-0.22em, 0, 0) scale(0.95); }
+  22% { opacity: 0.7; transform: translate3d(0.04em, -0.22em, 0) rotate(-5deg) scale(1.02, 1.08); }
+  40% { opacity: 0.14; transform: translate3d(0.12em, -0.3em, 0) rotate(-8deg) scale(0.96, 1.12); }
+  60% { opacity: 0.3; transform: translate3d(0.06em, 0.14em, 0) rotate(4deg) scale(1.04, 0.9); }
+  80% { opacity: 0.8; transform: translate3d(0, -0.04em, 0) rotate(-1deg) scale(1); }
   100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
 }
 
@@ -766,7 +761,7 @@
   }
 }
 
-html.theme-root body .App *:not(.nav-item):not(.section-heading),
+html.theme-root body .App *:not(.nav-item):not(.section-heading):not(.lit-part),
 html.theme-root body > .overlay .popup * {
   font-family: var(--font-body);
 }

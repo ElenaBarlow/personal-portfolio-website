@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import './Services.css';
 import { ServiceCard } from '../Projects/Cards';
+import LitText from '../LitText/LitText';
 
 function Services() {
   const [screenSize, setScreenSize] = useState('large');
@@ -111,7 +112,7 @@ useEffect(() => {
 
   return (
     <div className='services-component-container' id='services'>
-      <h1 className="services-h1 section-heading" data-text="Services">Services</h1>
+      <h1 className="services-h1 section-heading" data-text="Services"><LitText text="Services" delay={-4.1} /></h1>
 
       <h2 className="services-h2">Frontend/Backend Development</h2>
       <div className="slider">

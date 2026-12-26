@@ -6,6 +6,7 @@ import Operational from '../../img/operational-email.png';
 import Cafe from '../../img/cafe.png';
 import CurrencyConverter from '../../img/currencyconverter.png';
 import { ProjectCard } from './Cards';
+import LitText from '../LitText/LitText';
 
 function Projects() {
 
@@ -13,7 +14,7 @@ function Projects() {
  
     return (
       <div className='projects-component-container' id='projects'> 
-          <h1 className="projects-h1 section-heading" data-text="Projects">Projects</h1>
+          <h1 className="projects-h1 section-heading" data-text="Projects"><LitText text="Projects" delay={-2.4} /></h1>
           <div className='cards-flex-container'>
             <ProjectCard
                 image="path/to/image2.jpg"

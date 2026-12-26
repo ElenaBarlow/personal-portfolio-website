@@ -16,6 +16,7 @@ import litmus from '../../img/litmus-logo.png';
 import emailacid from '../../img/emailacid-logo.png';
 import canva from '../../img/canva-logo.png';
 import CartoonFrame from '../../fx/CartoonFrame';
+import LitText from '../LitText/LitText';
 
 import responsiveCertificate from '../../img/responsive-design-certificate.png';
 import frontendCertificate from '../../img/frontend-certificate.png';
@@ -26,7 +27,7 @@ function Skills() {
    return (
       <>
         <div className='skills-component-container' id='skills'>
-        <h1 className="skills-h1 section-heading" data-text="Skills">Skills</h1>
+        <h1 className="skills-h1 section-heading" data-text="Skills"><LitText text="Skills" delay={-0.6} /></h1>
         
         <div className='all-skills-container'>
            <div className='skills-row-flex'>

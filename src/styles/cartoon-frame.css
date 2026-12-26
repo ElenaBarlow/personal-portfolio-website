@@ -1,4 +1,46 @@
+@property --fx-level {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.6;
+}
+
+/* Section importance. Each host sets how loud its frame is at rest and on hover. */
+.material-fx,
+.section-divider {
+  --fx-rest: 0.6;
+  --fx-hover: 1.25;
+  --fx-target: var(--fx-rest);
+}
+
+.material-fx:hover,
+.material-fx:focus-within,
+.section-divider:hover {
+  --fx-target: var(--fx-hover);
+}
+
+.material-fx.material-orb,
+.introduction-description-container.material-fx,
+.project-card.material-fx {
+  --fx-rest: 1;
+  --fx-hover: 1.8;
+}
+
+.service-card.material-fx {
+  --fx-rest: 0.6;
+  --fx-hover: 1.25;
+}
+
+.skill-logo-name-flex.material-fx,
+.certificate-logo-name-flex.material-fx,
+.social-material.material-fx {
+  --fx-rest: 0.25;
+  --fx-hover: 0.7;
+}
+
 .cartoon-frame {
+  --fx-level: var(--fx-target, 0.6);
+  --fx-tempo: max(0.5, calc(1.3 - 0.4 * var(--fx-level)));
+  transition: --fx-level 420ms ease;
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -66,7 +108,7 @@
   --crossfade-duration: 2.6s;
   --drift-duration: 4.6s;
   animation-name: frame-crossfade-a, frame-drift-a;
-  animation-duration: var(--crossfade-duration), var(--drift-duration);
+  animation-duration: calc(var(--crossfade-duration) * var(--fx-tempo, 1)), calc(var(--drift-duration) * var(--fx-tempo, 1));
 }
 
 .cartoon-frame__layer--fire-1,
@@ -74,7 +116,7 @@
   --crossfade-duration: 3.4s;
   --drift-duration: 5.6s;
   animation-name: frame-crossfade-b, frame-drift-b;
-  animation-duration: var(--crossfade-duration), var(--drift-duration);
+  animation-duration: calc(var(--crossfade-duration) * var(--fx-tempo, 1)), calc(var(--drift-duration) * var(--fx-tempo, 1));
 }
 
 .cartoon-frame__layer--fire-2,
@@ -82,7 +124,7 @@
   --crossfade-duration: 4.1s;
   --drift-duration: 6.8s;
   animation-name: frame-crossfade-c, frame-drift-c;
-  animation-duration: var(--crossfade-duration), var(--drift-duration);
+  animation-duration: calc(var(--crossfade-duration) * var(--fx-tempo, 1)), calc(var(--drift-duration) * var(--fx-tempo, 1));
 }
 
 .cartoon-frame__layer--water-0 { --drift-duration: 5s; }
@@ -91,21 +133,23 @@
 
 .cartoon-frame__highlights {
   animation: water-highlight-travel 7.8s ease-in-out infinite alternate;
+  animation-duration: calc(7.8s * var(--fx-tempo, 1));
   fill: none;
   stroke: #effbff;
   stroke-width: 2.1;
   stroke-linecap: round;
-  opacity: 0.78;
+  opacity: min(1, calc(0.5 + 0.46 * var(--fx-level, 0.6)));
 }
 
 .cartoon-frame__highlights--secondary {
-  animation-duration: 9.4s;
+  animation-duration: calc(9.4s * var(--fx-tempo, 1));
   animation-delay: -3.1s;
-  opacity: 0.42;
+  opacity: min(0.9, calc(0.12 + 0.5 * var(--fx-level, 0.6)));
 }
 
 .cartoon-frame__crest-bob {
   animation-name: water-crest-bob;
+  animation-duration: calc(var(--crest-d, 3s) * var(--fx-tempo, 1));
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }
@@ -114,7 +158,7 @@
   fill: #a9e7f3;
   stroke: rgba(239, 251, 255, 0.72);
   stroke-width: 0.09;
-  opacity: 0.82;
+  opacity: min(1, calc(0.55 + 0.45 * var(--fx-level, 0.6)));
 }
 
 .cartoon-frame__ripple {
@@ -123,6 +167,7 @@
   stroke-width: 1.3;
   opacity: 0;
   animation-name: water-ripple-ring;
+  animation-duration: calc(var(--ripple-d, 3s) * var(--fx-tempo, 1));
   animation-timing-function: ease-out;
   animation-iteration-count: infinite;
 }
@@ -138,14 +183,13 @@
 .cartoon-frame__core {
   fill: none;
   stroke-width: 3.2;
-  opacity: 0.68;
-  transition: opacity var(--motion-medium) ease;
+  opacity: min(1, calc(0.4 + 0.47 * var(--fx-level, 0.6)));
 }
 .cartoon-frame__core--fire { stroke: #fff3d6; }
 .cartoon-frame__core--water {
   stroke: #effbff;
   stroke-width: 2.4;
-  opacity: 0.76;
+  opacity: min(1, calc(0.52 + 0.4 * var(--fx-level, 0.6)));
 }
 
 .cartoon-frame__droplet {
@@ -165,6 +209,7 @@
   opacity: 0.72;
   transform-origin: 50% 88%;
   animation-name: fire-tongue-flicker;
+  animation-duration: calc(var(--flick-d, 2.4s) * var(--fx-tempo, 1));
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
 }
@@ -199,9 +244,18 @@
 }
 
 @keyframes fire-tongue-flicker {
-  0%, 100% { opacity: 0.46; transform: scale(0.82, 0.88) rotate(-2deg); }
-  34% { opacity: 0.9; transform: scale(1.04, 1.18) rotate(3deg); }
-  68% { opacity: 0.62; transform: scale(0.94, 1.02) rotate(-1deg); }
+  0%, 100% {
+    opacity: calc(0.3 + 0.27 * var(--fx-level, 0.6));
+    transform: translate(0, calc(-0.1px * var(--fx-level, 0.6))) scale(0.82, 0.88) rotate(-2deg);
+  }
+  34% {
+    opacity: min(1, calc(0.5 + 0.65 * var(--fx-level, 0.6)));
+    transform: translate(0, calc(-0.32px * var(--fx-level, 0.6))) scale(calc(0.96 + 0.13 * var(--fx-level, 0.6)), calc(1 + 0.3 * var(--fx-level, 0.6))) rotate(3deg);
+  }
+  68% {
+    opacity: min(1, calc(0.35 + 0.45 * var(--fx-level, 0.6)));
+    transform: translate(0, calc(-0.18px * var(--fx-level, 0.6))) scale(0.94, calc(0.88 + 0.23 * var(--fx-level, 0.6))) rotate(-1deg);
+  }
 }
 
 @keyframes water-highlight-travel {
@@ -209,13 +263,13 @@
   to { transform: translate(12px, 0); }
 }
 @keyframes water-crest-bob {
-  0%, 100% { transform: translateY(calc(var(--crest-bob, 3px) * -1)); }
-  50% { transform: translateY(var(--crest-bob, 3px)); }
+  0%, 100% { transform: translateY(calc(var(--crest-bob, 3px) * -1 * (0.5 + 0.9 * var(--fx-level, 0.6)) - 0.8px * var(--fx-level, 0.6))); }
+  50% { transform: translateY(calc(var(--crest-bob, 3px) * (0.5 + 0.9 * var(--fx-level, 0.6)) - 0.8px * var(--fx-level, 0.6))); }
 }
 @keyframes water-ripple-ring {
-  0% { opacity: 0.35; transform: scale(0.25); }
-  72% { opacity: 0.16; }
-  100% { opacity: 0; transform: scale(1.8); }
+  0% { opacity: min(0.9, calc(0.05 + 0.5 * var(--fx-level, 0.6))); transform: scale(0.25); }
+  72% { opacity: min(0.41, calc(0.02 + 0.23 * var(--fx-level, 0.6))); }
+  100% { opacity: 0; transform: scale(calc(1 + 1.1 * var(--fx-level, 0.6))); }
 }
 @keyframes water-droplet-lift {
   0% { opacity: 0; transform: translate(0, 4px) scale(0.72); }
@@ -239,41 +293,9 @@
   transform: scale(0.988, 0.982);
 }
 
-.material-fx:hover .cartoon-frame__layer--variant-0,
-.material-fx:focus-within .cartoon-frame__layer--variant-0,
-.section-divider:hover .cartoon-frame__layer--variant-0 {
-  --crossfade-duration: 1.4s;
-  --drift-duration: 2.8s;
-}
-.material-fx:hover .cartoon-frame__layer--variant-1,
-.material-fx:focus-within .cartoon-frame__layer--variant-1,
-.section-divider:hover .cartoon-frame__layer--variant-1 {
-  --crossfade-duration: 1.7s;
-  --drift-duration: 3.1s;
-}
-.material-fx:hover .cartoon-frame__layer--variant-2,
-.material-fx:focus-within .cartoon-frame__layer--variant-2,
-.section-divider:hover .cartoon-frame__layer--variant-2 {
-  --crossfade-duration: 2s;
-  --drift-duration: 3.4s;
-}
-
-.material-fx:hover .cartoon-frame__highlights,
-.material-fx:focus-within .cartoon-frame__highlights { animation-duration: 2.7s; }
 .cartoon-frame__hot-core {
-  opacity: 0;
-  transform: scale(0.985);
-  transition: opacity var(--motion-medium) ease;
+  opacity: clamp(0, calc(var(--fx-level, 0.6) * 0.46 - 0.12), 0.8);
 }
-
-.material-fx:hover .cartoon-frame--fire .cartoon-frame__hot-core,
-.material-fx:focus-within .cartoon-frame--fire .cartoon-frame__hot-core,
-.section-divider:hover .cartoon-frame--fire .cartoon-frame__hot-core {
-  opacity: 0.58;
-}
-
-.material-fx:hover .cartoon-frame__core--fire,
-.material-fx:focus-within .cartoon-frame__core--fire { opacity: 1; }
 
 .material-fx:hover .cartoon-frame__droplet,
 .material-fx:focus-within .cartoon-frame__droplet,
@@ -307,6 +329,7 @@
   .cartoon-frame__layer--variant-1,
   .cartoon-frame__layer--variant-2 { opacity: 0; }
   .cartoon-frame__hot-core { opacity: 0 !important; }
+  .cartoon-frame,
   .cartoon-frame__grow,
   .cartoon-frame__hot-core,
   .cartoon-frame__core { transition: none !important; }

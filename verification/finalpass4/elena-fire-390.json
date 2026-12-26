@@ -1,0 +1,111 @@
+{
+  "theme": "fire",
+  "width": 390,
+  "reduced": false,
+  "rest": {
+    "ul": [
+      167,
+      393,
+      74,
+      37
+    ],
+    "row": [
+      25,
+      393,
+      365,
+      37
+    ],
+    "h2": [
+      25,
+      450,
+      365,
+      25
+    ],
+    "panel": [
+      25,
+      510,
+      365,
+      801.3
+    ],
+    "sw": 506,
+    "sh": 12372
+  },
+  "mid": {
+    "ul": [
+      167,
+      393,
+      74,
+      37
+    ],
+    "row": [
+      25,
+      393,
+      365,
+      37
+    ],
+    "h2": [
+      25,
+      450,
+      365,
+      25
+    ],
+    "panel": [
+      25,
+      510,
+      365,
+      801.3
+    ],
+    "sw": 506,
+    "sh": 12372
+  },
+  "after": {
+    "ul": [
+      167,
+      393,
+      74,
+      37
+    ],
+    "row": [
+      25,
+      393,
+      365,
+      37
+    ],
+    "h2": [
+      25,
+      450,
+      365,
+      25
+    ],
+    "panel": [
+      25,
+      510,
+      365,
+      801.3
+    ],
+    "sw": 506,
+    "sh": 12372
+  },
+  "layoutUnchangedMid": true,
+  "layoutUnchangedAfter": true,
+  "info": {
+    "running": 30,
+    "animNames": [
+      "hero-letter-in",
+      "name-burn",
+      "name-ember"
+    ],
+    "keyframeProps": [
+      "transform",
+      "opacity"
+    ],
+    "filters": 0,
+    "fleckCount": 25,
+    "perLetter": 5,
+    "fleckDisplay": "block",
+    "burstClass": "name-ul name-ul--burst",
+    "srText": "Elena",
+    "liAriaHidden": true
+  },
+  "end": "name-ul  | running=0"
+}

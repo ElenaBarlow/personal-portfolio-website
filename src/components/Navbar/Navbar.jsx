@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import './Navbar.css';
 import fireLogo from '../../img/personal-logo-fire.png';
 import waterLogo from '../../img/personal-logo-water.png';
+import LitText from '../LitText/LitText';
 
 const NAV_ITEMS = ['about', 'skills', 'projects', 'services', 'contact'];
 
@@ -124,10 +125,10 @@ function Navbar({ onSetTheme, isFireTheme }) {
           </button>
 
           <ul className={`nav-link ${menuOpen ? 'nav-link-show' : ''}`} id="primary-nav">
-            {NAV_ITEMS.map((item) => (
+            {NAV_ITEMS.map((item, index) => (
               <li key={item}>
                 <a className="nav-item" href={`#${item}`} onClick={(e) => handleNavLinkClick(e, item)}>
-                  {item.charAt(0).toUpperCase() + item.slice(1)}
+                  <LitText text={item.charAt(0).toUpperCase() + item.slice(1)} delay={-index * 1.9} />
                 </a>
               </li>
             ))}
