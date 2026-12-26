@@ -29,6 +29,40 @@ function PopupFigure({ isFireTheme }) {
   );
 }
 
+// Long enough for the last letter's 1.6s animation plus its stagger.
+const NAME_BURST_MS = 2100;
+
+function HeroName() {
+  const [isBursting, setIsBursting] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
+
+  // One shot per hover: re-entering while it runs does nothing.
+  const burst = () => {
+    if (timerRef.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setIsBursting(true);
+    timerRef.current = setTimeout(() => {
+      timerRef.current = null;
+      setIsBursting(false);
+    }, NAME_BURST_MS);
+  };
+
+  return (
+    <span className={`name-ul ${isBursting ? 'name-ul--burst' : ''}`} onPointerEnter={burst}>
+      <span className="name-sr">Elena</span>
+      {[...'Elena'].map((letter, index) => (
+        <span key={index} className="name-li" aria-hidden="true" style={{ '--i': index }}>
+          <span className="name-glyph">{letter}</span>
+          <span className="name-fleck" />
+          <span className="name-fleck" />
+          <span className="name-fleck" />
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function Introduction({ isFireTheme}) {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
@@ -145,13 +179,7 @@ function Introduction({ isFireTheme}) {
         <div className='h-intro-wrapper'>
           <div className='name-h1-name-li-flex'>
             <h1 className='name-h1'>Hello, I'm</h1>
-            <ul className='name-ul'>
-              <li className='name-li'>E</li>
-              <li className='name-li'>l</li>
-              <li className='name-li'>e</li>
-              <li className='name-li'>n</li>
-              <li className='name-li'>a</li>
-            </ul>
+            <HeroName />
           </div>
           
             <h2 className='name-h2' data-text="Frontend/Email Web Developer">Frontend/Email Web Developer</h2>

@@ -116,7 +116,6 @@
   border: 0;
   background: transparent;
   isolation: isolate;
-  filter: drop-shadow(0 0.35rem 0.35rem rgba(0, 0, 0, 0.28));
 }
 
 .theme-toggle__shell {
@@ -126,6 +125,7 @@
   width: 100%;
   height: 100%;
   overflow: visible;
+  filter: drop-shadow(0 0.35rem 0.35rem rgba(0, 0, 0, 0.28));
 }
 
 .theme-toggle__shell-shadow {
@@ -205,7 +205,7 @@
 
 .theme-toggle__half {
   position: absolute;
-  top: 50%;
+  top: 49.3%;
   z-index: 2;
   display: grid;
   width: 37%;
@@ -217,27 +217,22 @@
   background: transparent;
   cursor: pointer;
   isolation: isolate;
-  opacity: 0.62;
-  filter: saturate(0.72);
-  transform: translateY(-50%) scale(0.9);
-  transition: transform var(--motion-medium) ease, opacity var(--motion-medium) ease, filter var(--motion-medium) ease;
+  transform: translateY(-50%);
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Centred on the two sockets drawn in the shell. */
 .theme-toggle__half--fire {
-  left: 5.2%;
+  left: 8.6%;
 }
 
 .theme-toggle__half--water {
-  right: 5.2%;
+  right: 9%;
   border-radius: 52% 48% 55% 45% / 46% 54% 48% 52%;
 }
 
 .theme-toggle__half[aria-pressed="true"] {
   z-index: 3;
-  opacity: 1;
-  filter: saturate(1.15);
-  transform: translateY(-53%) scale(1.06);
 }
 
 .theme-toggle__half:focus-visible {
@@ -246,137 +241,113 @@
   outline-offset: 0.25rem;
 }
 
-.theme-toggle__aura {
-  position: absolute;
-  inset: -18%;
-  z-index: 0;
-  border-radius: inherit;
-  opacity: 0;
-  pointer-events: none;
-  transform: scale(0.62);
-  transition: opacity var(--motion-medium) ease, transform var(--motion-medium) ease;
-}
-
-.theme-toggle__half--fire .theme-toggle__aura {
-  background: radial-gradient(circle, rgba(255, 211, 102, 0.78) 0 18%, rgba(255, 122, 31, 0.58) 39%, rgba(179, 38, 13, 0.18) 62%, transparent 72%);
-}
-
-.theme-toggle__half--water .theme-toggle__aura {
-  background: repeating-radial-gradient(circle, rgba(239, 251, 255, 0.72) 0 12%, rgba(0, 132, 170, 0.34) 13% 23%, rgba(0, 132, 170, 0.12) 24% 36%, transparent 58%);
-}
-
-.theme-toggle__half[aria-pressed="true"] .theme-toggle__aura {
-  opacity: 0.78;
-  transform: scale(0.96);
-}
-
-.theme-toggle--fire .theme-toggle__half--fire[aria-pressed="true"] .theme-toggle__aura {
-  animation: toggle-fire-aura 1.9s ease-in-out infinite;
-}
-
-.theme-toggle--water .theme-toggle__half--water[aria-pressed="true"] .theme-toggle__aura {
-  animation: toggle-water-aura 2.2s ease-in-out infinite;
-}
-
-.theme-toggle__icon {
+.theme-toggle__fill {
   position: relative;
-  z-index: 2;
-  width: 3.1rem;
-  height: 3.1rem;
+  display: block;
+  width: 81%;
+  height: 81%;
+  overflow: hidden;
+  border-radius: 49% 51% 48% 52% / 51% 49% 51% 49%;
+  opacity: 0.4;
+  transition: opacity 360ms ease;
+}
+
+.theme-toggle__element {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: translate3d(0, 24%, 0);
+  transition: transform 420ms ease-in;
+}
+
+/* The outgoing element sinks first, then the incoming one rises. */
+.theme-toggle__half[aria-pressed="true"] .theme-toggle__fill {
+  opacity: 1;
+  transition: opacity 360ms ease 160ms;
+}
+
+.theme-toggle__half[aria-pressed="true"] .theme-toggle__element {
+  transform: translate3d(0, 0, 0);
+  transition: transform 560ms cubic-bezier(0.2, 0.9, 0.3, 1.25) 160ms;
+}
+
+.theme-toggle__half[aria-pressed="false"]:hover .theme-toggle__fill,
+.theme-toggle__half[aria-pressed="false"]:focus-visible .theme-toggle__fill {
+  opacity: 0.68;
+}
+
+.toggle-flame,
+.toggle-wave,
+.toggle-ripple {
+  position: absolute;
+  display: block;
+  animation-play-state: paused;
+}
+
+.theme-toggle__half[aria-pressed="true"] :is(.toggle-flame, .toggle-wave, .toggle-ripple) {
+  animation-play-state: running;
+}
+
+.theme-toggle.material-motion--paused :is(.toggle-flame, .toggle-wave, .toggle-ripple) {
+  animation-play-state: paused;
+}
+
+.toggle-flame {
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: visible;
-  transform: scale(0.92);
-  transition: transform var(--motion-medium) ease, filter var(--motion-medium) ease;
+  transform-origin: 50% 100%;
 }
 
-.theme-toggle__half[aria-pressed="true"] .theme-toggle__icon {
-  transform: scale(1.08);
+.toggle-flame--outer { animation: toggle-lick 2.6s ease-in-out infinite; }
+.toggle-flame--middle { animation: toggle-lick 2.1s ease-in-out -0.8s infinite reverse; }
+.toggle-flame--core { animation: toggle-lick 1.7s ease-in-out -0.4s infinite; }
+
+.toggle-wave {
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  animation: toggle-wave 2.8s linear infinite;
 }
 
-.theme-toggle__half:hover .theme-toggle__icon,
-.theme-toggle__half:focus-visible .theme-toggle__icon {
-  transform: scale(1.12);
+.toggle-wave--back {
+  animation-duration: 4.2s;
+  animation-direction: reverse;
 }
 
-.fire-icon__outer,
-.fire-icon__middle,
-.fire-icon__core,
-.water-icon__drop,
-.water-icon__shade {
-  stroke-linejoin: round;
+.toggle-ripple {
+  left: 18%;
+  top: 56%;
+  width: 64%;
+  height: 30%;
+  border: 1px solid #effbff;
+  border-radius: 50%;
+  opacity: 0;
+  animation: toggle-ripple 3.6s ease-out infinite;
 }
 
-.fire-icon__outer {
-  fill: #e85010;
-  stroke: #5a1408;
-  stroke-width: 1.15;
+.toggle-ripple--late {
+  animation-delay: -1.8s;
 }
 
-.fire-icon__middle {
-  fill: #ff8f22;
-  stroke: rgba(90, 20, 8, 0.58);
-  stroke-width: 0.55;
+@keyframes toggle-lick {
+  0%, 100% { transform: rotate(0deg) skewX(0deg) scale(1, 1); }
+  30% { transform: rotate(-4deg) skewX(3deg) scale(0.95, 1.08); }
+  55% { transform: rotate(1deg) skewX(-2deg) scale(1.04, 0.93); }
+  78% { transform: rotate(4deg) skewX(-3deg) scale(0.97, 1.05); }
 }
 
-.fire-icon__core {
-  fill: #fff3d6;
-  stroke: rgba(255, 122, 31, 0.5);
-  stroke-width: 0.35;
+@keyframes toggle-wave {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
-.fire-icon__scratch {
-  fill: none;
-  stroke: rgba(255, 243, 214, 0.72);
-  stroke-width: 0.75;
-  stroke-linecap: round;
-}
-
-.water-icon__drop {
-  fill: #32bce4;
-  stroke: #005d7a;
-  stroke-width: 1.1;
-}
-
-.water-icon__shade {
-  fill: rgba(0, 111, 145, 0.36);
-}
-
-.water-icon__wave,
-.water-icon__shine {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.water-icon__wave {
-  stroke: #effbff;
-  stroke-width: 1.55;
-}
-
-.water-icon__shine {
-  stroke: rgba(239, 251, 255, 0.78);
-  stroke-width: 0.8;
-}
-
-@keyframes toggle-fire-aura {
-  0%, 100% {
-    opacity: 0.6;
-    transform: scale(0.9);
-  }
-  50% {
-    opacity: 0.9;
-    transform: scale(1.06);
-  }
-}
-
-@keyframes toggle-water-aura {
-  0%, 100% {
-    opacity: 0.52;
-    transform: scale(0.88);
-  }
-  50% {
-    opacity: 0.84;
-    transform: scale(1.08);
-  }
+@keyframes toggle-ripple {
+  0% { transform: scale(0.2); opacity: 0; }
+  20% { opacity: 0.8; }
+  100% { transform: scale(1.15); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -386,11 +357,6 @@
   .theme-toggle__socket {
     animation: none !important;
     transition: none !important;
-  }
-
-  .theme-toggle__half[aria-pressed="true"] .theme-toggle__aura {
-    opacity: 0.42;
-    transform: scale(0.95);
   }
 
   .hamburger-toggle .bars {

@@ -5,49 +5,57 @@ import waterLogo from '../../img/personal-logo-water.png';
 
 const NAV_ITEMS = ['about', 'skills', 'projects', 'services', 'contact'];
 
-function FireToggleIcon() {
+const FLAME_LAYERS = [
+  { name: 'outer', from: '#ff7a1f', to: '#a8200a', d: 'M22 2C24 10 31 13 34 20C36 17 36 15 35.5 12C41 18 44 25 43 31C41 40 33 46 22 46C11 46 2 40 1 30C0 23 4 18 9 13C9 17 10 21 12 22C12 13 20 10 22 2Z' },
+  { name: 'middle', from: '#ffc247', to: '#ff6a14', d: 'M23 12C24 19 31 22 32 30C34 28 34.5 26 34 23C38 28 39 36 34 41C31 45 27 46 22 46C14 46 8 40 9 32C9.5 27 12 24 15 21C15 25 16 27 18 28C17 20 22 18 23 12Z' },
+  { name: 'core', from: '#fff6dc', to: '#ffb02e', d: 'M21 22C24 28 30 31 30 37C30 43 26 46 22 46C17 46 14 43 14 38C14 32 20 29 21 22Z' },
+];
+
+function FireFill() {
   return (
-    <svg className="theme-toggle__icon theme-toggle__icon--fire" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <path
-        className="fire-icon__outer"
-        d="M16.4 2.2c.8 3.8-.4 6.3-2.5 8.9-2.1 2.6-4.8 5-5.1 8.7-.4 4.7 2.7 8.5 7 9.5 4.9 1.1 9.4-2.2 9.8-7.1.3-3.4-1.3-5.9-3-8.1.3 1.9-.5 3.5-2 4.3.8-5.6-.3-10.6-4.2-16.2Z"
-      />
-      <path
-        className="fire-icon__middle"
-        d="M17.4 9.1c.9 3.1 3.2 5.2 3.9 8.2.7 3.2-.8 6.3-4 7-3 .7-6-1.3-6.2-4.4-.2-2.7 1.6-4.6 3.1-6.8-.2 1.7.2 3.1 1.3 3.8.7-2.5 1.1-5 1.9-7.8Z"
-      />
-      <path
-        className="fire-icon__core"
-        d="M15.8 17.4c1.5 1.7 3 2.9 3 5 0 2-1.5 3.5-3.3 3.4-1.7-.1-3-1.6-2.9-3.4.1-1.8 1.6-3.1 3.2-5Z"
-      />
-      <path
-        className="fire-icon__scratch"
-        d="M10.6 21.2c-.5 2.1.3 4 1.9 5.2M20.9 15.1c1.2 1.4 1.9 2.9 1.9 4.6"
-      />
-    </svg>
+    <span className="theme-toggle__fill theme-toggle__fill--fire" aria-hidden="true">
+      <span className="theme-toggle__element">
+        {FLAME_LAYERS.map((layer) => (
+          <svg key={layer.name} className={`toggle-flame toggle-flame--${layer.name}`} viewBox="0 0 44 44" focusable="false">
+            <defs>
+              <linearGradient id={`toggle-flame-${layer.name}`} x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stopColor={layer.from} />
+                <stop offset="1" stopColor={layer.to} />
+              </linearGradient>
+            </defs>
+            <path d={layer.d} fill={`url(#toggle-flame-${layer.name})`} />
+          </svg>
+        ))}
+      </span>
+    </span>
   );
 }
 
-function WaterToggleIcon() {
+// Two wavelengths per socket width, so sliding by half the layer loops without a seam.
+const BACK_WAVE = 'M0 15Q5.5 11 11 15T22 15T33 15T44 15T55 15T66 15T77 15T88 15';
+const FRONT_WAVE = 'M0 19Q5.5 14.5 11 19T22 19T33 19T44 19T55 19T66 19T77 19T88 19';
+
+function WaterFill() {
   return (
-    <svg className="theme-toggle__icon theme-toggle__icon--water" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <path
-        className="water-icon__drop"
-        d="M16.3 2.3c2.4 3.8 6.6 7.1 8.2 11.5 1.8 4.9-.7 9.8-5.4 11.2-4.7 1.5-10-.9-11.3-5.5-1.2-4.4 2.3-8.5 5.2-12.2 1.1-1.4 2.1-2.8 3.3-5Z"
-      />
-      <path
-        className="water-icon__shade"
-        d="M19.4 6.2c2.8 3.5 5.1 6.5 5.6 10.1.5 4.1-2.1 7.7-6.1 8.2 2.3-5 2-10.6.5-18.3Z"
-      />
-      <path
-        className="water-icon__wave"
-        d="M10.2 19.2c1.7 1.4 3.4 1.4 5.1 0 1.7-1.4 3.4-1.4 5.1 0 1.2 1 2.3 1.1 3.3.4"
-      />
-      <path
-        className="water-icon__shine"
-        d="M12.2 11.2c-1.5 2-2.4 3.8-2.5 5.8M20.9 10.4c.7 1 1.3 2 1.7 3.1"
-      />
-    </svg>
+    <span className="theme-toggle__fill theme-toggle__fill--water" aria-hidden="true">
+      <span className="theme-toggle__element">
+        <svg className="toggle-wave toggle-wave--back" viewBox="0 0 88 44" preserveAspectRatio="none" focusable="false">
+          <path d={`${BACK_WAVE}V44H0Z`} fill="#7fd6ec" />
+        </svg>
+        <svg className="toggle-wave toggle-wave--front" viewBox="0 0 88 44" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="toggle-water" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0.35" stopColor="#28b4dc" />
+              <stop offset="1" stopColor="#005576" />
+            </linearGradient>
+          </defs>
+          <path d={`${FRONT_WAVE}V44H0Z`} fill="url(#toggle-water)" />
+          <path d={FRONT_WAVE} fill="none" stroke="#effbff" strokeWidth="1.6" />
+        </svg>
+        <span className="toggle-ripple" />
+        <span className="toggle-ripple toggle-ripple--late" />
+      </span>
+    </span>
   );
 }
 
@@ -136,8 +144,7 @@ function Navbar({ onSetTheme, isFireTheme }) {
              
               onClick={() => onSetTheme(true)}
             >
-              <span className="theme-toggle__aura" aria-hidden="true"></span>
-              <FireToggleIcon />
+              <FireFill />
             </button>
             <button
               type="button"
@@ -148,8 +155,7 @@ function Navbar({ onSetTheme, isFireTheme }) {
              
               onClick={() => onSetTheme(false)}
             >
-              <span className="theme-toggle__aura" aria-hidden="true"></span>
-              <WaterToggleIcon />
+              <WaterFill />
             </button>
           </div>
         </nav>

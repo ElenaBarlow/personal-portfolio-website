@@ -13,8 +13,8 @@ import ScrollAnimation from './components/ScrollAnimation';
 import { observeMaterialMotion } from './utils/materialMotion';
 
 
-const ambientShapes = Array.from({ length: 40 }, (_, index) => {
-  const size = 2 + ((index * 7) % 5);
+const ambientShapes = Array.from({ length: 80 }, (_, index) => {
+  const size = 3 + ((index * 3) % 7);
   const duration = 8 + ((index * 37) % 119) / 10;
   const left = 2 + ((index * 23 + (index % 4) * 9) % 95);
   const top = 1 + ((index * 31 + (index % 5) * 7) % 96);
@@ -23,7 +23,7 @@ const ambientShapes = Array.from({ length: 40 }, (_, index) => {
     left,
     top,
     size,
-    opacity: 0.25 + ((size - 2) / 4) * 0.35,
+    opacity: 0.25 + ((size - 3) / 6) * 0.35,
     duration,
     delay: -(((index * 1.73) + ((index % 6) * 0.41)) % duration),
     drift: (left < 50 ? 1 : -1) * (1.6 + (index % 5) * 0.7),
