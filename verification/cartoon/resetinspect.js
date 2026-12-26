@@ -1,0 +1,1 @@
+(()=>{const el=document.querySelector('.reset-button');const cs=getComputedStyle(el);return {image:cs.backgroundImage,color:cs.backgroundColor,background:cs.background,transition:cs.transition,classes:el.className}})()

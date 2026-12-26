@@ -1,0 +1,86 @@
+{
+  "theme": "water",
+  "width": 1440,
+  "results": {
+    "send": {
+      "before": {
+        "bg": "linear-gradient(145deg, rgb(0, 132, 170), rgb(0, 111, 145))",
+        "interior": "radial-gradient(rgba(255, 255, 255, 0.52), rgba(107, 210, 235, 0.2) 55%, rgba(0, 0, 0, 0) 74%)",
+        "transform": "none",
+        "color": "rgb(239, 251, 255)",
+        "outline": "3px none rgb(239, 251, 255)",
+        "motionOpacity": "0.34",
+        "motionDuration": "7.2s"
+      },
+      "hover": {
+        "bg": "linear-gradient(145deg, color(srgb 0.100941 0.579765 0.714667), rgb(0, 111, 145))",
+        "interior": "radial-gradient(rgba(255, 255, 255, 0.52), rgba(107, 210, 235, 0.2) 55%, rgba(0, 0, 0, 0) 74%)",
+        "transform": "matrix(1, 0, 0, 1, 0, -2)",
+        "color": "rgb(239, 251, 255)",
+        "outline": "3px none rgb(239, 251, 255)",
+        "motionOpacity": "0.52",
+        "motionDuration": "2.1s"
+      }
+    },
+    "reset": {
+      "before": {
+        "bg": "linear-gradient(145deg, rgb(0, 132, 170), rgb(0, 111, 145))",
+        "interior": "radial-gradient(rgba(255, 255, 255, 0.52), rgba(107, 210, 235, 0.2) 55%, rgba(0, 0, 0, 0) 74%)",
+        "transform": "none",
+        "color": "rgb(239, 251, 255)",
+        "outline": "3px none rgb(239, 251, 255)",
+        "motionOpacity": "0.34",
+        "motionDuration": "7.2s"
+      },
+      "hover": {
+        "bg": "linear-gradient(145deg, color(srgb 0.100941 0.579765 0.714667), rgb(0, 111, 145))",
+        "interior": "radial-gradient(rgba(255, 255, 255, 0.52), rgba(107, 210, 235, 0.2) 55%, rgba(0, 0, 0, 0) 74%)",
+        "transform": "matrix(1, 0, 0, 1, 0, -2)",
+        "color": "rgb(239, 251, 255)",
+        "outline": "3px none rgb(239, 251, 255)",
+        "motionOpacity": "0.52",
+        "motionDuration": "2.1s"
+      }
+    },
+    "social": {
+      "before": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "interior": "linear-gradient(145deg, rgb(0, 132, 170), rgb(0, 111, 145))",
+        "transform": "none",
+        "color": "rgb(239, 251, 255)",
+        "outline": "3px none rgb(239, 251, 255)",
+        "motionOpacity": "0.34",
+        "motionDuration": "7.2s"
+      },
+      "hover": {
+        "bg": "rgba(0, 0, 0, 0)",
+        "interior": "linear-gradient(145deg, color(srgb 0.100941 0.579765 0.714667), rgb(0, 111, 145))",
+        "transform": "matrix(1, 0, 0, 1, 0, -2)",
+        "color": "rgb(0, 132, 170)",
+        "outline": "3px none rgb(0, 132, 170)",
+        "motionOpacity": "0.52",
+        "motionDuration": "2.1s"
+      }
+    }
+  },
+  "focusInfo": {
+    "send": {
+      "active": true,
+      "outline": "3px solid rgb(239, 251, 255)",
+      "outlineColor": "rgb(239, 251, 255)",
+      "outlineWidth": "3px"
+    },
+    "reset": {
+      "active": true,
+      "outline": "3px solid rgb(239, 251, 255)",
+      "outlineColor": "rgb(239, 251, 255)",
+      "outlineWidth": "3px"
+    },
+    "social": {
+      "active": true,
+      "outline": "3px solid rgb(0, 93, 122)",
+      "outlineColor": "rgb(0, 93, 122)",
+      "outlineWidth": "3px"
+    }
+  }
+}

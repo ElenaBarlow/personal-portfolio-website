@@ -1,0 +1,192 @@
+{
+  "theme": "fire",
+  "width": 390,
+  "integrity": {
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "scrollHeight": 11716
+  },
+  "topBefore": {
+    "contactPaused": true,
+    "elementalRunning": 0
+  },
+  "contactPausedAfterScroll": false,
+  "elementalRunningCount": 6,
+  "elementalAnimationNames": [
+    "elemental-fire-motion"
+  ],
+  "elementalNonCompositor": [],
+  "contactRunningCount": 14,
+  "contactNonCompositor": [],
+  "send": {
+    "rect": {
+      "x": 50,
+      "y": 487.17,
+      "width": 196.38,
+      "height": 47
+    },
+    "color": "rgb(16, 4, 1)",
+    "background": "linear-gradient(145deg, rgb(179, 38, 13), rgb(255, 122, 31))",
+    "borderColor": "rgb(179, 38, 13)",
+    "label": {
+      "text": "Send",
+      "rect": {
+        "x": 128.94,
+        "y": 500.17,
+        "width": 38.5,
+        "height": 21
+      },
+      "fontSize": "16px",
+      "fontFamily": "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "zIndex": "2"
+    },
+    "motion": {
+      "animations": [
+        {
+          "name": "elemental-fire-motion",
+          "playState": "running",
+          "duration": 3800
+        }
+      ],
+      "opacity": "0.267041",
+      "pointerEvents": "none"
+    }
+  },
+  "reset": {
+    "rect": {
+      "x": 256.38,
+      "y": 487.17,
+      "width": 83.63,
+      "height": 47
+    },
+    "color": "rgb(16, 4, 1)",
+    "background": "linear-gradient(145deg, rgb(179, 38, 13), rgb(255, 122, 31))",
+    "borderColor": "rgb(179, 38, 13)",
+    "label": {
+      "text": "Reset",
+      "rect": {
+        "x": 277.06,
+        "y": 500.17,
+        "width": 42.23,
+        "height": 21
+      },
+      "fontSize": "16px",
+      "fontFamily": "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "zIndex": "2"
+    },
+    "motion": {
+      "animations": [
+        {
+          "name": "elemental-fire-motion",
+          "playState": "running",
+          "duration": 3800
+        }
+      ],
+      "opacity": "0.267041",
+      "pointerEvents": "none"
+    }
+  },
+  "socialCount": 4,
+  "socials": [
+    {
+      "label": "GitHub",
+      "rect": {
+        "x": 101,
+        "y": 665.17,
+        "width": 90,
+        "height": 90
+      },
+      "color": "rgb(16, 4, 1)",
+      "interiorBackground": "linear-gradient(145deg, rgb(179, 38, 13), rgb(255, 122, 31))",
+      "iconColor": "rgb(16, 4, 1)",
+      "iconRect": {
+        "x": 131,
+        "y": 710.17,
+        "width": 30,
+        "height": 30
+      },
+      "motion": [
+        {
+          "name": "elemental-fire-motion",
+          "playState": "running",
+          "duration": 3800
+        }
+      ]
+    },
+    {
+      "label": "LinkedIn",
+      "rect": {
+        "x": 199,
+        "y": 665.17,
+        "width": 90,
+        "height": 90
+      },
+      "color": "rgb(16, 4, 1)",
+      "interiorBackground": "linear-gradient(145deg, rgb(179, 38, 13), rgb(255, 122, 31))",
+      "iconColor": "rgb(16, 4, 1)",
+      "iconRect": {
+        "x": 229,
+        "y": 710.17,
+        "width": 30,
+        "height": 30
+      },
+      "motion": [
+        {
+          "name": "elemental-fire-motion",
+          "playState": "running",
+          "duration": 3800
+        }
+      ]
+    },
+    {
+      "label": "Email",
+      "rect": {
+        "x": 101,
+        "y": 763.17,
+        "width": 90,
+        "height": 90
+      },
+      "color": "rgb(16, 4, 1)",
+      "interiorBackground": "linear-gradient(145deg, rgb(179, 38, 13), rgb(255, 122, 31))",
+      "iconColor": "rgb(16, 4, 1)",
+      "iconRect": {
+        "x": 131,
+        "y": 808.17,
+        "width": 30,
+        "height": 30
+      },
+      "motion": [
+        {
+          "name": "elemental-fire-motion",
+          "playState": "running",
+          "duration": 3800
+        }
+      ]
+    },
+    {
+      "label": "WhatsApp",
+      "rect": {
+        "x": 199,
+        "y": 763.17,
+        "width": 90,
+        "height": 90
+      },
+      "color": "rgb(16, 4, 1)",
+      "interiorBackground": "linear-gradient(145deg, rgb(179, 38, 13), rgb(255, 122, 31))",
+      "iconColor": "rgb(16, 4, 1)",
+      "iconRect": {
+        "x": 229,
+        "y": 808.17,
+        "width": 30,
+        "height": 30
+      },
+      "motion": [
+        {
+          "name": "elemental-fire-motion",
+          "playState": "running",
+          "duration": 3800
+        }
+      ]
+    }
+  ]
+}

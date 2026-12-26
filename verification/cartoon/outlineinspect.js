@@ -1,0 +1,1 @@
+(()=>{const el=document.activeElement;return {cls:el.className,fv:el.matches(':focus-visible'),outlineColor:getComputedStyle(el).outlineColor,outlineWidth:getComputedStyle(el).outlineWidth,outlineStyle:getComputedStyle(el).outlineStyle,focusVar:getComputedStyle(el).getPropertyValue('--focus'),color:getComputedStyle(el).color}})()

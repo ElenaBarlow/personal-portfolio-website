@@ -1,0 +1,77 @@
+{
+  "theme": "water",
+  "states": [
+    {
+      "tag": "BUTTON",
+      "cls": "send-button material-button elemental-action",
+      "label": "Send",
+      "focusVisible": true,
+      "outline": "3px solid rgb(0, 93, 122)",
+      "outlineColor": "rgb(0, 93, 122)",
+      "outlineWidth": "3px",
+      "outlineStyle": "solid",
+      "focusVar": "#005d7a",
+      "color": "rgb(239, 251, 255)"
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "reset-button material-button material-button--quiet elemental-action",
+      "label": "Reset",
+      "focusVisible": true,
+      "outline": "3px solid rgb(0, 93, 122)",
+      "outlineColor": "rgb(0, 93, 122)",
+      "outlineWidth": "3px",
+      "outlineStyle": "solid",
+      "focusVar": "#005d7a",
+      "color": "rgb(239, 251, 255)"
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "card1 social-material material-surface material-fx elemental-action",
+      "label": "GitHub",
+      "focusVisible": true,
+      "outline": "3px solid rgb(0, 93, 122)",
+      "outlineColor": "rgb(0, 93, 122)",
+      "outlineWidth": "3px",
+      "outlineStyle": "solid",
+      "focusVar": "#005d7a",
+      "color": "rgb(239, 251, 255)"
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "card2 social-material material-surface material-fx elemental-action",
+      "label": "LinkedIn",
+      "focusVisible": true,
+      "outline": "3px solid rgb(0, 93, 122)",
+      "outlineColor": "rgb(0, 93, 122)",
+      "outlineWidth": "3px",
+      "outlineStyle": "solid",
+      "focusVar": "#005d7a",
+      "color": "rgb(239, 251, 255)"
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "card3 social-material material-surface material-fx elemental-action",
+      "label": "Email",
+      "focusVisible": true,
+      "outline": "3px solid rgb(0, 93, 122)",
+      "outlineColor": "rgb(0, 93, 122)",
+      "outlineWidth": "3px",
+      "outlineStyle": "solid",
+      "focusVar": "#005d7a",
+      "color": "rgb(239, 251, 255)"
+    },
+    {
+      "tag": "BUTTON",
+      "cls": "card4 social-material material-surface material-fx elemental-action",
+      "label": "WhatsApp",
+      "focusVisible": true,
+      "outline": "3px solid rgb(0, 93, 122)",
+      "outlineColor": "rgb(0, 93, 122)",
+      "outlineWidth": "3px",
+      "outlineStyle": "solid",
+      "focusVar": "#005d7a",
+      "color": "rgb(239, 251, 255)"
+    }
+  ]
+}

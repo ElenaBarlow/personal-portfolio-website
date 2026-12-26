@@ -1,0 +1,1 @@
+(()=>{const el=document.querySelector('.reset-button');el.focus();const cs=getComputedStyle(el);return {fv:el.matches(':focus-visible'),inline:el.getAttribute('style'),outlineColor:cs.outlineColor,outlineWidth:cs.outlineWidth,outlineStyle:cs.outlineStyle,outlineOffset:cs.outlineOffset,focusVar:cs.getPropertyValue('--focus'),color:cs.color,classes:el.className}})()
