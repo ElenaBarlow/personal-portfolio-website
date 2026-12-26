@@ -204,10 +204,31 @@ function Introduction({ isFireTheme}) {
       </div>
       
   
-            <div className='download-btn-container'> 
-              <a className='download-cv-link material-button' href='cv.jpg' download={'cv.jpg'}> 
-                Download CV
-              </a>
+            <div className={`download-btn-container material-motion ${!isFireTheme ? 'water' : ''}`}> 
+              {isFireTheme ? (
+                <>
+                  <a className='btn download-cv-link download-cv-link--fire' href='cv.jpg' download='cv.jpg'>
+                    <span className='btn__flame' aria-hidden='true'>
+                      {Array.from({ length: 20 }, (_, index) => <span key={index} className='btn__p' />)}
+                    </span>
+                    <span className='btn__text'>Download CV</span>
+                  </a>
+                  <svg className='effects' xmlns='http://www.w3.org/2000/svg' aria-hidden='true' focusable='false'>
+                    <defs>
+                      <filter id='fire'>
+                        <feGaussianBlur in='SourceGraphic' stdDeviation='6' result='blur' />
+                        <feColorMatrix in='blur' mode='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7' result='fire' />
+                        <feBlend in='SourceGraphic' in2='fire' />
+                      </filter>
+                    </defs>
+                  </svg>
+                </>
+              ) : (
+                <a className='box download-cv-link download-cv-link--water' href='cv.jpg' download='cv.jpg'>
+                  <span className='cv-water'>Download<br />CV</span>
+                  <i aria-hidden='true' />
+                </a>
+              )}
             </div>
     </>
   );

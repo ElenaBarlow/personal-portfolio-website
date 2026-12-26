@@ -1,0 +1,11 @@
+{
+  "tag": "A",
+  "className": "box download-cv-link download-cv-link--water",
+  "label": null,
+  "href": "cv.jpg",
+  "text": "DownloadCV",
+  "focusVisible": true,
+  "outlineWidth": "3px",
+  "outlineStyle": "solid",
+  "outlineColor": "rgb(0, 93, 122)"
+}

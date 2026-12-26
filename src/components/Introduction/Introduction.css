@@ -1388,7 +1388,7 @@ font-size: 6rem;
   .box i:before {
     border-radius: 46%;
     background-color: rgba(20, 20, 20, 0.2);
-    animation: animate 5s linear infinite;
+    animation: water-animate 5s linear infinite;
   }
   .box i:after {
     border-radius: 40%;
@@ -2043,3 +2043,131 @@ font-size: 6rem;
 
 
   
+
+.download-cv-link {
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.download-cv-link--fire {
+  display: inline-block;
+  text-align: center;
+}
+
+.download-cv-link--water {
+  isolation: isolate;
+  text-align: center;
+}
+
+.download-cv-link--water .cv-water {
+  position: relative;
+  z-index: 1;
+  justify-content: center;
+}
+
+.download-cv-link--water i {
+  z-index: 0;
+}
+
+.download-cv-link:focus-visible {
+  outline: 0.3rem solid var(--focus, #ffd166);
+  outline-offset: 0.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .download-cv-link--fire {
+    width: auto;
+    height: auto;
+    padding: 1.4rem 2.4rem;
+    border-radius: 0.9rem;
+    background: #a82d22;
+    filter: none;
+  }
+
+  .download-cv-link--fire .btn__p,
+  .download-cv-link--fire + .effects,
+  .download-cv-link--water i {
+    display: none;
+  }
+
+  .download-cv-link--fire .btn__text {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    background: transparent;
+    color: #fff4e6;
+    font-family: var(--font-body);
+    font-size: 1.7rem;
+    line-height: 1.25;
+  }
+
+  .download-cv-link--water {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .download-cv-link--water .cv-water {
+    letter-spacing: 0.15rem;
+  }
+
+  .download-cv-link,
+  .download-cv-link .btn__text,
+  .download-cv-link .cv-water {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.download-cv-link--fire {
+  filter: none;
+}
+
+.btn__flame {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  filter: url("#fire");
+  pointer-events: none;
+}
+
+.btn__flame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #f42f25;
+}
+
+.download-cv-link--fire .btn__text {
+  z-index: 2;
+  background: transparent;
+  color: #fff;
+  text-shadow: 0 0.1rem 0.2rem rgba(80, 8, 0, 0.45);
+}
+
+.btn:focus .btn__flame::before,
+.btn:hover .btn__flame::before {
+  background: #f46325;
+}
+
+.material-motion--paused .btn__p,
+.material-motion--paused .download-cv-link--water i::before,
+.material-motion--paused .download-cv-link--water i::after {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .download-cv-link--water {
+    background: #006d96;
+  }
+
+  .download-cv-link--water .cv-water {
+    font-family: var(--font-body);
+    font-size: 1.7rem;
+    line-height: 1.25;
+  }
+}

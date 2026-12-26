@@ -1,0 +1,84 @@
+{
+  "theme": "fire",
+  "viewport": {
+    "width": 1560,
+    "height": 3376
+  },
+  "link": {
+    "tag": "A",
+    "classes": "btn download-cv-link download-cv-link--fire",
+    "href": "cv.jpg",
+    "download": "cv.jpg",
+    "nestedButton": false,
+    "rect": {
+      "x": 117.5,
+      "y": 1248.7,
+      "width": 155,
+      "height": 155
+    },
+    "position": "relative",
+    "filter": "none",
+    "outlineWidth": "3px",
+    "outlineStyle": "none"
+  },
+  "label": {
+    "text": "Download CV",
+    "rect": {
+      "width": 153,
+      "height": 153
+    },
+    "fontFamily": "fontIntro",
+    "fontSize": "24.8px",
+    "color": "rgb(255, 255, 255)",
+    "background": "rgba(0, 0, 0, 0)",
+    "withinViewport": true
+  },
+  "fire": {
+    "particleCount": 20,
+    "flameWrapper": true,
+    "filterPresent": true,
+    "filterPrimitives": [
+      "feGaussianBlur",
+      "feColorMatrix",
+      "feBlend"
+    ],
+    "blendPresent": true,
+    "blurDeviation": "6",
+    "matrixValues": "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
+  },
+  "water": {
+    "waveElement": false,
+    "waveRunningAnimations": 0
+  },
+  "animations": {
+    "totalRunning": 249,
+    "downloadRunning": 20,
+    "downloadNames": [
+      "rise1",
+      "rise2",
+      "rise3",
+      "rise4",
+      "rise5",
+      "rise6",
+      "rise7",
+      "rise8",
+      "rise9",
+      "rise10",
+      "rise11",
+      "rise12",
+      "rise13",
+      "rise14",
+      "rise15",
+      "rise16",
+      "rise17",
+      "rise18",
+      "rise19",
+      "rise20"
+    ],
+    "downloadNonCompositor": [],
+    "cartoonRunning": 228,
+    "cartoonNonCompositor": [],
+    "pausedHosts": 25,
+    "frameCount": 44
+  }
+}

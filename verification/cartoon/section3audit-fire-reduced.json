@@ -1,0 +1,63 @@
+{
+  "theme": "fire",
+  "viewport": {
+    "width": 527,
+    "height": 1141
+  },
+  "link": {
+    "tag": "A",
+    "classes": "btn download-cv-link download-cv-link--fire",
+    "href": "cv.jpg",
+    "download": "cv.jpg",
+    "nestedButton": false,
+    "rect": {
+      "x": 115.9,
+      "y": 545.7,
+      "width": 158.1,
+      "height": 50
+    },
+    "position": "relative",
+    "filter": "none",
+    "outlineWidth": "3px",
+    "outlineStyle": "none"
+  },
+  "label": {
+    "text": "Download CV",
+    "rect": {
+      "width": 108.1,
+      "height": 21.3
+    },
+    "fontFamily": "\"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+    "fontSize": "17px",
+    "color": "rgb(255, 255, 255)",
+    "background": "rgba(0, 0, 0, 0)",
+    "withinViewport": true
+  },
+  "fire": {
+    "particleCount": 20,
+    "flameWrapper": true,
+    "filterPresent": true,
+    "filterPrimitives": [
+      "feGaussianBlur",
+      "feColorMatrix",
+      "feBlend"
+    ],
+    "blendPresent": true,
+    "blurDeviation": "6",
+    "matrixValues": "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
+  },
+  "water": {
+    "waveElement": false,
+    "waveRunningAnimations": 0
+  },
+  "animations": {
+    "totalRunning": 0,
+    "downloadRunning": 0,
+    "downloadNames": [],
+    "downloadNonCompositor": [],
+    "cartoonRunning": 0,
+    "cartoonNonCompositor": [],
+    "pausedHosts": 36,
+    "frameCount": 40
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "theme": "water",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "link": {
+    "tag": "A",
+    "classes": "box download-cv-link download-cv-link--water",
+    "href": "cv.jpg",
+    "download": "cv.jpg",
+    "nestedButton": false,
+    "rect": {
+      "x": 588.6,
+      "y": 461,
+      "width": 248.8,
+      "height": 78
+    },
+    "position": "absolute",
+    "filter": "none",
+    "outlineWidth": "3px",
+    "outlineStyle": "none"
+  },
+  "label": {
+    "text": "DownloadCV",
+    "rect": {
+      "width": 184.8,
+      "height": 48
+    },
+    "fontFamily": "fontIntro",
+    "fontSize": "20px",
+    "color": "rgb(255, 255, 255)",
+    "background": "rgba(0, 0, 0, 0)",
+    "withinViewport": true
+  },
+  "fire": {
+    "particleCount": 0,
+    "flameWrapper": false,
+    "filterPresent": false,
+    "filterPrimitives": [],
+    "blendPresent": false,
+    "blurDeviation": null,
+    "matrixValues": null
+  },
+  "water": {
+    "waveElement": true,
+    "waveRunningAnimations": 2
+  },
+  "animations": {
+    "totalRunning": 211,
+    "downloadRunning": 2,
+    "downloadNames": [
+      "water-animate"
+    ],
+    "downloadNonCompositor": [],
+    "cartoonRunning": 204,
+    "cartoonNonCompositor": [],
+    "pausedHosts": 37,
+    "frameCount": 44
+  }
+}
