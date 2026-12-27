@@ -1,0 +1,1 @@
+(() => ({ scrollW: document.documentElement.scrollWidth, clientW: document.documentElement.clientWidth, ambientW: Math.round(document.querySelector('.ambient-background').getBoundingClientRect().width) }))()

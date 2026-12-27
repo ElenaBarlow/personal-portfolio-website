@@ -1,0 +1,3 @@
+FIRE-READY
+WATER-READY
+{"fire":{"theme":"fire","favicon":"http://localhost:5173/favicon-fire-32.png","manifest":"http://localhost:5173/manifest-fire.json","themeColor":"#090403","title":"React App","iconLinks":["http://localhost:5173/favicon-fire-32.png"]},"water":{"theme":"water","favicon":"http://localhost:5173/favicon-water-32.png","manifest":"http://localhost:5173/manifest-water.json","themeColor":"#eaf7fb","title":"React App","iconLinks":["http://localhost:5173/favicon-water-32.png"]}}
