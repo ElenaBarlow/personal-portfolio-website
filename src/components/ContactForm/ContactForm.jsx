@@ -19,6 +19,7 @@ function ContactForm({isFireTheme}) {
   const [errors, setErrors] = useState({});
   const [successMessage, setSuccessMessage] = useState('');
   const [loading, setLoading] = useState(false);
+  const [website, setWebsite] = useState('');
   const messageRef = useRef(null);
 
   const dbref = collection(db, "userData");
@@ -85,6 +86,20 @@ function ContactForm({isFireTheme}) {
     }
 
     setLoading(true);
+
+    // Honeypot: a person never sees or fills the website field. If it arrives
+    // filled, a bot completed it — show the normal success path but write
+    // nothing, so the bot gets no signal that it was caught.
+    if (website) {
+      setSuccessMessage('Message sent successfully');
+      setErrors({});
+      setName('');
+      setEmail('');
+      setMessage('');
+      setWebsite('');
+      setLoading(false);
+      return;
+    }
 
     try {
       // If App Check cannot mint a token (reCAPTCHA blocked, bad key, network),
@@ -202,6 +217,19 @@ function ContactForm({isFireTheme}) {
               onChange={(e) => setMessage(e.target.value)} 
               onClick={() => closeError('message')} 
             ></textarea>
+            <div className="form-website-wrap" aria-hidden="true">
+              <label htmlFor="website">Website</label>
+              <input
+                type="text"
+                id="website"
+                name="website"
+                className="form-website-input"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
             <div className="button-container">
               <button type="submit" className="send-button material-button elemental-action" disabled={loading}><span className="elemental-motion" aria-hidden="true" /><span className="elemental-action__label">{loading ? "Sending..." : "Send"}</span></button>
               <div className="reset-button-container">

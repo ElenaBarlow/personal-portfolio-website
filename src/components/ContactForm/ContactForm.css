@@ -173,6 +173,24 @@
   cursor: pointer;
 }
 
+/* Honeypot trap: off-screen and zero-sized rather than display:none,
+   so bots that skip hidden inputs still fill it. */
+.form-website-wrap {
+  position: absolute;
+  top: 0;
+  left: -100vw;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-website-input {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+}
+
 .form-label {
   display: block;
   color: var(--text-primary);
