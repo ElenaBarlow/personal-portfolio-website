@@ -8,58 +8,12 @@
   letter-spacing: -0.025em;
 }
 
-.slider {
-  position: relative;
+.services-grid {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  max-width: 100%;
-}
-
-.slides {
-  display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
   justify-content: center;
-  gap: 5rem;
+  gap: 4rem;
+  width: min(111rem, 100%);
+  margin: 0 auto 4rem;
 }
-
-.slides.animate {
-  animation: swipe 0.5s ease;
-}
-
-@keyframes swipe {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.slider-arrow {
-  display: grid;
-  flex: 0 0 auto;
-  place-items: center;
-  width: 4.8rem;
-  height: 4.8rem;
-  padding: 0;
-  font-size: 1.8rem;
-}
-
-@media (max-width: 430px) {
-  .slider {
-    gap: 0.6rem;
-  }
-
-  .slider-arrow {
-    width: 3.6rem;
-    height: 3.6rem;
-    font-size: 1.4rem;
-  }
-
-  .service-card {
-    max-width: calc(100vw - 11rem);
-  }
-}
-

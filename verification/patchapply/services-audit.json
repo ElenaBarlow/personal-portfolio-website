@@ -1,0 +1,740 @@
+{
+ "1440-fire": {
+  "overflow": false,
+  "arrows": 0,
+  "grids": [
+   {
+    "cards": 9,
+    "rows": [
+     {
+      "count": 3,
+      "heights": [
+       397,
+       397,
+       397
+      ],
+      "uniform": true,
+      "maxDead": 53
+     },
+     {
+      "count": 3,
+      "heights": [
+       369,
+       369,
+       369
+      ],
+      "uniform": true,
+      "maxDead": 23
+     },
+     {
+      "count": 3,
+      "heights": [
+       448,
+       448,
+       448
+      ],
+      "uniform": true,
+      "maxDead": 155
+     }
+    ]
+   },
+   {
+    "cards": 5,
+    "rows": [
+     {
+      "count": 3,
+      "heights": [
+       448,
+       448,
+       448
+      ],
+      "uniform": true,
+      "maxDead": 53
+     },
+     {
+      "count": 2,
+      "heights": [
+       473,
+       473
+      ],
+      "uniform": true,
+      "maxDead": 79
+     }
+    ]
+   }
+  ],
+  "clipped": 0
+ },
+ "1440-water": {
+  "overflow": false,
+  "arrows": 0,
+  "grids": [
+   {
+    "cards": 9,
+    "rows": [
+     {
+      "count": 3,
+      "heights": [
+       397,
+       397,
+       397
+      ],
+      "uniform": true,
+      "maxDead": 53
+     },
+     {
+      "count": 3,
+      "heights": [
+       369,
+       369,
+       369
+      ],
+      "uniform": true,
+      "maxDead": 23
+     },
+     {
+      "count": 3,
+      "heights": [
+       448,
+       448,
+       448
+      ],
+      "uniform": true,
+      "maxDead": 155
+     }
+    ]
+   },
+   {
+    "cards": 5,
+    "rows": [
+     {
+      "count": 3,
+      "heights": [
+       448,
+       448,
+       448
+      ],
+      "uniform": true,
+      "maxDead": 53
+     },
+     {
+      "count": 2,
+      "heights": [
+       473,
+       473
+      ],
+      "uniform": true,
+      "maxDead": 79
+     }
+    ]
+   }
+  ],
+  "clipped": 0
+ },
+ "1024-fire": {
+  "overflow": false,
+  "arrows": 0,
+  "grids": [
+   {
+    "cards": 9,
+    "rows": [
+     {
+      "count": 2,
+      "heights": [
+       397,
+       397
+      ],
+      "uniform": true,
+      "maxDead": 49
+     },
+     {
+      "count": 2,
+      "heights": [
+       346,
+       346
+      ],
+      "uniform": true,
+      "maxDead": 2
+     },
+     {
+      "count": 2,
+      "heights": [
+       369,
+       369
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 2,
+      "heights": [
+       448,
+       448
+      ],
+      "uniform": true,
+      "maxDead": 26
+     },
+     {
+      "count": 1,
+      "heights": [
+       293
+      ],
+      "uniform": true,
+      "maxDead": 0
+     }
+    ]
+   },
+   {
+    "cards": 5,
+    "rows": [
+     {
+      "count": 2,
+      "heights": [
+       448,
+       448
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 2,
+      "heights": [
+       473,
+       473
+      ],
+      "uniform": true,
+      "maxDead": 79
+     },
+     {
+      "count": 1,
+      "heights": [
+       395
+      ],
+      "uniform": true,
+      "maxDead": 0
+     }
+    ]
+   }
+  ],
+  "clipped": 0
+ },
+ "1024-water": {
+  "overflow": false,
+  "arrows": 0,
+  "grids": [
+   {
+    "cards": 9,
+    "rows": [
+     {
+      "count": 2,
+      "heights": [
+       397,
+       397
+      ],
+      "uniform": true,
+      "maxDead": 49
+     },
+     {
+      "count": 2,
+      "heights": [
+       346,
+       346
+      ],
+      "uniform": true,
+      "maxDead": 2
+     },
+     {
+      "count": 2,
+      "heights": [
+       369,
+       369
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 2,
+      "heights": [
+       448,
+       448
+      ],
+      "uniform": true,
+      "maxDead": 26
+     },
+     {
+      "count": 1,
+      "heights": [
+       293
+      ],
+      "uniform": true,
+      "maxDead": 0
+     }
+    ]
+   },
+   {
+    "cards": 5,
+    "rows": [
+     {
+      "count": 2,
+      "heights": [
+       448,
+       448
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 2,
+      "heights": [
+       473,
+       473
+      ],
+      "uniform": true,
+      "maxDead": 79
+     },
+     {
+      "count": 1,
+      "heights": [
+       395
+      ],
+      "uniform": true,
+      "maxDead": 0
+     }
+    ]
+   }
+  ],
+  "clipped": 0
+ },
+ "768-fire": {
+  "overflow": false,
+  "arrows": 0,
+  "grids": [
+   {
+    "cards": 9,
+    "rows": [
+     {
+      "count": 2,
+      "heights": [
+       397,
+       397
+      ],
+      "uniform": true,
+      "maxDead": 49
+     },
+     {
+      "count": 2,
+      "heights": [
+       346,
+       346
+      ],
+      "uniform": true,
+      "maxDead": 2
+     },
+     {
+      "count": 2,
+      "heights": [
+       369,
+       369
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 2,
+      "heights": [
+       448,
+       448
+      ],
+      "uniform": true,
+      "maxDead": 26
+     },
+     {
+      "count": 1,
+      "heights": [
+       293
+      ],
+      "uniform": true,
+      "maxDead": 0
+     }
+    ]
+   },
+   {
+    "cards": 5,
+    "rows": [
+     {
+      "count": 2,
+      "heights": [
+       448,
+       448
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 2,
+      "heights": [
+       473,
+       473
+      ],
+      "uniform": true,
+      "maxDead": 79
+     },
+     {
+      "count": 1,
+      "heights": [
+       395
+      ],
+      "uniform": true,
+      "maxDead": 0
+     }
+    ]
+   }
+  ],
+  "clipped": 0
+ },
+ "768-water": {
+  "overflow": false,
+  "arrows": 0,
+  "grids": [
+   {
+    "cards": 9,
+    "rows": [
+     {
+      "count": 2,
+      "heights": [
+       397,
+       397
+      ],
+      "uniform": true,
+      "maxDead": 49
+     },
+     {
+      "count": 2,
+      "heights": [
+       346,
+       346
+      ],
+      "uniform": true,
+      "maxDead": 2
+     },
+     {
+      "count": 2,
+      "heights": [
+       369,
+       369
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 2,
+      "heights": [
+       448,
+       448
+      ],
+      "uniform": true,
+      "maxDead": 26
+     },
+     {
+      "count": 1,
+      "heights": [
+       293
+      ],
+      "uniform": true,
+      "maxDead": 0
+     }
+    ]
+   },
+   {
+    "cards": 5,
+    "rows": [
+     {
+      "count": 2,
+      "heights": [
+       448,
+       448
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 2,
+      "heights": [
+       473,
+       473
+      ],
+      "uniform": true,
+      "maxDead": 79
+     },
+     {
+      "count": 1,
+      "heights": [
+       395
+      ],
+      "uniform": true,
+      "maxDead": 0
+     }
+    ]
+   }
+  ],
+  "clipped": 0
+ },
+ "390-fire": {
+  "overflow": false,
+  "arrows": 0,
+  "grids": [
+   {
+    "cards": 9,
+    "rows": [
+     {
+      "count": 1,
+      "heights": [
+       332
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       354
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       329
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       330
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       329
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       353
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       402
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       402
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       281
+      ],
+      "uniform": true,
+      "maxDead": 0
+     }
+    ]
+   },
+   {
+    "cards": 5,
+    "rows": [
+     {
+      "count": 1,
+      "heights": [
+       402
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       378
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       353
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       426
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       353
+      ],
+      "uniform": true,
+      "maxDead": 0
+     }
+    ]
+   }
+  ],
+  "clipped": 0
+ },
+ "390-water": {
+  "overflow": false,
+  "arrows": 0,
+  "grids": [
+   {
+    "cards": 9,
+    "rows": [
+     {
+      "count": 1,
+      "heights": [
+       332
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       354
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       329
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       330
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       329
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       353
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       402
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       402
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       281
+      ],
+      "uniform": true,
+      "maxDead": 0
+     }
+    ]
+   },
+   {
+    "cards": 5,
+    "rows": [
+     {
+      "count": 1,
+      "heights": [
+       402
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       378
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       353
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       426
+      ],
+      "uniform": true,
+      "maxDead": 0
+     },
+     {
+      "count": 1,
+      "heights": [
+       353
+      ],
+      "uniform": true,
+      "maxDead": 0
+     }
+    ]
+   }
+  ],
+  "clipped": 0
+ }
+}
