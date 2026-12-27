@@ -41,7 +41,8 @@
 .nav-logo img {
   display: block;
   width: auto;
-  height: 4rem;
+  height: 4.3rem;
+  margin-left: 2rem;
 }
 
 .nav-link {

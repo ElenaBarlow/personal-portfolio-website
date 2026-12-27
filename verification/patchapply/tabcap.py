@@ -11,12 +11,12 @@ def wait(f, timeout=40):
 
 if wait('tp-fire-ready'):
     time.sleep(1.0)
-    im = ImageGrab.grab(bbox=(100, 100, 860, 142))
+    im = ImageGrab.grab(bbox=(0, 0, 1000, 44))
     im.save(f'{base}/shots/tab-fire.png')
     open(f'{base}/tp-grabbed-fire', 'w').write('1')
 if wait('tp-water-ready'):
     time.sleep(1.0)
-    im = ImageGrab.grab(bbox=(100, 100, 860, 142))
+    im = ImageGrab.grab(bbox=(0, 0, 1000, 44))
     im.save(f'{base}/shots/tab-water.png')
     open(f'{base}/tp-grabbed-water', 'w').write('1')
 print('cap done')
