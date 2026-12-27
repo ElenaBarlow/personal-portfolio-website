@@ -173,6 +173,16 @@
   cursor: pointer;
 }
 
+.form-label {
+  display: block;
+  color: var(--text-primary);
+  font-family: "Rowdies", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
 .form-errors-container {
   display: flex;
   flex-direction: column;

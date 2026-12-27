@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './ContactForm.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'; 
 import { faGithub, faLinkedin,faWhatsapp } from '@fortawesome/free-brands-svg-icons'; 
@@ -19,12 +19,31 @@ function ContactForm({isFireTheme}) {
   const [errors, setErrors] = useState({});
   const [successMessage, setSuccessMessage] = useState('');
   const [loading, setLoading] = useState(false);
+  const messageRef = useRef(null);
 
   const dbref = collection(db, "userData");
 
   useEffect(() => {
     sessionStorage.removeItem('prevSubmission');
   }, []);
+
+  useEffect(() => {
+    if ((successMessage || errors.submit) && messageRef.current) {
+      messageRef.current.focus();
+    }
+  }, [successMessage, errors.submit]);
+
+  useEffect(() => {
+    setErrors((prev) => {
+      const next = { ...prev };
+      let changed = false;
+      if (name && next.name) { delete next.name; changed = true; }
+      if (email && next.email) { delete next.email; changed = true; }
+      if (/\S+@\S+\.\S+/.test(email) && next.emailInvalid) { delete next.emailInvalid; changed = true; }
+      if (message && next.message) { delete next.message; changed = true; }
+      return changed ? next : prev;
+    });
+  }, [name, email, message]);
 
   const lastSubmission = JSON.parse(sessionStorage.getItem('prevSubmission'));
 
@@ -55,7 +74,9 @@ function ContactForm({isFireTheme}) {
     return formErrors;
   };
 
-  const send = async () => {
+  const send = async (e) => {
+    e.preventDefault();
+
     // Validate form and set errors
     const formErrors = validateForm();
     if (Object.keys(formErrors).length > 0) {
@@ -74,8 +95,12 @@ function ContactForm({isFireTheme}) {
       
       // Reset the errors after successful submission
       setErrors({});
+      setName('');
+      setEmail('');
+      setMessage('');
     } catch (error) {
-      alert('Error while sending message');
+      setSuccessMessage('');
+      setErrors({ submit: 'Something went wrong while sending. Please try again.' });
     } finally {
       setLoading(false); // Ensure loading state is set to false after completion
     }
@@ -108,69 +133,76 @@ function ContactForm({isFireTheme}) {
 
         <div className="form-container contact-form-material material-surface material-fx" data-fx="edge">
           <CartoonFrame />
-          <div className="form" onSubmit={(e) => e.preventDefault()}>
+          <form className="form" onSubmit={send} noValidate>
             <span className="form-heading">Get in touch with me.</span>
-            <div className="form-errors-container">
+            <div className="form-errors-container" ref={messageRef} tabIndex={-1}>
               {Object.keys(errors).map((key) => (
-                key === 'submit' ? (
-                  <ErrorMessage
-                    key={key}
-                    error={errors[key]}
-                    errorType={key}
-                    closeError={closeError}
-                  />
-                ) : (
-                  <ErrorMessage
-                    key={key}
-                    error={errors[key]}
-                    errorType={key}
-                    closeError={closeError}
-                  />
-                )
+                <ErrorMessage
+                  key={key}
+                  id={`error-${key}`}
+                  error={errors[key]}
+                  errorType={key}
+                  closeError={closeError}
+                />
               ))}
               {successMessage && (
                 <SuccessMessage message={successMessage} closeMessage={closeSuccessMessage} />
               )}
             </div>
 
+            <label className="form-label" htmlFor="name">Name</label>
             <input 
               placeholder="Name" 
-              aria-label="Name"
+              id="name"
+              name="name"
               type="text" 
+              required
+              aria-required="true"
+              aria-invalid={errors.name ? 'true' : undefined}
+              aria-describedby={errors.name ? 'error-name' : undefined}
               className={`material-input ${errors.name ? 'form-input-error' : 'form-input'}`} 
               value={name} 
               onChange={(e) => setName(e.target.value)} 
               onClick={() => closeError('name')} 
             />
+            <label className="form-label" htmlFor="mail">Email</label>
             <input 
               placeholder="Email" 
-              aria-label="Email"
               id="mail" 
+              name="email"
               type="email" 
+              required
+              aria-required="true"
+              aria-invalid={(errors.email || errors.emailInvalid) ? 'true' : undefined}
+              aria-describedby={[errors.email && 'error-email', errors.emailInvalid && 'error-emailInvalid'].filter(Boolean).join(' ') || undefined}
               className={`material-input ${errors.email || errors.emailInvalid ? 'form-input-error' : 'form-input'}`} 
               value={email} 
               onChange={(e) => setEmail(e.target.value)} 
-              onClick={() => closeError('email')} 
+              onClick={() => { closeError('email'); closeError('emailInvalid'); }} 
             />
+            <label className="form-label" htmlFor="message">Message</label>
             <textarea 
               placeholder="Write your message/details here..." 
-              aria-label="Write your message/details here"
               rows="10" 
               cols="30" 
               id="message" 
-              name="message" 
+              name="message"
+              required
+              aria-required="true"
+              aria-invalid={errors.message ? 'true' : undefined}
+              aria-describedby={errors.message ? 'error-message' : undefined}
               className={`material-input ${errors.message ? 'form-textarea-error' : 'form-textarea'}`} 
               value={message} 
               onChange={(e) => setMessage(e.target.value)} 
               onClick={() => closeError('message')} 
             ></textarea>
             <div className="button-container">
-              <button type="button" className="send-button material-button elemental-action" onClick={send} disabled={loading}><span className="elemental-motion" aria-hidden="true" /><span className="elemental-action__label">Send</span></button>
+              <button type="submit" className="send-button material-button elemental-action" disabled={loading}><span className="elemental-motion" aria-hidden="true" /><span className="elemental-action__label">{loading ? "Sending..." : "Send"}</span></button>
               <div className="reset-button-container">
                 <button type="button" id="reset-btn" className="reset-button material-button material-button--quiet elemental-action" onClick={resetForm}><span className="elemental-motion" aria-hidden="true" /><span className="elemental-action__label">Reset</span></button>
               </div>
             </div>
-          </div>
+          </form>
         </div>
 
         <div className="social-container">

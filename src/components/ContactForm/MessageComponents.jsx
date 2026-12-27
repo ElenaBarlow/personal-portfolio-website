@@ -45,11 +45,11 @@ const Icon = ({ type, color }) => {
 };
 
 // Message Component
-const Message = ({ message, icon: IconComponent, titleClass, closeIcon: CloseIconComponent, closeMessage }) => {
+const Message = ({ message, icon: IconComponent, titleClass, closeIcon: CloseIconComponent, closeMessage, id }) => {
   if (!message) return null; // Do not render if there's no message
 
   return (
-    <div className={`message ${titleClass}`} role={titleClass.includes('error') ? 'alert' : 'status'}>
+    <div id={id} className={`message ${titleClass}`} role={titleClass.includes('error') ? 'alert' : 'status'}>
       <div className="message__icon"><IconComponent /></div>
       <div className="message__title">{message}</div>
       <button type="button" className="message__close" aria-label="Dismiss message" onClick={closeMessage}><CloseIconComponent /></button>
@@ -58,7 +58,7 @@ const Message = ({ message, icon: IconComponent, titleClass, closeIcon: CloseIco
 };
 
 // ErrorMessage Component
-const ErrorMessage = ({ error, errorType, closeError }) => {
+const ErrorMessage = ({ error, errorType, closeError, id }) => {
   const ErrorIcon = () => (
     <Icon type="error" color="currentColor" />
   );
@@ -68,6 +68,7 @@ const ErrorMessage = ({ error, errorType, closeError }) => {
   
   return (
     <Message
+      id={id}
       message={error}
       icon={ErrorIcon}
       titleClass="error__title material-error"
