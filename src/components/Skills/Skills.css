@@ -103,6 +103,8 @@
 
 .skill-name,
 .credential-name {
+  min-width: 0;
+  overflow-wrap: break-word;
   padding-top: 1.6rem;
   color: var(--text-primary);
   font-family: var(--font-body);
@@ -117,6 +119,7 @@
 }
 
 .skill-sub {
+  overflow-wrap: break-word;
   display: block;
   padding-top: 0.5rem;
   color: var(--text-secondary);
@@ -126,12 +129,6 @@
 }
 
 @media (max-width: 700px) {
-  .skill-logo-name-flex {
-    width: 15rem;
-    padding-right: calc(var(--frame-band) + 0.6rem);
-    padding-left: calc(var(--frame-band) + 0.6rem);
-  }
-
   .skill-name,
   .credential-name {
     font-size: 1.6rem;
@@ -148,10 +145,6 @@
     gap: 2rem;
   }
 
-  .skill-logo-name-flex {
-    width: 13.5rem;
-  }
-
   .skills-row-flex img,
   .skill-glyph {
     width: 7.5rem;
@@ -162,21 +155,10 @@
 
 .theme-root .skill-logo-name-flex,
 .theme-root .credential-card {
-  padding: calc(var(--frame-band) + 2.6rem);
-}
-
-@media (max-width: 700px) {
-  .theme-root .skill-logo-name-flex {
-    padding-right: calc(var(--frame-band) + 2.6rem);
-    padding-left: calc(var(--frame-band) + 2.6rem);
-  }
+  padding: calc(var(--frame-band) + 2.6rem) calc(var(--frame-band) + min(2.6rem, 4vw));
 }
 
 @media (max-width: 430px) {
-  .theme-root .skill-logo-name-flex {
-    width: 15rem;
-  }
-
   .theme-root .skills-row-flex img,
   .theme-root .skill-glyph {
     width: 5.6rem;
