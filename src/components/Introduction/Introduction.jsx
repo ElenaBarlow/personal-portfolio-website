@@ -329,7 +329,7 @@ function Introduction({ isFireTheme}) {
                       description={
                         <div>
                           <p>I build emails. That means writing the HTML by hand, making it survive the clients that still ignore half of CSS, and testing it until it looks the same everywhere.</p>
-                          <p>I can also handle the sending side when a project needs it. I've set up campaigns and automated flows in HubSpot and Mailchimp, and checked what the results actually were.</p>
+                          <p>I can also handle the sending side when a project needs it. I'm HubSpot certified and I work in Mailchimp, so I can set the flows up and tell you what happened afterwards.</p>
                           <p>Most people who can design an email can't build one that works, and most people who can build one can't design it. I do both.</p>
                         </div>
                       }
