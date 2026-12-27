@@ -10,7 +10,7 @@ html {
 
 body {
   background-color: var(--page-bg, #090403);
-  font-family: var(--font-body, "Manrope", "Segoe UI", "Helvetica Neue", Arial, sans-serif);
+  font-family: var(--font-body, "Rowdies", "Segoe UI", "Helvetica Neue", Arial, sans-serif);
 }
 
 .App {

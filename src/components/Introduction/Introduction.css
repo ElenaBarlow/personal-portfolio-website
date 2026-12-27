@@ -2,24 +2,9 @@
 :root {
   --color-background: #e7f9fd;
   --color-water: #00ccff;
-  --color-font: #333;
-  --color-orange: #f7863e;
-  --color-blue: #47eff2;
 }
 
-/* @font-face {
-    font-family: "Rowdies", fontIntro, sans-serif;
-    src: url(Spicy\ Shrimp.ttf);
-    font-display: swap;
-  } */
-
-  /* @font-face {
-    font-family: fontPopup;
-    src: url(Kenarose.ttf);
-    font-display: swap;
-  } */
-
-   .popup::-webkit-scrollbar {
+     .popup::-webkit-scrollbar {
     width: 0rem;
     background-color: transparent;
   }
@@ -48,19 +33,16 @@ margin-left: 2.5rem;
     gap: 2rem;
 }
 
-
-
 .name-h1-name-li-flex {
     display: flex;
     gap: 2rem;
 }
 
-
 /* Black for water theme */
 .name-h1 {
     color: #fff;
     font-size: 6rem;
-    font-family: "Rowdies", fontIntro, sans-serif;
+    font-family: "Rowdies", sans-serif;
    white-space: nowrap;
   
 }
@@ -74,10 +56,9 @@ margin-left: 2.5rem;
     display: flex;
 }
 
-
 /* #03a9f4 for water theme */
 .name-ul .name-li {
-    font-family: "Rowdies", fontIntro, sans-serif;
+    font-family: "Rowdies", sans-serif;
     list-style: none;
     color: rgb(255, 142, 20);
     font-size: 6rem;
@@ -89,12 +70,11 @@ margin-left: 2.5rem;
 }
 
 .name-h2 {
-    font-family: "Rowdies", fontIntro, sans-serif;
+    font-family: "Rowdies", sans-serif;
     color: #222;
     font-size: 4.3rem;
     white-space: nowrap;
 }
-
 
 /* #03a9f4 for water theme */
 .name-h2::before {
@@ -124,10 +104,9 @@ margin-left: 2.5rem;
     }
 }
 
-
 /* Black for water theme */
 .introduction-description-h3 {
-    font-family: "Rowdies", fontIntro, sans-serif;
+    font-family: "Rowdies", sans-serif;
     max-width: 105rem;
     color: #f1f0f0; 
     font-size: 2.5rem; 
@@ -139,8 +118,6 @@ margin-left: 2.5rem;
 .introduction-description-h3.water {
     color: #000;  
 }
-
-
 
 #intro-profile-pic {
     background: url("../../img/mainPFintro.png") no-repeat center center/cover;
@@ -222,36 +199,12 @@ margin-left: 2.5rem;
 #pop-textcontainer{
     width: 57rem;
     
-}
-  
-.about-me-popup{
-    font-size:4rem;
-  
-}
-  
-a{
+}a{
 text-decoration:none; 
 -webkit-transition: all 0.5s;
 -moz-transition: all 0.5s;
 transition: all 0.5s;
-}
-   
-.about-me-popup:nth-child(1) a{
-    color:#FFDD1B;
-    font-family:Pacifico;
-}
-
-.about-me-popup:nth-child(1) a:hover{ 
-    -webkit-animation: neon1 1.5s ease-in-out infinite alternate;
-    -moz-animation: neon1 1.5s ease-in-out infinite alternate;
-    animation: neon1 1.5s ease-in-out infinite alternate; 
-  }
-
-.about-me-popup a:hover{
-  color:#ffffff;  
-}
-  
-  @-webkit-keyframes neon1 {
+}@-webkit-keyframes neon1 {
     from {
       text-shadow: 0 0 1rem #fff,
                  0 0 2rem  #fff,
@@ -318,18 +271,7 @@ transition: all 0.5s;
                  0 0 5rem #FFDD1B,
                  0 0 7.5rem #FFDD1B;
     }
-  }
-
-  .about-me-popup.water:nth-child(1) a{
-    color:#03a9f4;
-  }
-  .about-me-popup.water:nth-child(1) a:hover{ 
-    -webkit-animation: neon-water 1.5s ease-in-out infinite alternate;
-    -moz-animation: neon-water 1.5s ease-in-out infinite alternate;
-    animation: neon-water 1.5s ease-in-out infinite alternate; 
-  }
-
-  @-webkit-keyframes neon-water {
+  }@-webkit-keyframes neon-water {
     from {
       text-shadow: 0 0 1rem #fff,
                  0 0 2rem  #fff,
@@ -398,7 +340,6 @@ transition: all 0.5s;
     }
   }
 
-
 .overlay {
     position: fixed;
     top: 0;
@@ -437,7 +378,6 @@ transition: all 0.5s;
 .popup-closing {
   animation: popup-exit 0.5s ease-in-out;
 }
-
 
 @keyframes popup-enter {
   from {
@@ -520,7 +460,6 @@ transition: all 0.5s;
   overflow: auto;
 }
 
-
   main {
     height:100%;
     display: flex;
@@ -564,7 +503,7 @@ transition: all 0.5s;
   .accordion .accordion-item .accordion-item-header .accordion-item-header-title {
     font-weight: 600;
     font-size: 2.3rem;
-    font-family: fontPopup;
+    font-family: "Rowdies", sans-serif;
     
   }
   
@@ -605,7 +544,7 @@ transition: all 0.5s;
     padding: 1.5rem; 
     line-height: 1.7;
     font-size: 2rem;
-    font-family: fontPopup;
+    font-family: "Rowdies", sans-serif;
     color: rgb(24, 24, 24);
     
   }
@@ -703,16 +642,7 @@ transition: all 0.5s;
   .accordion-item.water {
     border-color: #03a9f4;
     box-shadow: 0 0 1rem #03a9f4;
-  }
-
-  .popup-email li{
-
-    margin-top: 2rem;
-    margin-bottom: 2rem;
-    list-style: none;
-  }
-
-  .download-btn-container {
+  }.download-btn-container {
     display: flex;
     justify-content: center;
     margin-top:15rem; 
@@ -910,7 +840,7 @@ transition: all 0.5s;
     width: 100%;
     height: 100%;
     z-index: 1;
-    font-family: "Rowdies", fontIntro, sans-serif;
+    font-family: "Rowdies", sans-serif;
     font-size: 3rem; 
 }
 
@@ -1222,107 +1152,9 @@ transition: all 0.5s;
     to {
         transform: translate(-2em, -9em) scale(0);
     }
-}
-  .popup-emoji{
-font-size: 6rem;
-  }
-
-  .download-btn-container.water {
+}.download-btn-container.water {
    position: relative;
-}
-
-  .box {
- 
-    top: 50%;
-    left: 50%;
-    border-radius: 0.5rem;
-    transform: translate(-50%, -50%);
-    position: absolute;
-    padding: 2rem 5rem;
-    display: inline-block;
-    text-decoration: none;
-    text-transform: uppercase;
-    overflow: hidden;
-    cursor: pointer;
-    font-weight: bold;
-    background-color: #03a9f4;
-    transition: 
-      box-shadow 0.4s ease, 
-      background-color 0.4s ease, 
-      color 0.4s ease;
-    box-shadow: 
-      0 0 0.2rem 0 rgb(3, 169, 244, 0.1), 
-      0 0 0.4rem 0 rgb(3, 169, 244, 0.2), 
-      0 0 0.6rem 0 rgb(3, 169, 244, 0.3), 
-      0 0 0.8rem 0 rgb(3, 169, 244, 0.4),
-      0 0 1.2rem 0 rgb(3, 169, 244, 0.5), 
-      0 0 1.8rem 0 rgb(3, 169, 244, 0.6);
-  }
-  
-
-  .cv-water{
-    font-size:2rem;
-    font-family: "Rowdies", fontIntro, sans-serif;
-    display: flex;
-    text-align: center;
-    
-  }
-
-  .box:hover{
-    background-color: rgb(60, 143, 182);
-    box-shadow: 
-      0 0 0.2rem 0 rgb(60, 143, 182, 0.1), 
-      0 0 0.4rem 0 rgb(60, 143, 182, 0.2), 
-      0 0 0.6rem 0 rgb(60, 143, 182, 0.3), 
-      0 0 0.8rem 0 rgb(60, 143, 182, 0.4),
-      0 0 1.2rem 0 rgb(60, 143, 182, 0.5), 
-      0 0 1.8rem 0 rgb(60, 143, 182, 0.6),
-      0 0 0.4rem 0 rgb(60, 143, 182, 0.7);
-  }
-  
-  .box span {
-    color: #fff;
-    letter-spacing: 0.8rem;
-  }
-  
-  .box i {
-    position: absolute;
-    z-index: -1;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 100%;
-    height: 20rem;
-    background-color: inherit;
-    box-shadow: inset 0 0 5rem rgba(0, 0, 0, 0.5);
-    transition: 
-      transform 0.4s linear, 
-      top 1s linear;
-    overflow: hidden;
-  }
-  
-  .box i:before,
-  .box i:after {
-    content: "";
-    position: absolute;
-    width: 200%;
-    height: 200%;
-    top: 0;
-    left: 50%;
-    transform: translate(-50%, -75%);
-  }
-  .box i:before {
-    border-radius: 46%;
-    background-color: rgba(20, 20, 20, 0.2);
-    animation: water-animate 5s linear infinite;
-  }
-  .box i:after {
-    border-radius: 40%;
-    background-color: rgba(20, 20, 20, 0.5);
-    animation: water-animate 10s linear infinite;
-  }
-  
-  @keyframes water-animate {
+}@keyframes water-animate {
     0% {
       transform: 
         translate(-50%, -75%) 
@@ -1334,7 +1166,6 @@ font-size: 6rem;
         rotate(360deg);
     }
   } 
-
 
   .water-wrapper {
     position: relative;
@@ -1499,9 +1330,6 @@ font-size: 6rem;
     }
   }
 
-
-
-
   /*REEEEEEEEEEESPONSIVE*/
   
  @media (max-width: 1750px) {
@@ -1529,7 +1357,6 @@ font-size: 6rem;
         
     }
 } */
-
 
 @media (max-width: 769px) {
 
@@ -1578,7 +1405,6 @@ font-size: 6rem;
         }
     }
 }
-
 
 @media (max-width: 738px) {
     
@@ -1685,13 +1511,7 @@ font-size: 6rem;
     
     #pop-textcontainer{
       width: 100%;
-    }
-    
-    .about-me-popup{
-      font-size:3.5em;
-    }
-  
-  }
+    }}
 
 @media (max-width: 430px) {
 
@@ -1736,14 +1556,7 @@ font-size: 6rem;
 
     .close {
         font-size: 4.5rem;
-      }
-      
-  
-      .popup-emoji{
-        font-size: 5rem;
-          }
-    
-    .name-h1 {
+      }.name-h1 {
         font-size: 3.5rem; 
     }
     
@@ -1775,12 +1588,7 @@ font-size: 6rem;
     #intro-profile-pic {
         width: 25rem;
         height: 25rem;
-    }
-
-    .about-me-popup{
-        font-size:3rem;  
-    }
-}
+    }}
 
 @media (max-width: 390px) {
 
@@ -1813,15 +1621,7 @@ font-size: 6rem;
 
     .close {
         font-size: 4rem;
-      }
-      
-      .popup-emoji{
-        font-size: 4rem;
-          }
-    
-  
-   
-    .name-h1 {
+      }.name-h1 {
         font-size: 2.7rem; 
     }
     
@@ -1853,13 +1653,7 @@ font-size: 6rem;
     #intro-profile-pic {
         width: 18rem;
         height: 18rem;
-    }
-
-    .about-me-popup{
-        font-size:2.4rem;  
-    }
-}
-
+    }}
 
 @media (max-width: 320px) {
 
@@ -1910,14 +1704,7 @@ font-size: 6rem;
 
     .close {
         font-size: 3.5rem;
-      }
-      
-  
-      .popup-emoji{
-        font-size: 3.5rem;
-          }
-    
-    .name-h1 {
+      }.name-h1 {
         font-size: 2.5rem; 
     }
     
@@ -1943,30 +1730,10 @@ font-size: 6rem;
      
         font-size: 1.7rem; 
 
-    }
-    
-    .about-me-popup{
-        font-size:2rem;  
-    } 
-    
-}
-
-
-
-
-
-
-
-
-
-
+    }}
 
     
     
-
-
-
-
 
   
 

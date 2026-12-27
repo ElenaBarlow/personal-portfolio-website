@@ -4,7 +4,6 @@
 }
 
 .scroll-animation.fade-in,
-.scroll-animation.zoom-in,
-.scroll-animation.slide-in {
+.scroll-animation.zoom-in {
   opacity: 1;
 }

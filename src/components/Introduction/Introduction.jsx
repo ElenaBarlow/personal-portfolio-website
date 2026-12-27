@@ -2,7 +2,6 @@ import React, { useState, useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import './Introduction.css';
 import '../../PopupFire.scss';
-import '../../PopupWater.scss';
 import CartoonFrame from '../../fx/CartoonFrame';
 
 

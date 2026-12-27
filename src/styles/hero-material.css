@@ -149,7 +149,6 @@
   --frame-band: 3.4rem;
 }
 
-
 .theme-root #intro-profile-pic.material-orb::before,
 .theme-root #intro-profile-pic.material-orb::after {
   content: none;
@@ -191,34 +190,7 @@
 .theme-root[data-theme="fire"] .introduction-description-h3 .bio-link:hover,
 .theme-root[data-theme="fire"] .introduction-description-h3 .bio-link:focus-visible {
   color: #ffd166;
-}
-
-.theme-root .about-me-popup {
-  font-family: var(--font-body);
-  font-size: 2rem;
-  line-height: 1.4;
-}
-
-.theme-root .about-me-popup a {
-  display: inline-block;
-  color: var(--accent);
-  font-family: var(--font-body);
-  animation: none;
-}
-
-.theme-root .about-me-popup a:hover,
-.theme-root .about-me-popup a:focus-visible {
-  color: var(--accent-deep);
-  animation: none;
-  text-shadow: none;
-}
-
-.theme-root[data-theme="fire"] .about-me-popup a:hover,
-.theme-root[data-theme="fire"] .about-me-popup a:focus-visible {
-  color: #ffd166;
-}
-
-.theme-root .download-btn-container {
+}.theme-root .download-btn-container {
   margin-top: 7rem;
   margin-bottom: 0;
 }
@@ -234,9 +206,6 @@
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
-}
-
-.theme-root .overlay {
 }
 
 .theme-root[data-theme="fire"] .overlay {
@@ -370,16 +339,7 @@
 
 .theme-root .accordion .accordion-item .accordion-item-description-wrapper .accordion-item-description .accordion-item-description-rich p + p {
   margin-top: 1em;
-}
-
-.theme-root .popup-emoji {
-  display: block;
-  margin-top: 2rem;
-  font-size: 4rem;
-  text-align: center;
-}
-
-@media (max-width: 685px) {
+}@media (max-width: 685px) {
   
 .theme-root #intro-profile-pic.material-orb::before,
 .theme-root #intro-profile-pic.material-orb::after {
@@ -406,13 +366,7 @@
 
   .theme-root .introduction-description-h3 {
     font-size: 1.55rem;
-  }
-
-  .theme-root .about-me-popup {
-    font-size: 1.65rem;
-  }
-
-  .theme-root .download-cv-link {
+  }.theme-root .download-cv-link {
     width: 15.4rem;
     min-height: 5rem;
     padding: 1.3rem 0.5rem;
@@ -643,7 +597,6 @@
   overflow: visible;
 }
 
-
 .theme-root .name-h1,
 .theme-root .name-h2 {
   font-weight: 400;
@@ -691,7 +644,6 @@
     font-size: 2rem;
   }
 }
-
 
 @media (max-width: 685px) {
   .theme-root .name-h2 {
@@ -792,7 +744,6 @@
     transform: translate(-50%, -50%) scale(0.5);
   }
 }
-
 
 .theme-root .accordion .accordion-item .accordion-item-header .accordion-item-header-title {
   font-weight: 400;

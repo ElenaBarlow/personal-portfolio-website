@@ -1,17 +1,9 @@
-@font-face {
-  font-family: "Manrope";
-  src: url("/fonts/manrope-variable.woff2") format("woff2");
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
-}
-
 .theme-root {
   min-height: 100vh;
   color: var(--text-primary);
   background: var(--page-bg);
-  --font-body: "Manrope", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Rowdies", fontIntro, "Segoe UI", sans-serif;
+  --font-body: "Rowdies", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Rowdies", "Segoe UI", sans-serif;
   --radius-control: 0.9rem;
   --motion-fast: 180ms;
   --motion-medium: 320ms;
@@ -19,7 +11,7 @@
 
 .theme-root[data-theme="fire"] {
   color-scheme: dark;
-  --font-display: myFont, "Rowdies", fontIntro, "Segoe UI", sans-serif;
+  --font-display: myFont, "Rowdies", "Segoe UI", sans-serif;
   --page-bg: #090403;
   --surface-low: #120605;
   --surface-mid: #160806;
@@ -93,7 +85,7 @@
 
 .theme-root[data-theme="water"] {
   color-scheme: light;
-  --font-display: fontWater, "Rowdies", fontIntro, "Segoe UI", sans-serif;
+  --font-display: fontWater, "Rowdies", "Segoe UI", sans-serif;
   --page-bg: #eaf7fb;
   --surface-low: #dff2f8;
   --surface-mid: #f5fcff;

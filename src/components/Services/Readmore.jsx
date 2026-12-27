@@ -15,7 +15,7 @@ const ReadMore = ({ children, initialVisibleCount = 4 }) => {
         {visibleItems}
       </ul>
       {children.length > initialVisibleCount && (
-        <button onClick={toggleReadMore} style={{ color: 'orange', cursor: 'pointer', background: 'none', border: 'none', fontSize: '3rem', fontFamily: 'fontIntro', marginTop:' 2rem', marginBottom:' 2rem', textDecoration:'underline' }}>
+        <button onClick={toggleReadMore} style={{ color: 'orange', cursor: 'pointer', background: 'none', border: 'none', fontSize: '3rem', fontFamily: 'Rowdies', marginTop:' 2rem', marginBottom:' 2rem', textDecoration:'underline' }}>
           {isExpanded ? 'Read Less' : 'Read More'}
         </button>
       )}

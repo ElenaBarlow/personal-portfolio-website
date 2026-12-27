@@ -34,12 +34,12 @@
         "glyphCount": 0
       },
       {
-        "title": "The harder stuff",
+        "title": "Hard Problems",
         "items": [
-          "Rich text editingcontentEditable, selection and caret handling, paste handling",
-          "HTML sanitisationDOMPurify",
+          "Rich Text EditingContentEditable, selection and caret handling, paste handling",
+          "HTML SanitisationDOMPurify",
           "Accessibility",
-          "Automated testing"
+          "Automated Testing"
         ],
         "glyphCount": 4
       },
@@ -92,7 +92,7 @@
       },
       {
         "alt": "Responsive design logo",
-        "name": "Responsive design"
+        "name": "?"
       },
       {
         "alt": "Firebase logo",
@@ -112,7 +112,7 @@
       },
       {
         "alt": "HubSpot logo",
-        "name": "HubSpot"
+        "name": "?"
       },
       {
         "alt": "Git logo",
@@ -124,15 +124,15 @@
       },
       {
         "alt": "Responsive Web Design certificate",
-        "name": "Responsive Web Design"
+        "name": "?"
       },
       {
         "alt": "Front End Development certificate",
-        "name": "Front End Development"
+        "name": "?"
       },
       {
         "alt": "Email Marketing certificate",
-        "name": "Email Marketing"
+        "name": "?"
       }
     ],
     "broken": 0
@@ -172,12 +172,12 @@
         "glyphCount": 0
       },
       {
-        "title": "The harder stuff",
+        "title": "Hard Problems",
         "items": [
-          "Rich text editingcontentEditable, selection and caret handling, paste handling",
-          "HTML sanitisationDOMPurify",
+          "Rich Text EditingContentEditable, selection and caret handling, paste handling",
+          "HTML SanitisationDOMPurify",
           "Accessibility",
-          "Automated testing"
+          "Automated Testing"
         ],
         "glyphCount": 4
       },
@@ -230,7 +230,7 @@
       },
       {
         "alt": "Responsive design logo",
-        "name": "Responsive design"
+        "name": "?"
       },
       {
         "alt": "Firebase logo",
@@ -250,7 +250,7 @@
       },
       {
         "alt": "HubSpot logo",
-        "name": "HubSpot"
+        "name": "?"
       },
       {
         "alt": "Git logo",
@@ -262,15 +262,15 @@
       },
       {
         "alt": "Responsive Web Design certificate",
-        "name": "Responsive Web Design"
+        "name": "?"
       },
       {
         "alt": "Front End Development certificate",
-        "name": "Front End Development"
+        "name": "?"
       },
       {
         "alt": "Email Marketing certificate",
-        "name": "Email Marketing"
+        "name": "?"
       }
     ],
     "broken": 0
