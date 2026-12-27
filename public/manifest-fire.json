@@ -1,0 +1,22 @@
+{
+  "short_name": "Elena Barlow",
+  "name": "Elena Barlow \u2014 Portfolio",
+  "icons": [
+    {
+      "src": "icon-fire-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-fire-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#090403",
+  "background_color": "#090403"
+}

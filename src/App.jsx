@@ -88,7 +88,10 @@ function App() {
 
   useEffect(() => {
     localStorage.setItem('isFireTheme', JSON.stringify(isFireTheme));
-    document.documentElement.dataset.theme = isFireTheme ? 'fire' : 'water';
+    const theme = isFireTheme ? 'fire' : 'water';
+    document.documentElement.dataset.theme = theme;
+    document.getElementById('app-icon-svg')?.setAttribute('href', `/icons/favicon-${theme}.svg`);
+    document.getElementById('app-icon-touch')?.setAttribute('href', `/icons/icon-${theme}-180.png`);
   }, [isFireTheme]);
 
   const handleToggleTheme = () => {

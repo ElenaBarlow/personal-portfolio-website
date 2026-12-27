@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import './Navbar.css';
-import fireLogo from '../../img/personal-logo-fire.png';
-import waterLogo from '../../img/personal-logo-water.png';
+import fireLogo from '../../img/logo-fire.svg';
+import waterLogo from '../../img/logo-water.svg';
+import fireLogoStill from '../../img/logo-fire-still.svg';
+import waterLogoStill from '../../img/logo-water-still.svg';
 import LitText from '../LitText/LitText';
 import { headingFor, playTether } from './tether';
 
@@ -120,7 +122,10 @@ function Navbar({ onSetTheme, isFireTheme }) {
       <div className='navbar-container'>
         <nav className='navbar-nav' aria-label="Primary">
           <div className='nav-logo'>
-            <img title='Brand Logo' src={isFireTheme ? fireLogo : waterLogo} alt="Brand Logo" />
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcSet={isFireTheme ? fireLogoStill : waterLogoStill} />
+              <img src={isFireTheme ? fireLogo : waterLogo} alt="Elena Barlow" width="610" height="104" />
+            </picture>
           </div>
 
           <button

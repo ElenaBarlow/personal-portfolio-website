@@ -39,8 +39,9 @@
 }
 
 .nav-logo img {
-  width: 30rem;
-  height: auto;
+  display: block;
+  width: auto;
+  height: 4rem;
 }
 
 .nav-link {
@@ -393,7 +394,7 @@
 
 @media (max-width: 560px) {
   .nav-logo img {
-    width: 24rem;
+    height: 3.2rem;
   }
 
   .theme-toggle {
@@ -403,8 +404,8 @@
 }
 
 @media (max-width: 430px) {
-  .nav-logo img {
-    width: 19rem;
+  .navbar-container {
+    padding: 0 1rem;
   }
 
   .hamburger-toggle {
@@ -419,9 +420,9 @@
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 374px) {
   .nav-logo img {
-    width: 15rem;
+    height: 2.6rem;
   }
 }
 
