@@ -172,6 +172,27 @@
   line-height: 1.75;
 }
 
+.theme-root .introduction-description-h3 p + p {
+  margin-top: 1em;
+}
+
+.theme-root .introduction-description-h3 .bio-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.theme-root .introduction-description-h3 .bio-link:hover,
+.theme-root .introduction-description-h3 .bio-link:focus-visible {
+  color: var(--accent-deep);
+  text-decoration-thickness: 0.18em;
+}
+
+.theme-root[data-theme="fire"] .introduction-description-h3 .bio-link:hover,
+.theme-root[data-theme="fire"] .introduction-description-h3 .bio-link:focus-visible {
+  color: #ffd166;
+}
+
 .theme-root .about-me-popup {
   font-family: var(--font-body);
   font-size: 2rem;

@@ -223,17 +223,16 @@ function Introduction({ isFireTheme}) {
             <HeroName />
           </div>
           
-            <h2 className='name-h2' data-text="Frontend/Email Web Developer">Frontend/Email Web Developer</h2>
+            <h2 className='name-h2' data-text="Frontend & Email Developer">Frontend &amp; Email Developer</h2>
           
           <section className='introduction-description-container material-surface material-fx' data-fx="edge">
             <CartoonFrame />
-            <h3 className='introduction-description-h3'>
-              I am a passionate British email and frontend web developer (with firebase experience as backend) with over 2 years of experience crafting responsive, user-friendly interfaces. 
-              My strong attention to detail, creativity, and problem-solving skills ensure that every project I tackle is both functional and visually appealing. 
-              I am an enthusiastic developer who thrives in collaborative environments, always mindful of deadlines, and committed to delivering high-quality work on time. My skills are ever expanding with new technologies, as I'm a fast learner who is willing to put the work and time into adding more skills. I can quickly and easily learn any technology you or your company uses. 
-              With a focus on organization and prioritizing tasks, I bring a blend of patience, dedication, and a friendly approach to every team I join.  
-              Let's create something amazing together!
-            </h3>
+            <div className='introduction-description-h3'>
+              <p>I'm a frontend developer, and most of what I build ends up in an inbox.</p>
+              <p>I've been building for over five years. These days that means responsive web apps in React, and HTML emails that have to look the same in every client, including the older ones that still ignore half of CSS. Newsletters, transactional, promotional. The kind of work where a layout looks perfect in one place and collapses in another, and figuring out why is the job.</p>
+              <p>I also co-founded <a className='bio-link' href='https://inksert.dev' target='_blank' rel='noopener noreferrer'>Inksert</a>, a professional rich text editor for developers, which taught me more about the DOM than any other project I've worked on.</p>
+              <p>When a project needs a backend, I use Firebase. I like being able to take something from an empty folder to working without waiting on anyone else.</p>
+            </div>
           </section>
           <div id="pop-textcontainer">
           <div className="about-cta-wrap">
@@ -294,7 +293,7 @@ function Introduction({ isFireTheme}) {
       <blockquote className='popup-quote'> “Code with purpose, create with passion and make an impact!” </blockquote>
                   <div className="accordion">
                     <AccordionItem title="How old am I?" description="I'm 26 years old. Like a modern website - I'm adaptive, responsive and scaling to whatever life throws at me." />               
-                    <AccordionItem title="Where do I live?" description="I live in the beautiful, vibrant seaside city of Alexandria in Egypt (they call it the mother of the world haha) where I got married. I consider it my second home after my hometown of Brighton in England." />
+                    <AccordionItem title="Where do I live?" description="I'm British, currently based in Egypt, and I'm looking for remote work with teams in the UK and Europe." />
                     <AccordionItem title="What's my career goals?" description="Employment career goals - build connections, be a valuable addition to whatever company/individual I'm working for, use new technologies, gain more experience and continuously improve my skills day by day (everyone is a student at the end of the day). Personal career goals - working and creating a large scale, full-stack app that will make a huge impact and be beneficial to people all over the world to use. I already have an idea in mind so I need dedicated time and financial means to fund this endeavour to make it come to the world in the near future." />
                     <AccordionItem title="What are my strengths and unique things about me?" description="I'm a fun, friendly, social, team player and easy going individual who tries to bring an interesting twist to whatever I do. I'm a strong willed person, if I want to pursue something I'm fond of then I'll do anything I can to achieve it. I have a good ethic code I stick to and I consider myself a quick minded problem solver. I'm very flexible and open to new possibilities and opportunities, and adapt to them accordingly. I'll be a solid fit to your team and deliver top-notch, high quality products." />
                     <AccordionItem title="Why did I become a web developer?" description="I like things that bring out my creative side that are going to be of good use to other people. I'm always excited to learn and keep up to date with new technologies regarding programming. I like the challenges and problem solving that come from programming, nothing beats the rush I feel after finally fixing a time consuming bug. I have a firmness of purpose, so when I look around and see people asking for an app that can solve their problems it makes me want to create that for them." />
