@@ -292,34 +292,83 @@ function Introduction({ isFireTheme}) {
       <PopupFigure isFireTheme={isFireTheme} />
       <blockquote className='popup-quote'> “Code with purpose, create with passion and make an impact!” </blockquote>
                   <div className="accordion">
-                    <AccordionItem title="How old am I?" description="I'm 26 years old. Like a modern website - I'm adaptive, responsive and scaling to whatever life throws at me." />               
-                    <AccordionItem title="Where do I live?" description="I'm British, currently based in Egypt, and I'm looking for remote work with teams in the UK and Europe." />
-                    <AccordionItem title="What's my career goals?" description="Employment career goals - build connections, be a valuable addition to whatever company/individual I'm working for, use new technologies, gain more experience and continuously improve my skills day by day (everyone is a student at the end of the day). Personal career goals - working and creating a large scale, full-stack app that will make a huge impact and be beneficial to people all over the world to use. I already have an idea in mind so I need dedicated time and financial means to fund this endeavour to make it come to the world in the near future." />
-                    <AccordionItem title="What are my strengths and unique things about me?" description="I'm a fun, friendly, social, team player and easy going individual who tries to bring an interesting twist to whatever I do. I'm a strong willed person, if I want to pursue something I'm fond of then I'll do anything I can to achieve it. I have a good ethic code I stick to and I consider myself a quick minded problem solver. I'm very flexible and open to new possibilities and opportunities, and adapt to them accordingly. I'll be a solid fit to your team and deliver top-notch, high quality products." />
-                    <AccordionItem title="Why did I become a web developer?" description="I like things that bring out my creative side that are going to be of good use to other people. I'm always excited to learn and keep up to date with new technologies regarding programming. I like the challenges and problem solving that come from programming, nothing beats the rush I feel after finally fixing a time consuming bug. I have a firmness of purpose, so when I look around and see people asking for an app that can solve their problems it makes me want to create that for them." />
-                    <AccordionItem title="Speaking of bugs, how do I handle a bug that I'm having difficulty with?" description="Similar to life's difficulties, bugs can be very frustrating. I believe that they shouldn't stop me from progressing and instead they should be addressed and solved (I believe every problem has a solution). I am a very determined person so if there is a persistently pesky bug I'm having trouble with then I don't rest until I solve it, because I take it as challenge. I will look for any method and think of any solution to solve it." />
+                    <AccordionItem title="How old am I?" description="I'm 28 years old, and I've been writing code for over five of them." />               
+                    <AccordionItem title="Where do I live?" description="I'm British, currently based in Egypt, and I'm open to remote work anywhere." />
+                    <AccordionItem
+                      title="What's my career goals?"
+                      description={
+                        <div>
+                          <p>To keep building things people actually use and make an impact, with people who care whether they work.</p>
+                          <p>In a job that means real problems, a team I can learn from, and work I can point at when it's done. I'm not chasing a title.</p>
+                          <p>Long term it's Inksert. I'm already building it and it's live, and it's the thing I most want to see succeed. Everything I learn on a job goes into it, which makes me better at the job.</p>
+                        </div>
+                      }
+                    />
+                    <AccordionItem title="What are my strengths and unique things about me?" description={
+                      <div>
+                        <p>I'm stubborn in the useful way. I've spent over two years on one rich text editor, and most of that work is invisible, fixing things nobody will ever see. Most people don't finish projects like that. I did.</p>
+                        <p>The other one is detail. In email work a layout can look perfect in one place and collapse in another, and the difference is usually four pixels and one padding value. I notice those, and honestly it's the part of the job I enjoy.</p>
+                        <p>What makes that useful to a team is that I don't need to be managed closely. Give me the problem and I'll come back with it working.</p>
+                      </div>} 
+                    />
+                    <AccordionItem title="Why did I become a web developer?" description={
+                      <div>
+                        <p>The first real thing I built was a kidney stone checker. You answered a few questions and it told you how likely it was, how bad, and what to do next. Nobody ever used it except me. It was not good, and it was the first thing I had ever made.</p>
+                        <p>It still hooked me, because I had taken a real question and turned it into something that answered it. That has been the shape of everything I have built since.</p>
+                        <p>Nothing beats the rush I feel after finally fixing a time consuming bug. Hours of being stuck, and then it turns out to be one line.</p>
+                        <p>So I stayed for the bugs. Which sounds strange when I say it out loud, but it is true.</p>
+                      </div>}/>
+                    <AccordionItem title="Speaking of bugs, how do I handle a bug that I'm having difficulty with?" description={
+                      <div>
+                        <p>First I try to make it happen on purpose. If I can't reproduce it by hand, I write a test that does it for me, which is worth the time because then I have the repro forever.</p>
+                        <p>If it worked before, I go back through the commits until I find the one that broke it. Git usually answers that faster than staring at the code does. If it never worked, I shrink it instead, cutting code until the only thing left is the part that breaks. Half the time the bug disappears while I'm cutting, and that tells me where it was.</p>
+                        <p>Then the boring things before the clever ones. What version is running, what's different between the place it works and the place it doesn't. In email work that's usually the whole answer, because the code is fine and the client isn't.</p>
+                        <p>And if I'm still stuck after a few hours, I stop and ask someone. Sitting on a bug out of pride is the most expensive thing a developer can do.</p>
+                      </div>}/>
                     <AccordionItem 
-  title="How do I handle email design and marketing?" 
-  description={
-    <div>
-      I provide comprehensive email design and marketing solutions to help your business thrive. For email design, I create custom templates tailored to your brand, whether you have a specific design in mind or need a fresh concept.
-      <ul className='popup-email'>
-      In terms of email marketing, I leverage platforms such as HubSpot and Mailchimp to craft and execute strategic email campaigns. This includes:
-        <li><strong>*Personalized Campaigns:</strong> Segmenting your audience to send targeted messages that resonate with different customer groups.</li>
-        <li><strong>*Automated Workflows:</strong> Setting up automated sequences for welcome emails, follow-ups, and re-engagement to keep your audience engaged and drive conversions.</li>
-        <li><strong>*Performance Tracking:</strong> Analyzing campaign performance with detailed reports to continually optimize and improve engagement and ROI.</li>
-        <li><strong>*A/B Testing:</strong> Conducting A/B tests on subject lines, content, and calls-to-action to identify what works best and refine strategies accordingly.</li>
-        <li><strong>*Lead Nurturing:</strong> Designing drip campaigns that nurture leads through the sales funnel with relevant and timely content.</li>
-      </ul>
-      My goal is to help you maximize your email marketing potential, increase customer engagement, and ultimately drive business growth through well-crafted and effective email strategies.
-    </div>
-  }
-/>
-                    <AccordionItem title="What's the biggest project I'm currently working on?" description="I am currently working on a big E-commerce project that is similar to Ebay. It has very advanced and complex features such as user authentication (login, signup and forget password), selling and buying items with detailed information,  real time chat between users, profile update, detailed search parameters, product reviews from users, payment method and much more. I will add it to my project section as soon as I am done with it, stay tuned!" />
-                    <AccordionItem title="What's my method for staying productive?" description="I try to create a fitting environment by eliminating distractions and set goals to accomplish daily. I've spent a lot of time building a daily routine that keeps me productive.. I make sure I do things in an organised and dedicated way, that I can also adapt if something unexpected comes up. I find things to reaffirm my purpose throughout the day and find motivation in what I'm focusing on. " />
-                    <AccordionItem title="What are my hobbies? What do I do when I'm not coding?" description="I like learning new languages (I speak Spanish and Arabic), reading comics and self improvement books, writing, playing videogames and finding new recipes from other countries to try and cook." />
-                    <AccordionItem title="What other things do I enjoy outside of my career?" description="I enjoy researching about other countries and cultures, as I'm planning to go on a journey to travel the world. I keep a balance of striving every day to build more discpline and strengthen my character while allocating time to spend with family and friends." />
-                    <AccordionItem title="What's my general life goals?" description="My goals are to move to a country that satisfies my needs and aligns with my personal morals, build a family with strong bonds, gain financial independence by building my own business and spend every day doing things that help me achieve my aspirations and make my life more enjoyable." />
+                      title="How do I handle email design and marketing?" 
+                      description={
+                        <div>
+                          <p>I build emails. That means writing the HTML by hand, making it survive the clients that still ignore half of CSS, and testing it until it looks the same everywhere.</p>
+                          <p>I can also handle the sending side when a project needs it. I've set up campaigns and automated flows in HubSpot and Mailchimp, and checked what the results actually were.</p>
+                          <p>Most people who can design an email can't build one that works, and most people who can build one can't design it. I do both.</p>
+                        </div>
+                      }
+                    />
+                    <AccordionItem title="What's the biggest project I have worked on, what was hard about it, and what did I learn?" description={
+                        <div>
+                          <p>Inksert, a rich text editor for developers. Two years, and still the hardest thing I've worked on.</p>
+                          <p>The sensible thing to do is use an existing library, and most people do. I built it anyway, because I wanted to understand the part everyone hides behind a dependency. That's the difference between using an editor and knowing how one works.</p>
+                          <p>The hard part isn't the toolbar. It's the cursor. In a rich text editor the browser owns the caret, and every browser owns it slightly differently, so half the work is negotiating with behaviour you didn't write and can't change. Every feature that touches the document has to leave the selection where the user expects it, or the editor feels broken even when nothing is broken.</p>
+                          <p>The other hard part is paste. People paste from Word, from web pages, from other editors, and it arrives as a mess of inline styles and markup you didn't ask for. You have to decide what to keep, what to throw away, and what's actually dangerous, without stripping the formatting the user wanted.</p>
+                          <p>What I learned is that the invisible decisions matter more than the visible features. A lot of the work isn't making something appear on screen, it's making sure the saved document is still clean six features later.</p>
+                        </div>
+                      } 
+                    />
+                    <AccordionItem title="What's my method for staying productive?" description={
+                        <div>
+                          <p>One thing at a time, and finish it before starting the next one. On a project this size the temptation is to have six things open, and then nothing moves.</p>
+                          <p>I break the work down until the next step is small enough that I know exactly what to do when I sit down. If I spend the first twenty minutes deciding what to work on, I've already lost them.</p>
+                          <p>And I try to end every session with something working. Not perfect, working. Two years of that is how Inksert exists.</p>
+                        </div>
+                      } 
+                    />
+                    <AccordionItem title="What are my hobbies? What do I do when I'm not coding?" description="I like learning new languages, and I speak Spanish and Arabic (currently learning Indonesian and Vietnamese). I read comics and self-improvement books, I write, I play video games, and I like finding recipes from other countries to try and cook." />
+                    <AccordionItem title="What other things do I enjoy outside of my career?" description={
+                        <div>
+                          <p>Travel is the big one. I want to see a lot of the world, and until I can, I read about places instead. That's where the recipes come from.</p>
+                          <p>The rest is quieter. Time with family and friends, and trying to keep some discipline in my days, which is easier said than done.</p>
+                        </div>
+                      } 
+                    />
+                    <AccordionItem title="What's my general life goals?" description={
+                        <div>
+                          <p>Settle somewhere that I can live comfortably with my family that fits our morals and get to the point where my own work pays for my life.</p>
+                          <p>Inksert is the first step. The next step is a social platform for Muslims, which is the project I would most like to be remembered for. It's early and it isn't built yet, but it's the reason I keep learning the things I learn.</p>
+                          <p>I'd like to spend my days on things that matter to me. Which is a grand way of saying I want to enjoy my work, but it's true.</p>
+                        </div>
+                      } 
+                    />
         
                   </div>
                 </main>
