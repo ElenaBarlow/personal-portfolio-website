@@ -4,6 +4,7 @@ import html from '../../img/html-logo.webp';
 import css from '../../img/css-logo.png';
 import javascript from '../../img/javascript-logo.png';
 import react from '../../img/react-logo.png';
+import redux from '../../img/redux-logo.png';
 import sass from '../../img/sass-logo.png';
 import materialui from '../../img/material-ui-logo.png';
 import responsive from '../../img/responsive-design-logo.png';
@@ -14,7 +15,6 @@ import hubspotacademy from '../../img/hubspot-logo.png';
 import mailchimp from '../../img/mailchimp-logo.png';
 import litmus from '../../img/litmus-logo.png';
 import emailacid from '../../img/emailacid-logo.png';
-import canva from '../../img/canva-logo.png';
 import CartoonFrame from '../../fx/CartoonFrame';
 import LitText from '../LitText/LitText';
 
@@ -50,11 +50,17 @@ function Skills() {
                 <CartoonFrame />
                 <img src={react} alt='React Logo'></img>
                 <p className='skill-name'>React</p>
+
+             </span>
+<span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
+                <CartoonFrame />
+                <img src={redux} alt='Redux Toolkit Logo'></img>
+                <p className='skill-name'>Redux Toolkit</p>
              </span>
 
              <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
                 <CartoonFrame />
-                <img src={sass} alt='React Logo'></img>
+                <img src={sass} alt='Sass Logo'></img>
                 <p className='skill-name'>Sass</p>
              </span>
 
@@ -66,7 +72,7 @@ function Skills() {
              <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex responsive material-surface material-fx'>
                 <CartoonFrame />
                 <img  src={responsive} alt='Responsive UI/UX Design Logo'></img>
-                <p className='skill-name'>Responsive UI/UX Design</p>
+                <p className='skill-name'>Responsive Design</p>
              </span>
              <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
                 <CartoonFrame />
@@ -87,7 +93,7 @@ function Skills() {
              <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex hubspot-flex material-surface material-fx'>
                 <CartoonFrame />
                 <img src={hubspotacademy} alt='GIT Logo'></img>
-                <p className='skill-name'>Hubspot Academy</p>
+                <p className='skill-name'>Hubspot</p>
              </span>
              <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
                 <CartoonFrame />
@@ -103,11 +109,6 @@ function Skills() {
                 <CartoonFrame />
                 <img src={emailacid} alt='Email On Acid Logo'></img>
                 <p className='skill-name'>Email on Acid</p>
-             </span>
-             <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex material-surface material-fx'>
-                <CartoonFrame />
-                <img src={canva} alt='Canva Logo' ></img>
-                <p className='skill-name'>Canva</p>
              </span>
            </div>
 
