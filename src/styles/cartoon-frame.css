@@ -31,7 +31,7 @@
 }
 
 .skill-logo-name-flex.material-fx,
-.certificate-logo-name-flex.material-fx,
+.credential-card.material-fx,
 .social-material.material-fx {
   --fx-rest: 0.25;
   --fx-hover: 0.7;
