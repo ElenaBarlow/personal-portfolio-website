@@ -87,7 +87,13 @@ function ContactForm({isFireTheme}) {
     setLoading(true);
 
     try {
-      await addDoc(dbref, { Name: name, Email: email, Message: message });
+      // If App Check cannot mint a token (reCAPTCHA blocked, bad key, network),
+      // Firestore waits on the token forever and the write never reaches the
+      // network. Bound the wait so the visitor gets the inline error and can retry.
+      await Promise.race([
+        addDoc(dbref, { Name: name, Email: email, Message: message }),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('Message send timed out')), 15000)),
+      ]);
       setSuccessMessage('Message sent successfully'); 
 
       const newSubmission = { name, email, message };
