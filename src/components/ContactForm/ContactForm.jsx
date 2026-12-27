@@ -218,11 +218,11 @@ function ContactForm({isFireTheme}) {
               onClick={() => closeError('message')} 
             ></textarea>
             <div className="form-website-wrap" aria-hidden="true">
-              <label htmlFor="website">Website</label>
+              <label htmlFor="company_url_confirm">Company URL confirm</label>
               <input
                 type="text"
-                id="website"
-                name="website"
+                id="company_url_confirm"
+                name="company_url_confirm"
                 className="form-website-input"
                 value={website}
                 onChange={(e) => setWebsite(e.target.value)}

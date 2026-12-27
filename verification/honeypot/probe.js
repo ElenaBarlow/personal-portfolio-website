@@ -13,7 +13,7 @@
   XMLHttpRequest.prototype.open = function (m, url, ...rest) { this.__url = url; return oopen.call(this, m, url, ...rest); };
 
   // 2. Trap field stealth checks
-  const trap = document.getElementById('website');
+  const trap = document.getElementById('company_url_confirm');
   const wrap = trap.closest('.form-website-wrap');
   const wrapCS = getComputedStyle(wrap);
   const rect = wrap.getBoundingClientRect();
@@ -32,7 +32,7 @@
 
   // 3. Tab-order check: tab through the whole form, never land on website
   const form = trap.closest('form');
-  const first = form.querySelector('input:not(#website), textarea, button');
+  const first = form.querySelector('input:not(#company_url_confirm), textarea, button');
   first.focus();
   const tabStops = [];
   for (let i = 0; i < 12; i++) {
@@ -43,7 +43,7 @@
   const focusables = [...form.querySelectorAll('input, textarea, button, select, a[href]')]
     .filter(el => el.tabIndex >= 0 && !el.disabled)
     .map(el => el.id || el.name || el.className);
-  out.tabOrderIncludesWebsite = focusables.includes('website');
+  out.tabOrderIncludesWebsite = focusables.includes('company_url_confirm');
   out.focusableIds = focusables;
 
   const setVal = (el, v) => {
