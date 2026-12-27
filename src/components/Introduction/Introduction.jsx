@@ -353,7 +353,12 @@ function Introduction({ isFireTheme}) {
                         </div>
                       } 
                     />
-                    <AccordionItem title="What are my hobbies? What do I do when I'm not coding?" description="I like learning new languages, and I speak Spanish and Arabic (currently learning Indonesian and Vietnamese). I read comics and self-improvement books, I write, I play video games, and I like finding recipes from other countries to try and cook." />
+                    <AccordionItem title="What are my hobbies? What do I do when I'm not coding?"description={
+                        <div>
+                          <p>I like learning new languages, and I speak Spanish and Arabic (currently learning Indonesian and Vietnamese).</p><p>I also read comics and self-improvement books, I write, I play video games, and I like finding recipes from other countries to try and cook.</p></div>
+
+                      }
+                    />
                     <AccordionItem title="What other things do I enjoy outside of my career?" description={
                         <div>
                           <p>Travel is the big one. I want to see a lot of the world, and until I can, I read about places instead. That's where the recipes come from.</p>
