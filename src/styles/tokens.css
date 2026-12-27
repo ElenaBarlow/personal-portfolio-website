@@ -11,7 +11,7 @@
   color: var(--text-primary);
   background: var(--page-bg);
   --font-body: "Manrope", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --font-display: fontIntro, "Segoe UI", sans-serif;
+  --font-display: "Rowdies", fontIntro, "Segoe UI", sans-serif;
   --radius-control: 0.9rem;
   --motion-fast: 180ms;
   --motion-medium: 320ms;
@@ -19,7 +19,7 @@
 
 .theme-root[data-theme="fire"] {
   color-scheme: dark;
-  --font-display: myFont, fontIntro, "Segoe UI", sans-serif;
+  --font-display: myFont, "Rowdies", fontIntro, "Segoe UI", sans-serif;
   --page-bg: #090403;
   --surface-low: #120605;
   --surface-mid: #160806;
@@ -93,7 +93,7 @@
 
 .theme-root[data-theme="water"] {
   color-scheme: light;
-  --font-display: fontWater, fontIntro, "Segoe UI", sans-serif;
+  --font-display: fontWater, "Rowdies", fontIntro, "Segoe UI", sans-serif;
   --page-bg: #eaf7fb;
   --surface-low: #dff2f8;
   --surface-mid: #f5fcff;

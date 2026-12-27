@@ -76,11 +76,11 @@ const glyphCheck = (
 
 function CredentialCard({ img, alt, name }) {
   return (
-    <span data-fx="edge" className='credential-card material-surface material-fx'>
+    <p data-fx="edge" className='credential-card material-surface material-fx'>
       <CartoonFrame />
       <img src={img} alt={alt} />
-      <p className='credential-name'>{name}</p>
-    </span>
+      <span className='credential-name'>{name}</span>
+    </p>
   );
 }
 
@@ -103,11 +103,11 @@ function Skills() {
               <SkillCard img={redux} alt='Redux Toolkit logo' name='Redux Toolkit' />
               <SkillCard img={sass} alt='Sass logo' name='Sass' />
               <SkillCard img={materialui} alt='Material UI logo' name='Material UI' />
-              <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex responsive material-surface material-fx'>
+              <p data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex responsive material-surface material-fx'>
                 <CartoonFrame />
                 <img src={responsive} alt='Responsive design logo' />
-                <p className='skill-name'>Responsive design</p>
-              </span>
+                <span className='skill-name'>Responsive design</span>
+              </p>
             </div>
           </section>
 
@@ -124,16 +124,16 @@ function Skills() {
               <SkillCard img={litmus} alt='Litmus logo' name='Litmus' />
               <SkillCard img={emailacid} alt='Email on Acid logo' name='Email on Acid' />
               <SkillCard img={mailchimp} alt='Mailchimp logo' name='Mailchimp' />
-              <span data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex hubspot-flex material-surface material-fx'>
+              <p data-fx="edge" data-fx-bloom="8" className='skill-logo-name-flex hubspot-flex material-surface material-fx'>
                 <CartoonFrame />
                 <img src={hubspotacademy} alt='HubSpot logo' />
-                <p className='skill-name'>HubSpot</p>
-              </span>
+                <span className='skill-name'>HubSpot</span>
+              </p>
             </div>
           </section>
 
           <section className='skills-group' aria-label='The harder stuff'>
-            <h2 className='skills-group-title'>The harder stuff</h2>
+            <h2 className='skills-group-title'>Hard Problems</h2>
             <div className='skills-row-flex'>
               <GlyphCard glyph={glyphCaret} name='Rich Text Editing' sub='ContentEditable, selection and caret handling, paste handling' />
               <GlyphCard glyph={glyphShield} name='HTML Sanitisation' sub='DOMPurify' />

@@ -4,7 +4,7 @@
   align-items: center;
   gap: 10rem;
   margin-top: 15rem;
-  font-family: fontIntro;
+  font-family: "Rowdies", fontIntro, sans-serif;
 }
 
 .form-container {
@@ -34,7 +34,7 @@
   font-weight: bold;
   transition: all 0.2s ease-in-out;
   border-left: 0.1rem solid transparent;
-  font-family: fontIntro;
+  font-family: "Rowdies", fontIntro, sans-serif;
   resize: none;
 }
 
@@ -55,7 +55,7 @@
   outline: none;
   background-color: #013747;
   color: #ff7a01;
-  font-family: fontIntro;
+  font-family: "Rowdies", fontIntro, sans-serif;
   font-size: 1.5rem;
   font-weight: bold;
   resize: none;
@@ -79,7 +79,7 @@
   font-weight: bold;
   border: 0.1rem solid transparent;
   transition: all 0.2s ease-in-out;
-  font-family: fontIntro; 
+  font-family: "Rowdies", fontIntro, sans-serif; 
 }
 
 .form-container .button-container .send-button:hover {
