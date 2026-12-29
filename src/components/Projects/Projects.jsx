@@ -1,9 +1,10 @@
 import './Projects.css';
-import Promotional from '../../img/promotional-email.png';
-import Newsletter from '../../img/newsletter-email.png';
-import Transactional from '../../img/transactional-email.png';
-import Operational from '../../img/operational-email.png';
-import Cafe from '../../img/cafe.png';
+import inksert from '../../img/inksert.png';
+import hollowgrain from '../../img/hollow-grain.png';
+import worldlens from '../../img/worldlens.png';
+import shopping from '../../img/shopping.png';
+import owlsecurity from '../../img/owlsecurity.png';
+import coffina from '../../img/coffina.png';
 import CurrencyConverter from '../../img/currencyconverter.png';
 import { ProjectCard } from './Cards';
 import LitText from '../LitText/LitText';
@@ -17,15 +18,14 @@ function Projects() {
           <h1 className="projects-h1 section-heading" data-text="Projects"><LitText text="Projects" delay={-2.4} /></h1>
           <div className='cards-flex-container'>
             <ProjectCard
-                image="path/to/image2.jpg"
-                title="Project 1"
-                body="Description for project 1."
-                author="John Doe"
-                date="25/05/23"
+               image={inksert}
+                title="Inksert"
+                body="Rich Text Editor"
+
             />
 
             <ProjectCard
-                image={Cafe}
+                image={coffina}
                 title="Coffina Cafe"
                 body="Responsive react based website made for a coffee shop."
             />
@@ -37,22 +37,22 @@ function Projects() {
             />
 
             <ProjectCard
-                image={Promotional}
-                title="The Amish Craftsman"
+                image={hollowgrain}
+                title="Hollow & Grain"
                 body="Responsive promotional email for a furniture company."
             />
             <ProjectCard
-                image={Newsletter}
+                image={worldlens}
                 title="World Lens"
                 body="Responsive newsletter email for a travel blog website."
             />
             <ProjectCard
-                image={Transactional}
+                image={shopping}
                 title="Shopping"
                 body="Responsive transactional email after a purchase from an E-commerce website."
             />
             <ProjectCard
-                image={Operational}
+                image={owlsecurity}
                 title="Owl Security"
                 body="Responsive operational email for resetting user's password."
             />

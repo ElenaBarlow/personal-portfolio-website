@@ -120,10 +120,11 @@ margin-left: 2.5rem;
 }
 
 #intro-profile-pic {
-display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle at 50% 38%, #3d1c0f 0%, #1b0a06 62%, #0c0301 100%);    width: 43rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 38%, #3d1c0f 0%, #1b0a06 62%, #0c0301 100%);
+    width: 43rem;
     height: 43rem;
     border-radius: 50%;
     mix-blend-mode: screen;
