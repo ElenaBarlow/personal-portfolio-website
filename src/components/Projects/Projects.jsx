@@ -7,9 +7,15 @@ import owlsecurity from '../../img/owlsecurity.png';
 import coffina from '../../img/coffina.png';
 import crossrate from '../../img/crossrate.png';
 import { ProjectCard } from './Cards';
+import portfolioWater from '../../img/portfolio-water.png';
+import portfolioFire from '../../img/portfolio-fire.png';
 import LitText from '../LitText/LitText';
 
-function Projects() {
+
+
+function Projects( isFireTheme) {
+    
+  const portfolioShot = isFireTheme ? portfolioWater : portfolioFire;
 
     return (
       <div className='projects-component-container' id='projects'> 
@@ -68,12 +74,12 @@ function Projects() {
                 codeUrl="https://github.com/ElenaBarlow/owl-security"
             />
 
-             <ProjectCard
-                image={owlsecurity}
-                title="Personal portfolio Website"
-                body="Password reset email for a security product. Preheader, a stated 30-minute expiry, and a sample token in the link, never a live one."
-                previewUrl="https://owl-security.pages.dev/"
-                codeUrl="https://github.com/ElenaBarlow/owl-security"
+          <ProjectCard
+                image={portfolioShot}
+                title="Personal Portfolio"
+                body="This site. One component set, two complete themes swapped through a token layer, and motion that pauses when it leaves the screen."
+                previewUrl="https://YOUR-PORTFOLIO.pages.dev/"
+                codeUrl="https://github.com/ElenaBarlow/personal-portfolio-website"
             />
           </div>
       </div>
