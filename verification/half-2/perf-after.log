@@ -1,4 +1,0 @@
-after desktop-fire {"fps":59.8,"p95FrameMs":16.8,"longTasks":1,"tbt":32,"idleFps":60.5,"idleP95FrameMs":16.8,"canvases":0,"videos":1,"allFps":[56.1,59.8,60.1]}
-after desktop-water {"fps":60,"p95FrameMs":16.8,"longTasks":1,"tbt":21,"idleFps":60.3,"idleP95FrameMs":16.8,"canvases":0,"videos":1,"allFps":[59.8,60,60]}
-after mobile-fire {"fps":60,"p95FrameMs":16.8,"longTasks":1,"tbt":30,"idleFps":60.4,"idleP95FrameMs":16.8,"canvases":0,"videos":1,"allFps":[58.8,60,60.1]}
-after mobile-water {"fps":60,"p95FrameMs":16.8,"longTasks":1,"tbt":20,"idleFps":60.3,"idleP95FrameMs":16.8,"canvases":0,"videos":1,"allFps":[60,60,60]}

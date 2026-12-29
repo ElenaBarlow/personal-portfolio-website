@@ -1,1 +1,0 @@
-(()=>{const el=document.querySelector('.theme-toggle__half');el.focus();const c=getComputedStyle(el);return {theme:document.documentElement.dataset.theme,focusVar:getComputedStyle(document.documentElement).getPropertyValue('--focus'),matches:el.matches(':focus-visible'),outline:c.outline,width:c.outlineWidth,color:c.outlineColor,style:c.outlineStyle,box:c.boxShadow}})()

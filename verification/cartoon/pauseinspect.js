@@ -1,1 +1,0 @@
-[...document.querySelectorAll('.elemental-motion')].map((el,i)=>({i,parent:el.closest('button')?.className,pausedHost:!!el.closest('.material-motion--paused'),states:el.getAnimations().map(a=>({name:a.animationName||a.effect?.animationName||a.id,state:a.playState,css:getComputedStyle(el).animationPlayState}))}))

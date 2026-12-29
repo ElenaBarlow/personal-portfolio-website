@@ -1,1 +1,0 @@
-[...document.querySelectorAll('.skill-logo-name-flex')].slice(0,2).map(el=>{const cs=getComputedStyle(el);return {cls:el.className,band:cs.getPropertyValue('--frame-band'),w:el.getBoundingClientRect().width,padding:cs.padding,children:[...el.children].map(c=>({tag:c.tagName,cls:c.className,rect:c.getBoundingClientRect().toJSON()}))}})

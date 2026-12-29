@@ -1,1 +1,0 @@
-[...document.querySelectorAll('.social-material')].map((b)=>({cls:b.className,html:b.innerHTML.slice(0,500),svg:[...b.querySelectorAll('svg')].map(s=>({cls:s.getAttribute('class'),width:getComputedStyle(s).width,height:getComputedStyle(s).height,fontSize:getComputedStyle(s).fontSize,rect:s.getBoundingClientRect().toJSON()}))}))

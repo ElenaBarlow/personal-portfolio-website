@@ -1,1 +1,0 @@
-(()=>[...document.querySelectorAll('.project-card .card__links .link')].slice(0,2).map(el=>({text:el.textContent.trim(),font:getComputedStyle(el).fontFamily,color:getComputedStyle(el).color,size:getComputedStyle(el).fontSize})))()
