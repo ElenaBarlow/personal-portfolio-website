@@ -37,8 +37,12 @@ function Projects({isFireTheme}) {
                 codeUrl="https://github.com/ElenaBarlow/cross-rate"
 =======
                 previewUrl="https://rate-comparison.pages.dev/"
+<<<<<<< HEAD
                 codeUrl="https://154dc90c.cross-rate.pages.dev/"
 >>>>>>> 07aab2a (changed to cross rate)
+=======
+                codeUrl="https://github.com/ElenaBarlow/cross-rate"
+>>>>>>> 78b12d9 (changed cross rate again)
             />
 
             <ProjectCard
