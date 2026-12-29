@@ -12,7 +12,7 @@ import portfolioFire from '../../img/portfolio-fire.png';
 import LitText from '../LitText/LitText';
 
 
-
+//Project cards
 function Projects({isFireTheme}) {
     
   const portfolioShot = isFireTheme ? portfolioWater : portfolioFire;
