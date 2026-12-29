@@ -33,7 +33,7 @@ function Projects({isFireTheme}) {
                 title="Cross Rate"
                 body="Live exchange rates with commission built in, five ranges of price history, and side-by-side comparison."
                 previewUrl="https://rate-comparison.pages.dev/"
-                codeUrl="https://github.com/ElenaBarlow/currency-converter"
+                codeUrl="https://github.com/ElenaBarlow/cross-rate"
             />
 
             <ProjectCard
