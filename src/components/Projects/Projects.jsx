@@ -67,6 +67,14 @@ function Projects() {
                 previewUrl="https://owl-security.pages.dev/"
                 codeUrl="https://github.com/ElenaBarlow/owl-security"
             />
+
+             <ProjectCard
+                image={owlsecurity}
+                title="Personal portfolio Website"
+                body="Password reset email for a security product. Preheader, a stated 30-minute expiry, and a sample token in the link, never a live one."
+                previewUrl="https://owl-security.pages.dev/"
+                codeUrl="https://github.com/ElenaBarlow/owl-security"
+            />
           </div>
       </div>
     );
