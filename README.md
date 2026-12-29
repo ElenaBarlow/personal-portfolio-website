@@ -1,6 +1,10 @@
-# Personal Portfolio Website
+# Personal Portfolio
 
-React 18 portfolio built with Vite.
+My portfolio site. React 18 and Vite, no UI framework.
+
+Two complete themes, water and fire, driven by one set of design tokens rather than duplicated styles. Every colour, shadow and radius is a custom property, and switching themes swaps the token layer underneath the same components, so no component knows which theme it is in.
+
+Motion lives in one place too. Scroll reveals and the hover behaviour on project cards share a utility that pauses anything off screen, so nothing animates while you are not looking at it.
 
 ## Available Scripts
 
