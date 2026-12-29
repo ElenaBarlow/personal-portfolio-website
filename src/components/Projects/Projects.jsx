@@ -13,7 +13,7 @@ import LitText from '../LitText/LitText';
 
 
 
-function Projects( isFireTheme) {
+function Projects({isFireTheme}) {
     
   const portfolioShot = isFireTheme ? portfolioWater : portfolioFire;
 
@@ -26,7 +26,6 @@ function Projects( isFireTheme) {
                 title="Inksert"
                 body="A full advanced document editor for developers. Word paste, nested blocks, custom widgets, licensed for use in your own app."
                 previewUrl="https://inksert.dev/"
-                codeUrl="https://github.com/ElenaBarlow/rich-text-editor"
             />
 
             <ProjectCard
@@ -77,7 +76,7 @@ function Projects( isFireTheme) {
           <ProjectCard
                 image={portfolioShot}
                 title="Personal Portfolio"
-                body="This site. One component set, two complete themes swapped through a token layer, and motion that pauses when it leaves the screen."
+                body="This site. One component set, two complete themes (water and fire) swapped through a token layer, and motion that pauses when it leaves the screen."
                 previewUrl="https://YOUR-PORTFOLIO.pages.dev/"
                 codeUrl="https://github.com/ElenaBarlow/personal-portfolio-website"
             />
