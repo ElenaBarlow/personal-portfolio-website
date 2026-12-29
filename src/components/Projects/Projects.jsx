@@ -5,7 +5,7 @@ import worldlens from '../../img/worldlens.png';
 import shopping from '../../img/shopping.png';
 import owlsecurity from '../../img/owlsecurity.png';
 import coffina from '../../img/coffina.png';
-import CurrencyConverter from '../../img/currencyconverter.png';
+import crossrate from '../../img/crossrate.png';
 import { ProjectCard } from './Cards';
 import LitText from '../LitText/LitText';
 
@@ -18,7 +18,7 @@ function Projects() {
             <ProjectCard
                 image={inksert}
                 title="Inksert"
-                body="Rich Text Editor"
+                body="A full advanced document editor for developers. Word paste, nested blocks, custom widgets, licensed for use in your own app."
                 previewUrl="https://inksert.dev/"
                 codeUrl="https://github.com/ElenaBarlow/rich-text-editor"
             />
@@ -26,15 +26,15 @@ function Projects() {
             <ProjectCard
                 image={coffina}
                 title="Coffina Cafe"
-                body="Responsive react based website made for a coffee shop."
+                body="Responsive React site for a coffee shop, with a menu, photo gallery and a map that loads on demand."
                 previewUrl="https://coffina-cafe.pages.dev/"
                 codeUrl="https://github.com/ElenaBarlow/Coffina-Cafe"
             />
 
 <ProjectCard
-                image={CurrencyConverter}
-                title="Currency Converter"
-                body="Currency converter with advanced features created in using react, vite, chart.js and API integration."
+                image={crossrate}
+                title="Cross Rate"
+                body="Live exchange rates with commission built in, five ranges of price history, and side-by-side comparison."
                 previewUrl="https://rate-comparison.pages.dev/"
                 codeUrl="https://github.com/ElenaBarlow/currency-converter"
             />
@@ -42,28 +42,28 @@ function Projects() {
             <ProjectCard
                 image={hollowgrain}
                 title="Hollow & Grain"
-                body="Responsive promotional email for a furniture company."
+                body="Promotional email for a furniture brand. Holds its layout with images off, the stylesheet stripped, and in Outlook."
                 previewUrl="https://hollow-and-grain.pages.dev/"
                 codeUrl="https://github.com/ElenaBarlow/hollow-and-grain"
             />
             <ProjectCard
                 image={worldlens}
                 title="World Lens"
-                body="Responsive newsletter email for a travel blog website."
+                body="Weekly newsletter email for a travel blog. Three article cards, and a plain-text version for the clients that won't render HTML."
                 previewUrl="https://world-lens-newsletter.pages.dev/"
                 codeUrl="https://github.com/ElenaBarlow/world-lens"
             />
             <ProjectCard
                 image={shopping}
                 title="Shopping"
-                body="Responsive transactional email after a purchase from an E-commerce website."
+                body="Order confirmation email with the whole order inside. Line items, shipping, total, addresses, payment, aligned down to 375px."
                 previewUrl="https://checkout-mail.pages.dev/"
                 codeUrl="https://github.com/ElenaBarlow/shopping"
             />
             <ProjectCard
                 image={owlsecurity}
                 title="Owl Security"
-                body="Responsive operational email for resetting user's password."
+                body="Password reset email for a security product. Preheader, a stated 30-minute expiry, and a sample token in the link, never a live one."
                 previewUrl="https://owl-security.pages.dev/"
                 codeUrl="https://github.com/ElenaBarlow/owl-security"
             />
