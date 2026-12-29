@@ -120,8 +120,10 @@ margin-left: 2.5rem;
 }
 
 #intro-profile-pic {
-    background: url("../../img/mainPFintro.png") no-repeat center center/cover;
-    width: 43rem;
+display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 38%, #3d1c0f 0%, #1b0a06 62%, #0c0301 100%);    width: 43rem;
     height: 43rem;
     border-radius: 50%;
     mix-blend-mode: screen;
@@ -160,7 +162,6 @@ margin-left: 2.5rem;
 }
 
 #intro-profile-pic.water {
-  mix-blend-mode: multiply;
   animation: pic-water 5s ease-in-out infinite;
   border: 0.5rem solid #0077be; /* A cool blue color for the border */
   box-shadow: 0 0 2rem #00aaff, 0 0 3rem #00aaff,
@@ -1938,4 +1939,32 @@ transition: all 0.5s;
     animation: none !important;
     transition: none !important;
   }
+}
+
+
+.orb-monogram {
+    position: relative;
+    z-index: 2;
+    font-family: "Rowdies", "Segoe UI", sans-serif;
+    font-size: 13.5rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: #fff4e6;
+    text-shadow: 0 0 2.4rem rgba(255, 179, 71, 0.85), 0 0 5rem rgba(246, 40, 23, 0.45);
+    user-select: none;
+    pointer-events: none;
+}
+
+[data-theme="water"] #intro-profile-pic {
+    background: radial-gradient(circle at 50% 38%, #ffffff 0%, #e9f5fc 62%, #d2e8f6 100%);
+}
+
+[data-theme="water"] .orb-monogram {
+    color: #0b3f5c;
+    text-shadow: 0 0 2.4rem rgba(0, 170, 255, 0.55);
+}
+
+@media (max-width: 1212px) {
+    .orb-monogram { font-size: 9rem; }
 }

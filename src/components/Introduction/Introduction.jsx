@@ -215,7 +215,7 @@ function Introduction({ isFireTheme}) {
     <> 
       
       <div className='All-intro-Container' id='about'>
-      <div className='pic-container'> <div id='intro-profile-pic' className='material-orb material-fx'><CartoonFrame variant="orb" /></div></div>
+ <div className='pic-container'> <div id='intro-profile-pic' className='material-orb material-fx'><CartoonFrame variant="orb" /><span className='orb-monogram' aria-hidden='true'>EB</span></div></div>
         <div className='h-intro-wrapper'>
           <div className='name-h1-name-li-flex'>
             <h1 className='name-h1'>Hello, I'm</h1>
