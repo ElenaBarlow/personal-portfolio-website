@@ -29,19 +29,27 @@ function Projects({isFireTheme}) {
             />
 
             <ProjectCard
-                image={coffina}
-                title="Coffina Cafe"
-                body="Responsive React site for a coffee shop, with a menu, photo gallery and a map that loads on demand."
-                previewUrl="https://coffina-cafe.pages.dev/"
-                codeUrl="https://github.com/ElenaBarlow/Coffina-Cafe"
-            />
-
-<ProjectCard
                 image={crossrate}
                 title="Cross Rate"
                 body="Live exchange rates with commission built in, five ranges of price history, and side-by-side comparison."
                 previewUrl="https://rate-comparison.pages.dev/"
                 codeUrl="https://github.com/ElenaBarlow/currency-converter"
+            />
+
+            <ProjectCard
+                image={owlsecurity}
+                title="Owl Security"
+                body="Password reset email for a security product. Preheader, a stated 30-minute expiry, and a sample token in the link, never a live one."
+                previewUrl="https://owl-security.pages.dev/"
+                codeUrl="https://github.com/ElenaBarlow/owl-security"
+            />
+
+              <ProjectCard
+                image={worldlens}
+                title="World Lens"
+                body="Weekly newsletter email for a travel blog. Three article cards, and a plain-text version for the clients that won't render HTML."
+                previewUrl="https://world-lens-newsletter.pages.dev/"
+                codeUrl="https://github.com/ElenaBarlow/world-lens"
             />
 
             <ProjectCard
@@ -51,13 +59,7 @@ function Projects({isFireTheme}) {
                 previewUrl="https://hollow-and-grain.pages.dev/"
                 codeUrl="https://github.com/ElenaBarlow/hollow-and-grain"
             />
-            <ProjectCard
-                image={worldlens}
-                title="World Lens"
-                body="Weekly newsletter email for a travel blog. Three article cards, and a plain-text version for the clients that won't render HTML."
-                previewUrl="https://world-lens-newsletter.pages.dev/"
-                codeUrl="https://github.com/ElenaBarlow/world-lens"
-            />
+
             <ProjectCard
                 image={shopping}
                 title="Shopping"
@@ -65,12 +67,13 @@ function Projects({isFireTheme}) {
                 previewUrl="https://checkout-mail.pages.dev/"
                 codeUrl="https://github.com/ElenaBarlow/shopping"
             />
+
             <ProjectCard
-                image={owlsecurity}
-                title="Owl Security"
-                body="Password reset email for a security product. Preheader, a stated 30-minute expiry, and a sample token in the link, never a live one."
-                previewUrl="https://owl-security.pages.dev/"
-                codeUrl="https://github.com/ElenaBarlow/owl-security"
+                image={coffina}
+                title="Coffina Cafe"
+                body="Responsive React site for a coffee shop, with a menu, photo gallery and a map that loads on demand."
+                previewUrl="https://coffina-cafe.pages.dev/"
+                codeUrl="https://github.com/ElenaBarlow/Coffina-Cafe"
             />
 
           <ProjectCard
