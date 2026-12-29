@@ -32,10 +32,8 @@ function Projects({isFireTheme}) {
                 image={crossrate}
                 title="Cross Rate"
                 body="Live exchange rates with commission built in, five ranges of price history, and side-by-side comparison."
-
-                previewUrl="https://cross-rate.pages.dev/"
-                codeUrl="https://github.com/ElenaBarlow/cross-rate"
-
+                previewUrl="https://rate-comparison.pages.dev/"
+                codeUrl="https://e81a2ba6.cross-rate.pages.dev/"
             />
 
             <ProjectCard
