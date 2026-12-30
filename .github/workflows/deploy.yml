@@ -1,0 +1,13 @@
+name: Deploy to Cloudflare
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare deploy hook
+        run: curl -X POST --fail-with-body --silent --show-error "${{ secrets.CF_DEPLOY_HOOK }}"
