@@ -810,6 +810,7 @@ align-self: center;
   padding: 0;
   color: var(--accent);
   cursor: pointer;
+  text-decoration: none;
 }
 
 .social-material.card1 { border-radius: var(--radius-social-1); }
@@ -830,11 +831,20 @@ align-self: center;
   animation: none;
 }
 
+.social-material.card1:link, .social-material.card1:visited,
+.social-material.card2:link, .social-material.card2:visited,
+.social-material.card3:link, .social-material.card3:visited,
+.social-material.card4:link, .social-material.card4:visited {
+  color: var(--accent);
+  text-decoration: none;
+}
+
 .social-material.card1:hover,
 .social-material.card2:hover,
 .social-material.card3:hover,
 .social-material.card4:hover {
   color: var(--accent-strong);
+  text-decoration: none;
 }
 
 .social-material.card1:focus-visible,

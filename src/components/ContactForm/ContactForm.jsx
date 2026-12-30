@@ -241,24 +241,24 @@ function ContactForm({isFireTheme}) {
 
         <div className="social-container">
   <div className="up">
-    <button type="button" aria-label="GitHub" className="card1 social-material material-surface material-fx elemental-action" data-fx="surface" data-fx-bloom="8">
+    <a href="https://github.com/ElenaBarlow" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="card1 social-material material-surface material-fx elemental-action" data-fx="surface" data-fx-bloom="8">
       <CartoonFrame />
       <FontAwesomeIcon icon={faGithub} className='github'/>
-    </button>
-    <button type="button" aria-label="LinkedIn" className="card2 social-material material-surface material-fx elemental-action" data-fx="surface" data-fx-bloom="8">
+    </a>
+    <a href="https://www.linkedin.com/in/elena-barlow/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="card2 social-material material-surface material-fx elemental-action" data-fx="surface" data-fx-bloom="8">
       <CartoonFrame />
       <FontAwesomeIcon icon={faLinkedin} className='linkedin' />
-    </button>
+    </a>
   </div>
   <div className="down">
-    <button type="button" aria-label="Email" className="card3 social-material material-surface material-fx elemental-action" data-fx="surface" data-fx-bloom="8">
+    <a href="mailto:elena.barlow1998@gmail.com" aria-label="Email" className="card3 social-material material-surface material-fx elemental-action" data-fx="surface" data-fx-bloom="8">
       <CartoonFrame />
       <FontAwesomeIcon icon={faEnvelope} className='social-envelope'/>
-    </button>
-    <button type="button" aria-label="WhatsApp" className="card4 social-material material-surface material-fx elemental-action" data-fx="surface" data-fx-bloom="8">
+    </a>
+    <a href="https://wa.me/201128812194" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="card4 social-material material-surface material-fx elemental-action" data-fx="surface" data-fx-bloom="8">
       <CartoonFrame />
       <FontAwesomeIcon icon={faWhatsapp} className='whatsapp' />
-    </button>
+    </a>
   </div>
 </div>
 
