@@ -89,3 +89,4 @@ function Projects({isFireTheme}) {
   }
   
   export default Projects;
+  
