@@ -10,6 +10,12 @@
   80% { border-radius: 5% 97% 45% 88%; }
 }
 
+.match-background {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+}
+
 .match {
   animation: burn 4s infinite;
   width: 50vmin;

@@ -5,7 +5,9 @@ function LoadingSkeleton({isFireTheme}) {
   return (
     <>  
        {isFireTheme ? (
-          <div className="match" role="img" aria-label="A drawing of a match burning"></div>
+          <div className="match-background">
+            <div className="match" role="img" aria-label="A drawing of a match burning"></div>
+          </div>
         ) : (
           <div className="bubble-background">
             <div className="loading-bubble">

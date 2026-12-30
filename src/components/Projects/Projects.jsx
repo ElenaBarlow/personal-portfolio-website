@@ -80,7 +80,7 @@ function Projects({isFireTheme}) {
                 image={portfolioShot}
                 title="Personal Portfolio"
                 body="This site. One component set, two complete themes (water and fire) swapped through a token layer, and motion that pauses when it leaves the screen."
-                previewUrl="https://YOUR-PORTFOLIO.pages.dev/"
+                previewUrl="https://elenabarlow.dev/"
                 codeUrl="https://github.com/ElenaBarlow/personal-portfolio-website"
             />
           </div>
