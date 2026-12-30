@@ -72,7 +72,6 @@ function App() {
   useEffect(() => {
     const checkReadyState = () => {
       if (document.readyState === 'complete') {
-        console.log("stopped Loading")
         setIsLoading(false);
       }
     };
@@ -80,9 +79,13 @@ function App() {
     checkReadyState(); 
     window.addEventListener('load', checkReadyState); 
 
+    // Safety net: if any subresource hangs, the load event never fires and the
+    // curtain would trap the page. Clear it after a maximum elapsed time.
+    const failsafe = setTimeout(() => setIsLoading(false), 6000);
 
     return () => {
       window.removeEventListener('load', checkReadyState);
+      clearTimeout(failsafe);
     };
   }, []);
 

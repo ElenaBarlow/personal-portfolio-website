@@ -3,19 +3,19 @@ import './LoadingSkeleton.css'
 
 function LoadingSkeleton({isFireTheme}) {
   return (
-    <>  
+    <div className="loading-curtain" role="status" aria-label="Loading">  
        {isFireTheme ? (
-          <div className="match-background">
-            <div className="match" role="img" aria-label="A drawing of a match burning"></div>
+          <div className="match-background" aria-hidden="true">
+            <div className="match"></div>
           </div>
         ) : (
-          <div className="bubble-background">
+          <div className="bubble-background" aria-hidden="true">
             <div className="loading-bubble">
               <div className="bubble-water"></div>
             </div>
           </div>
         )}
-    </>
+    </div>
   )
 }
 

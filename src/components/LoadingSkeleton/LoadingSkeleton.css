@@ -88,8 +88,8 @@
   top:50%;
   left:50%;
   transform:translate(-50%,-50%);
-  width: 40rem;
-  height: 40rem;
+  width: min(40rem, 80vw);
+  height: min(40rem, 80vw);
   background:#ccc;
   border: 0.5rem solid #fff;
   box-shadow:0 0 0 0.5rem #03a9f4;
@@ -130,5 +130,15 @@
   }
   100%{
      transform:translate(-50%,-75%) rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .match {
+    animation: none;
+  }
+
+  .bubble-water:before,
+  .bubble-water:after {
+    animation: none;
   }
 }
