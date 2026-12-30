@@ -1,7 +1,7 @@
 import firebase from 'firebase/compat/app';
 import 'firebase/compat/firestore';
 import { getApp } from 'firebase/app';
-import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 
 const firebaseConfig = {
     apiKey: "AIzaSyCfIMc1mhmQqXQGV6FY6YpkiLSZwS_O7Ww",
@@ -18,7 +18,7 @@ const app = firebase.initializeApp(firebaseConfig);
 // entry point every Firestore consumer imports, so initialising here guarantees
 // ordering. Uses the modular SDK against the same default app instance that the
 // compat layer shares.
-const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_V3_SITE_KEY;
+const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY;
 
 // Debug tokens are for local development only: import.meta.env.DEV is false in
 // production builds, so this branch never ships. `true` makes the SDK generate a
@@ -30,10 +30,10 @@ if (import.meta.env.DEV) {
 
 try {
   if (!recaptchaSiteKey) {
-    console.warn('[App Check] VITE_RECAPTCHA_V3_SITE_KEY is not set. App Check is off and Firestore writes go unverified. Add it to a local .env file.');
+    console.warn('[App Check] VITE_RECAPTCHA_ENTERPRISE_SITE_KEY is not set. App Check is off and Firestore writes go unverified. Add it to a local .env file.');
   } else {
     initializeAppCheck(getApp(), {
-      provider: new ReCaptchaV3Provider(recaptchaSiteKey),
+      provider: new ReCaptchaEnterpriseProvider(recaptchaSiteKey),
       isTokenAutoRefreshEnabled: true,
     });
   }
