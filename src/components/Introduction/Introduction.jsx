@@ -228,8 +228,8 @@ function Introduction({ isFireTheme}) {
             <CartoonFrame />
             <div className='introduction-description-h3'>
               <p>I'm a frontend developer, and most of what I build ends up in an inbox.</p>
-              <p>I've been building for over five years. These days that means responsive web apps in React, and HTML emails that have to look the same in every client, including the older ones that still ignore half of CSS. Newsletters, transactional, promotional. The kind of work where a layout looks perfect in one place and collapses in another, and figuring out why is the job.</p>
               <p>I also co-founded <a className='bio-link' href='https://inksert.dev' target='_blank' rel='noopener noreferrer'>Inksert</a>, a professional rich text editor for developers, which taught me more about the DOM than any other project I've worked on.</p>
+              <p>I've been building for over five years. These days that means responsive web apps in React, and HTML emails that have to look the same in every client, including the older ones that still ignore half of CSS. Newsletters, transactional, promotional. The kind of work where a layout looks perfect in one place and collapses in another, and figuring out why is the job.</p>
               <p>When a project needs a backend, I use Firebase. I like being able to take something from an empty folder to working without waiting on anyone else.</p>
             </div>
           </section>
