@@ -283,7 +283,7 @@ function ContactForm({isFireTheme}) {
 
             <footer className="footer-flex footer-material">
               <p>Made with<img  className="footer-gif" src={isFireTheme ? burningheart : blueheart} alt='burning Logo'></img>by Elena Barlow.</p>
-              <p>&copy; 2028. All rights reserved.</p>
+              <p>&copy; 2027. All rights reserved.</p>
             </footer>
       </div>
     </>
