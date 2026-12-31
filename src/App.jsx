@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import LoadingSkeleton from './components/LoadingSkeleton/LoadingSkeleton';
 import CartoonFrame from './fx/CartoonFrame';
 import Navbar from './components/Navbar/Navbar';
@@ -12,6 +12,8 @@ import ScrollButton from './components/ScrollButton/ScrollButton';
 import ScrollAnimation from './components/ScrollAnimation';
 import { observeMaterialMotion } from './utils/materialMotion';
 
+
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 const ambientShapes = Array.from({ length: 80 }, (_, index) => {
   const size = 3 + ((index * 3) % 7);
@@ -60,10 +62,16 @@ function AmbientBackground({ isFireTheme }) {
 const Divider = () => <div className="section-divider" aria-hidden="true"><CartoonFrame variant="divider" /></div>;
 
 function App() {
-  const [isFireTheme, setIsFireTheme] = useState(() => {
+  // Always starts fire so the first client render matches the prerendered HTML
+  // byte-for-byte; the stored theme is applied in the layout effect below, before
+  // the browser paints, so there is no flash of the wrong theme.
+  const [isFireTheme, setIsFireTheme] = useState(true);
+
+  useIsomorphicLayoutEffect(() => {
     const savedTheme = localStorage.getItem('isFireTheme');
-    return savedTheme !== null ? JSON.parse(savedTheme) : true;
-  });
+    const stored = savedTheme !== null ? JSON.parse(savedTheme) : true;
+    if (stored !== true) setIsFireTheme(stored);
+  }, []);
 
   const [isLoading, setIsLoading] = useState(true); 
 
@@ -89,6 +97,23 @@ function App() {
     };
   }, []);
 
+  const appRef = useRef(null);
+
+  useEffect(() => {
+    if (!isLoading) return undefined;
+    const app = appRef.current;
+    if (!app) return undefined;
+    const targets = [...app.children].filter((el) => !el.classList.contains('loading-curtain'));
+    targets.forEach((el) => {
+      el.inert = true;
+      el.setAttribute('aria-hidden', 'true');
+    });
+    return () => targets.forEach((el) => {
+      el.inert = false;
+      el.removeAttribute('aria-hidden');
+    });
+  }, [isLoading]);
+
   // Deep links: the browser tries to scroll to a #hash before React has rendered
   // the sections, so a fresh load with a hash lands at the top. Once the curtain
   // clears and the sections exist, honour the hash.
@@ -113,33 +138,30 @@ function App() {
   const handleSetTheme = (fire) => setIsFireTheme(fire);
 
   return (
-    <div className="App" id="top">
-      {isLoading ? ( 
-        <LoadingSkeleton isFireTheme={isFireTheme} />
-      ) : (
-        <>
-          <AmbientBackground isFireTheme={isFireTheme} />
-          <ScrollButton />
-          <Navbar onToggleTheme={handleToggleTheme} onSetTheme={handleSetTheme} isFireTheme={isFireTheme} />
-          <Introduction isFireTheme={isFireTheme} />
-          <Divider />
-          <ScrollAnimation animationClass="fade-in">
-            <Skills isFireTheme={isFireTheme} />
-          </ScrollAnimation>
-          <Divider />
-          <ScrollAnimation animationClass="zoom-in">
-            <Projects isFireTheme={isFireTheme} />
-          </ScrollAnimation>
-          <Divider />
-          <ScrollAnimation animationClass="fade-in">
-            <Services isFireTheme={isFireTheme} />
-          </ScrollAnimation>
-          <Divider />
-          <ScrollAnimation animationClass="zoom-in">
-            <ContactForm isFireTheme={isFireTheme} />
-          </ScrollAnimation>
-        </>
-      )}
+    <div className="App" id="top" ref={appRef}>
+      {isLoading && <LoadingSkeleton isFireTheme={isFireTheme} />}
+      {/* content is always rendered so the prerendered HTML is complete; the
+          curtain above is only an overlay and clears on load */}
+      <AmbientBackground isFireTheme={isFireTheme} />
+      <ScrollButton />
+      <Navbar onToggleTheme={handleToggleTheme} onSetTheme={handleSetTheme} isFireTheme={isFireTheme} />
+      <Introduction isFireTheme={isFireTheme} />
+      <Divider />
+      <ScrollAnimation animationClass="fade-in">
+        <Skills isFireTheme={isFireTheme} />
+      </ScrollAnimation>
+      <Divider />
+      <ScrollAnimation animationClass="zoom-in">
+        <Projects isFireTheme={isFireTheme} />
+      </ScrollAnimation>
+      <Divider />
+      <ScrollAnimation animationClass="fade-in">
+        <Services isFireTheme={isFireTheme} />
+      </ScrollAnimation>
+      <Divider />
+      <ScrollAnimation animationClass="zoom-in">
+        <ContactForm isFireTheme={isFireTheme} />
+      </ScrollAnimation>
     </div>
   );
 }

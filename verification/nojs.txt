@@ -1,0 +1,6 @@
+{
+ "textLen": 6319,
+ "snippet": "EB\nHello, I'm\nElena\nE\nl\ne\nn\na\nFrontend & Email Developer\n\nI'm a frontend developer, and most of what I build ends up in an inbox.\n\nI also co-founded Inksert, a professional rich text editor for developers, which taught me more about the DOM than any other project I've worked on.\n\nI've been building for over five years. These days that means responsive web apps in React, and HTML emails that have t",
+ "htmlLen": 105252,
+ "rootTextLen": 6319
+}

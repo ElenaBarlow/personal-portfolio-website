@@ -1,9 +1,9 @@
-.scroll-animation {
+html.js .scroll-animation {
   opacity: 0;
   transition: opacity 0.5s ease-in-out;
 }
 
-.scroll-animation.fade-in,
-.scroll-animation.zoom-in {
+html.js .scroll-animation.fade-in,
+html.js .scroll-animation.zoom-in {
   opacity: 1;
 }

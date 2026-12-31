@@ -1,0 +1,2 @@
+console events: 
+WARNING: [App Check] VITE_RECAPTCHA_ENTERPRISE_SITE_KEY is not set. App Check is off and Firestore writes go unverified. Add it to a local .env file.

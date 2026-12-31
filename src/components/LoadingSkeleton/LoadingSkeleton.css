@@ -1,3 +1,14 @@
+.loading-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--page-bg, #000);
+}
+
+html:not(.js) .loading-curtain {
+  display: none;
+}
+
 @keyframes burn {
   0%, 100% { border-radius: 5% 87% 45% 85%; width: 30vmin; }
   10% { border-radius: 5% 85% 49% 82%; }
@@ -12,6 +23,7 @@
 
 .match-background {
   position: relative;
+  overflow: hidden;
   height: 100vh;
   width: 100vw;
 }

@@ -20,7 +20,7 @@
     "dev": "vite",
     "start": "vite",
     "prebuild": "npm ci --dry-run",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir build-server && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "devDependencies": {

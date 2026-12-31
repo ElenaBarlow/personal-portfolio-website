@@ -138,16 +138,16 @@ function FrameSvg({ id, type, geometry, width, height, stops, layerKey, outline 
 
 function FrameLayer({ className, style, ...props }) {
   return (
-    <div className={`cartoon-frame__layer ${className}`} style={style}>
+    <span className={`cartoon-frame__layer ${className}`} style={style}>
       <FrameSvg {...props} />
-    </div>
+    </span>
   );
 }
 
 function FireHotCore({ id, geometry, width, height }) {
   if (!geometry) return null;
   return (
-    <div className="cartoon-frame__hot-core" aria-hidden="true">
+    <span className="cartoon-frame__hot-core" aria-hidden="true">
       <FrameSvg
         id={`${id}-hot`}
         type="fire"
@@ -157,25 +157,25 @@ function FireHotCore({ id, geometry, width, height }) {
         height={height}
         stops={[[0, '#fff3d6'], [0.48, '#ffb347'], [1, '#ff5a12']]}
       />
-    </div>
+    </span>
   );
 }
 
 function CoreOverlay({ type, geometry, width, height }) {
   if (!geometry?.inner) return null;
   return (
-    <div className="cartoon-frame__core-layer" aria-hidden="true">
+    <span className="cartoon-frame__core-layer" aria-hidden="true">
       <svg className="cartoon-frame__svg" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
         <path d={geometry.inner} className={`cartoon-frame__core cartoon-frame__core--${type}`} />
       </svg>
-    </div>
+    </span>
   );
 }
 
 function FireFlickers({ geometry, width, height }) {
   if (!geometry?.flickers?.length) return null;
   return (
-    <div className="cartoon-frame__flickers" aria-hidden="true">
+    <span className="cartoon-frame__flickers" aria-hidden="true">
       <svg className="cartoon-frame__svg" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
         {geometry.flickers.map((flicker) => (
           <g
@@ -190,14 +190,14 @@ function FireFlickers({ geometry, width, height }) {
           </g>
         ))}
       </svg>
-    </div>
+    </span>
   );
 }
 
 function WaterHighlightLayer({ geometry, id, width, height, suffix, className = '', shift = null }) {
   const maskId = `${id}-water-highlights-${suffix}-mask`;
   return (
-    <div className={`cartoon-frame__highlights ${className}`} aria-hidden="true">
+    <span className={`cartoon-frame__highlights ${className}`} aria-hidden="true">
       <svg className="cartoon-frame__svg" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
         <defs>
           <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
@@ -211,7 +211,7 @@ function WaterHighlightLayer({ geometry, id, width, height, suffix, className = 
           </g>
         </g>
       </svg>
-    </div>
+    </span>
   );
 }
 
@@ -219,7 +219,7 @@ function WaterCrests({ geometry, width, height }) {
   if (!geometry?.crests?.length) return null;
   const angles = { top: 0, right: 90, bottom: 180, left: 270 };
   return (
-    <div className="cartoon-frame__crests" aria-hidden="true">
+    <span className="cartoon-frame__crests" aria-hidden="true">
       <svg className="cartoon-frame__svg" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
         {geometry.crests.map((crest) => (
           <g key={`${crest.edge}-${crest.order}`} transform={`translate(${crest.x} ${crest.y})`}>
@@ -238,7 +238,7 @@ function WaterCrests({ geometry, width, height }) {
           </g>
         ))}
       </svg>
-    </div>
+    </span>
   );
 }
 
@@ -246,7 +246,7 @@ function WaterRipples({ geometry, width, height }) {
   if (!geometry?.ripples?.length) return null;
   const delays = [0, 0.6, 1.2, 1.8];
   return (
-    <div className="cartoon-frame__ripples" aria-hidden="true">
+    <span className="cartoon-frame__ripples" aria-hidden="true">
       <svg className="cartoon-frame__svg" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
         {geometry.ripples.slice(0, 4).map((ripple, index) => (
           <ellipse
@@ -263,20 +263,20 @@ function WaterRipples({ geometry, width, height }) {
           />
         ))}
       </svg>
-    </div>
+    </span>
   );
 }
 
 function WaterDetails({ geometry, id, width, height }) {
   return (
     <>
-      <div className="cartoon-frame__droplets" aria-hidden="true">
+      <span className="cartoon-frame__droplets" aria-hidden="true">
         <svg className="cartoon-frame__svg" viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
           {geometry.droplets.map((drop) => (
             <path key={drop.index} d={drop.d} className={`cartoon-frame__droplet cartoon-frame__droplet--${drop.index % 3}`} />
           ))}
         </svg>
-      </div>
+      </span>
 
       {geometry.highlights.length > 0 && (
         <>
