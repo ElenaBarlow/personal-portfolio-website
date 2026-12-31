@@ -227,3 +227,8 @@ html::-webkit-scrollbar-thumb:hover {
     animation: none !important;
   }
 }
+
+/* Keep section headings clear of the top of the viewport when jumped to. */
+#about, #skills, #projects, #services, #contact {
+  scroll-margin-top: 10rem;
+}

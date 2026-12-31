@@ -82,6 +82,11 @@ function ContactForm({isFireTheme}) {
     const formErrors = validateForm();
     if (Object.keys(formErrors).length > 0) {
       setErrors(formErrors);
+      const firstInvalid = formErrors.name ? 'name'
+        : (formErrors.email || formErrors.emailInvalid) ? 'mail'
+        : formErrors.message ? 'message'
+        : null;
+      if (firstInvalid) document.getElementById(firstInvalid)?.focus();
       return;
     }
 
@@ -157,7 +162,7 @@ function ContactForm({isFireTheme}) {
           <form className="form" onSubmit={send} noValidate>
             <span className="form-heading">Get in touch with me.</span>
             <div className="form-errors-container" ref={messageRef} tabIndex={-1}>
-              {Object.keys(errors).map((key) => (
+              {['submit', 'lastSubmission'].filter((key) => errors[key]).map((key) => (
                 <ErrorMessage
                   key={key}
                   id={`error-${key}`}
@@ -171,52 +176,62 @@ function ContactForm({isFireTheme}) {
               )}
             </div>
 
-            <label className="form-label" htmlFor="name">Name</label>
-            <input 
-              placeholder="Name" 
-              id="name"
-              name="name"
-              type="text" 
-              required
-              aria-required="true"
-              aria-invalid={errors.name ? 'true' : undefined}
-              aria-describedby={errors.name ? 'error-name' : undefined}
-              className={`material-input ${errors.name ? 'form-input-error' : 'form-input'}`} 
-              value={name} 
-              onChange={(e) => setName(e.target.value)} 
-              onClick={() => closeError('name')} 
-            />
-            <label className="form-label" htmlFor="mail">Email</label>
-            <input 
-              placeholder="Email" 
-              id="mail" 
-              name="email"
-              type="email" 
-              required
-              aria-required="true"
-              aria-invalid={(errors.email || errors.emailInvalid) ? 'true' : undefined}
-              aria-describedby={[errors.email && 'error-email', errors.emailInvalid && 'error-emailInvalid'].filter(Boolean).join(' ') || undefined}
-              className={`material-input ${errors.email || errors.emailInvalid ? 'form-input-error' : 'form-input'}`} 
-              value={email} 
-              onChange={(e) => setEmail(e.target.value)} 
-              onClick={() => { closeError('email'); closeError('emailInvalid'); }} 
-            />
-            <label className="form-label" htmlFor="message">Message</label>
-            <textarea 
-              placeholder="Write your message/details here..." 
-              rows="10" 
-              cols="30" 
-              id="message" 
-              name="message"
-              required
-              aria-required="true"
-              aria-invalid={errors.message ? 'true' : undefined}
-              aria-describedby={errors.message ? 'error-message' : undefined}
-              className={`material-input ${errors.message ? 'form-textarea-error' : 'form-textarea'}`} 
-              value={message} 
-              onChange={(e) => setMessage(e.target.value)} 
-              onClick={() => closeError('message')} 
-            ></textarea>
+            <div className="form-field">
+              <label className="form-label" htmlFor="name">Name</label>
+              <input 
+                placeholder="Name" 
+                id="name"
+                name="name"
+                type="text" 
+                required
+                aria-required="true"
+                aria-invalid={errors.name ? 'true' : undefined}
+                aria-describedby={errors.name ? 'error-name' : undefined}
+                className={`material-input ${errors.name ? 'form-input-error' : 'form-input'}`} 
+                value={name} 
+                onChange={(e) => setName(e.target.value)} 
+                onClick={() => closeError('name')} 
+              />
+              {errors.name && <span className="form-field-error" id="error-name" role="alert">{errors.name}</span>}
+            </div>
+            <div className="form-field">
+              <label className="form-label" htmlFor="mail">Email</label>
+              <input 
+                placeholder="Email" 
+                id="mail" 
+                name="email"
+                type="email" 
+                required
+                aria-required="true"
+                aria-invalid={(errors.email || errors.emailInvalid) ? 'true' : undefined}
+                aria-describedby={[errors.email && 'error-email', errors.emailInvalid && 'error-emailInvalid'].filter(Boolean).join(' ') || undefined}
+                className={`material-input ${errors.email || errors.emailInvalid ? 'form-input-error' : 'form-input'}`} 
+                value={email} 
+                onChange={(e) => setEmail(e.target.value)} 
+                onClick={() => { closeError('email'); closeError('emailInvalid'); }} 
+              />
+              {errors.email && <span className="form-field-error" id="error-email" role="alert">{errors.email}</span>}
+              {errors.emailInvalid && <span className="form-field-error" id="error-emailInvalid" role="alert">{errors.emailInvalid}</span>}
+            </div>
+            <div className="form-field">
+              <label className="form-label" htmlFor="message">Message</label>
+              <textarea 
+                placeholder="Write your message/details here..." 
+                rows="10" 
+                cols="30" 
+                id="message" 
+                name="message"
+                required
+                aria-required="true"
+                aria-invalid={errors.message ? 'true' : undefined}
+                aria-describedby={errors.message ? 'error-message' : undefined}
+                className={`material-input ${errors.message ? 'form-textarea-error' : 'form-textarea'}`} 
+                value={message} 
+                onChange={(e) => setMessage(e.target.value)} 
+                onClick={() => closeError('message')} 
+              ></textarea>
+              {errors.message && <span className="form-field-error" id="error-message" role="alert">{errors.message}</span>}
+            </div>
             <div className="form-website-wrap" aria-hidden="true">
               <label htmlFor="company_url_confirm">Company URL confirm</label>
               <input

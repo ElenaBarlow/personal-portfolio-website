@@ -89,6 +89,15 @@ function App() {
     };
   }, []);
 
+  // Deep links: the browser tries to scroll to a #hash before React has rendered
+  // the sections, so a fresh load with a hash lands at the top. Once the curtain
+  // clears and the sections exist, honour the hash.
+  useEffect(() => {
+    if (isLoading || !window.location.hash) return;
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  }, [isLoading]);
+
   useEffect(() => {
     localStorage.setItem('isFireTheme', JSON.stringify(isFireTheme));
     const theme = isFireTheme ? 'fire' : 'water';
@@ -104,7 +113,7 @@ function App() {
   const handleSetTheme = (fire) => setIsFireTheme(fire);
 
   return (
-    <div className="App">
+    <div className="App" id="top">
       {isLoading ? ( 
         <LoadingSkeleton isFireTheme={isFireTheme} />
       ) : (

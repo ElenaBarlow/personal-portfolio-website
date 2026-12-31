@@ -121,12 +121,12 @@ function Navbar({ onSetTheme, isFireTheme }) {
     <header className="site-header">
       <div className='navbar-container'>
         <nav className='navbar-nav' aria-label="Primary">
-          <div className='nav-logo'>
+          <a className='nav-logo' href="#top" aria-label="Elena Barlow — back to top">
             <picture>
               <source media="(prefers-reduced-motion: reduce)" srcSet={isFireTheme ? fireLogoStill : waterLogoStill} />
-              <img src={isFireTheme ? fireLogo : waterLogo} alt="Elena Barlow" width="610" height="104" />
+              <img src={isFireTheme ? fireLogo : waterLogo} alt="" width="610" height="104" />
             </picture>
-          </div>
+          </a>
 
           <button
             type="button"
