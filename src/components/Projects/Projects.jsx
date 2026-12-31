@@ -24,7 +24,7 @@ function Projects({isFireTheme}) {
             <ProjectCard
                 image={inksert}
                 title="Inksert"
-                body="A full advanced document editor for developers. Word paste, nested blocks, custom widgets, licensed for use in your own app."
+                body="An advanced full document editor you embed in your own web application. Sold as a commercial licence with live checkout, automatic licence delivery and a private download link, running in production."
                 previewUrl="https://inksert.dev/"
             />
 
