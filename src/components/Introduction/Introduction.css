@@ -46,9 +46,7 @@ margin-left: 2.5rem;
    white-space: nowrap;
   
 }
-.name-h1.water {
-    color: #000;
-}
+
 
 .name-ul {
     margin: 0;
@@ -65,9 +63,7 @@ margin-left: 2.5rem;
     font-weight: bold;
     letter-spacing: 1rem;
 }
-.name-ul .name-li.water {
-    color: #03a9f4;
-}
+
 
 .name-h2 {
     font-family: "Rowdies", sans-serif;
@@ -89,11 +85,7 @@ margin-left: 2.5rem;
     animation: animate2 8s linear infinite;
     filter: drop-shadow(0 0 2rem #fff) drop-shadow(0 0 6rem #fff);
 } 
-.name-h2.water::before {
-    color: #03a9f4;
-    border-right: 0.4rem solid #000;
-    filter: drop-shadow(0 0 2rem #3FD1F9) drop-shadow(0 0 6rem #3FD1F9);
-} 
+ 
 
 @keyframes animate2 {
     0%,10%,100% {
@@ -115,9 +107,7 @@ margin-left: 2.5rem;
     margin-top: 1.5rem;
    
 }
-.introduction-description-h3.water {
-    color: #000;  
-}
+
 
 #intro-profile-pic {
     display: flex;
@@ -162,13 +152,7 @@ margin-left: 2.5rem;
     }
 }
 
-#intro-profile-pic.water {
-  animation: pic-water 5s ease-in-out infinite;
-  border: 0.5rem solid #0077be; /* A cool blue color for the border */
-  box-shadow: 0 0 2rem #00aaff, 0 0 3rem #00aaff,
-              0 0 6rem #00aaff, 0 0 7.5rem #00aaff; /* Water-like shades */
 
-}
 
 @keyframes pic-water {
   0% {
@@ -560,16 +544,9 @@ transition: all 0.5s;
   }
   
 
-  .popup.water {
-    background:  #dcecf5; 
-    border: 0.3rem solid #03a9f4;
-    box-shadow: 0 0 1rem rgba(0, 191, 255, 0.8); 
-    animation: popup-enter-water 0.5s ease-out;
-  }
   
-  .popup-closing.water {
-    animation: popup-exit-water 0.5s ease-in-out;
-  }
+  
+  
   
   @keyframes popup-enter-water {
     0% {
@@ -593,11 +570,7 @@ transition: all 0.5s;
     }
   }
   
-  .popup-quote.water {
-    color: #03a9f4;
-    text-shadow: none;
-    animation: ripple-wave 3s infinite ease-in-out;
-  }
+  
   
   @keyframes ripple-wave {
     0% {
@@ -620,15 +593,9 @@ transition: all 0.5s;
     }
   }
   
-  .close.water {
-    color: #03a9f4; 
-    filter: drop-shadow(0 0 0.5rem #1e90ff); 
-  }
   
-  .close.water:hover {
-    color: #4682b4; 
   
-  }
+  
   
   @keyframes wave {
     0% {
@@ -641,10 +608,7 @@ transition: all 0.5s;
     }
   }
   
-  .accordion-item.water {
-    border-color: #03a9f4;
-    box-shadow: 0 0 1rem #03a9f4;
-  }.download-btn-container {
+  .download-btn-container {
     display: flex;
     justify-content: center;
     margin-top:15rem; 
@@ -657,31 +621,14 @@ transition: all 0.5s;
 } 
 
  
-.btn__text,
 .effects {
   position: absolute;
   bottom: 0;
 }
 
-.btn {
-    border-radius: 6.25em; 
-    border: 0.1rem solid transparent; 
-    border-color: #f42f25;
-    color: white;
-    font-weight: bold;
-    -webkit-filter: url("#fire");
-    filter: url("#fire");
-    position: relative;
-    width: 12.5em; 
-    height: 12.5em; 
-    transition: transform 0.1s linear;
-    -webkit-appearance: none;
-    appearance: none; 
-    cursor: pointer;
 
-}
 
-.btn__p, .btn__text {
+.btn__p {
     background: #f42f25;
     border-radius: 50%;
     transition: background 0.15s linear;
@@ -836,85 +783,31 @@ transition: all 0.5s;
     top: calc(50% - 1.25em); 
     left: 10em; 
 }
-.btn__text {
-    display: block;
-    padding-top: 2.5em; 
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-    font-family: "Rowdies", sans-serif;
-    font-size: 3rem; 
-}
 
-.btn:active {
-    transform: translateY(0.5em); 
-}
-.btn:focus .btn__p, .btn:focus .btn__text, .btn:hover .btn__p, .btn:hover .btn__text {
-  background: #f46325;
-}
-.btn:focus .btn__p, .btn:hover .btn__p {
-  animation-duration: 0.5s;
-}
-.btn:focus .btn__p:nth-child(1), .btn:hover .btn__p:nth-child(1) {
-  animation-delay: -0.215s;
-}
-.btn:focus .btn__p:nth-child(2), .btn:hover .btn__p:nth-child(2) {
-  animation-delay: -0.325s;
-}
-.btn:focus .btn__p:nth-child(3), .btn:hover .btn__p:nth-child(3) {
-  animation-delay: 0s;
-}
-.btn:focus .btn__p:nth-child(4), .btn:hover .btn__p:nth-child(4) {
-  animation-delay: -0.45s;
-}
-.btn:focus .btn__p:nth-child(5), .btn:hover .btn__p:nth-child(5) {
-  animation-delay: -0.15s;
-}
-.btn:focus .btn__p:nth-child(6), .btn:hover .btn__p:nth-child(6) {
-  animation-delay: 0s;
-}
-.btn:focus .btn__p:nth-child(7), .btn:hover .btn__p:nth-child(7) {
-  animation-delay: -0.42s;
-}
-.btn:focus .btn__p:nth-child(8), .btn:hover .btn__p:nth-child(8) {
-  animation-delay: -0.18s;
-}
-.btn:focus .btn__p:nth-child(9), .btn:hover .btn__p:nth-child(9) {
-  animation-delay: -0.165s;
-}
-.btn:focus .btn__p:nth-child(10), .btn:hover .btn__p:nth-child(10) {
-  animation-delay: -0.48s;
-}
-.btn:focus .btn__p:nth-child(11), .btn:hover .btn__p:nth-child(11) {
-  animation-delay: -0.335s;
-}
-.btn:focus .btn__p:nth-child(12), .btn:hover .btn__p:nth-child(12) {
-  animation-delay: -0.18s;
-}
-.btn:focus .btn__p:nth-child(13), .btn:hover .btn__p:nth-child(13) {
-  animation-delay: -0.48s;
-}
-.btn:focus .btn__p:nth-child(14), .btn:hover .btn__p:nth-child(14) {
-  animation-delay: -0.49s;
-}
-.btn:focus .btn__p:nth-child(15), .btn:hover .btn__p:nth-child(15) {
-  animation-delay: -0.465s;
-}
-.btn:focus .btn__p:nth-child(16), .btn:hover .btn__p:nth-child(16) {
-  animation-delay: -0.22s;
-}
-.btn:focus .btn__p:nth-child(17), .btn:hover .btn__p:nth-child(17) {
-  animation-delay: -0.43s;
-}
-.btn:focus .btn__p:nth-child(18), .btn:hover .btn__p:nth-child(18) {
-  animation-delay: -0.245s;
-}
-.btn:focus .btn__p:nth-child(19), .btn:hover .btn__p:nth-child(19) {
-  animation-delay: -0.14s;
-}
-.btn:focus .btn__p:nth-child(20), .btn:hover .btn__p:nth-child(20) {
-  animation-delay: -0.055s;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 @keyframes rise1 {
     from {
@@ -1517,19 +1410,14 @@ transition: all 0.5s;
 
 @media (max-width: 430px) {
 
-    .btn {
-        width: 10em;  
-        height: 10em; 
-    }
+    
 
     .btn__p {
         width: 2em; 
         height: 2em; 
     }
     
-    .btn__text {
-        font-size: 1.6em; 
-    }
+    
 
     .popup-quote {
        
@@ -1659,19 +1547,14 @@ transition: all 0.5s;
 
 @media (max-width: 320px) {
 
-    .btn {
-        width: 8em;  
-        height: 8em;
-    }
+    
 
     .btn__p {
         width: 1.8em; 
         height: 1.8em; 
     }
     
-    .btn__text {
-        font-size: 1.4em; 
-    }
+    
 
     .popup-quote {
        

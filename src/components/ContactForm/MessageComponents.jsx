@@ -1,5 +1,4 @@
 // MessageComponents.js
-import React from 'react';
 import './ContactForm.css'; // Ensure CSS file is correctly imported
 
 // Icon Component

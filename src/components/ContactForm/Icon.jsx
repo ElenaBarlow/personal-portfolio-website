@@ -1,5 +1,4 @@
 // Icon.js
-import React from 'react';
 
 const Icon = ({ type, color }) => {
   const getPath = () => {

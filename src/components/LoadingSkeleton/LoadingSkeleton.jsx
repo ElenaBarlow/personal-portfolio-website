@@ -1,4 +1,3 @@
-import React from 'react'
 import './LoadingSkeleton.css'
 
 function LoadingSkeleton({isFireTheme}) {

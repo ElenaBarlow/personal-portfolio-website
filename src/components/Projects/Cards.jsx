@@ -1,5 +1,4 @@
 
-import React from 'react';
 import './ProjectCard.css';
 import './ServiceCard.css';
 import CartoonFrame from '../../fx/CartoonFrame';

@@ -1,4 +1,3 @@
-import React from 'react';
 import './LitText.css';
 
 const letters = (text) => [...text].map((char, index) => (

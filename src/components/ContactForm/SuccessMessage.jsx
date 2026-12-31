@@ -1,5 +1,4 @@
 // SuccessMessage.js
-import React from 'react';
 import { Icon } from './MessageComponents'; // Ensure correct import path
 
 const SuccessMessage = ({ message, closeMessage }) => {
