@@ -388,7 +388,7 @@ function Introduction({ isFireTheme}) {
   
             <div className={`download-btn-container ${!isFireTheme ? 'water' : ''}`}> 
               {isFireTheme ? (
-                <a className='download-cv-link download-cv-link--fire' href='cv.jpg' download='cv.jpg'>
+                <a className='download-cv-link download-cv-link--fire' href='/cv.pdf' download='Elena-Barlow-CV.pdf'>
                   <svg className='effects' xmlns='http://www.w3.org/2000/svg' width='0' height='0' aria-hidden='true' focusable='false'>
                     <defs>
                       <filter id='fire'>
@@ -416,7 +416,7 @@ function Introduction({ isFireTheme}) {
                   <span className='download-cv-link__label'>Download CV</span>
                 </a>
               ) : (
-                <a className='download-cv-link download-cv-link--water' href='cv.jpg' download='cv.jpg'>
+                <a className='download-cv-link download-cv-link--water' href='/cv.pdf' download='Elena-Barlow-CV.pdf'>
                   <i className='download-cv-link__water' aria-hidden='true' />
                   <span className='download-cv-link__label'>Download CV</span>
                 </a>
